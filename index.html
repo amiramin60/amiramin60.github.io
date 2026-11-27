@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-E3hCP0KwozOm412kPRat4Jr6vLznQdNI+Kf9ioVW2vE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-qiCZqzFihnQvoTMdBOP4cIdJcVSe/XCacXAw9wlwQ20='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; media-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Amir Amin"><meta property="og:title" content="Amir Amin"><meta property="og:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta property="og:url" content="https://amiramin60.github.io/"><meta property="og:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Amir Amin"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amir Amin"><meta name="twitter:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta name="twitter:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><title>Amir Amin</title>
 <meta name="description" content="Amir Amin: Logistics Operations Coordinator, Writer & Content Creator, Specialized Dog Trainer. Cairo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,9 +79,15 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 @media(prefers-reduced-motion:reduce){.hero::after{animation:none}}
 /* ==== Amir page assistant (avatar) ==== */
 .ava{position:relative;padding-top:30px}
+.ava>summary{list-style:none;cursor:pointer;margin:0 0 18px;display:flex;align-items:center;gap:14px;font-family:'Cinzel','Reem Kufi',Georgia,serif;font-size:24px;font-weight:600;color:var(--wine);letter-spacing:.08em;text-transform:uppercase}
+.ava>summary::-webkit-details-marker{display:none}
+.ava>summary::after{content:'';order:2;flex:1;height:1px;background:linear-gradient(90deg,#7a1a36,#6f7a2c,#0e5a63)}
+.ava>summary .chev{order:1;transition:transform .3s}
+.ava[open]>summary .chev{transform:rotate(180deg)}
+[dir=rtl] .ava>summary{font-family:'Reem Kufi',sans-serif;letter-spacing:0;text-transform:none}
 .ava-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:stretch}
 @media(min-width:820px){.ava-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px}.ava-log{max-height:none;min-height:250px}}
-.ava-stage{position:relative;display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(224,184,114,.26);background:radial-gradient(ellipse at 50% 0%,rgba(122,26,54,.5),rgba(6,5,7,.96) 68%);box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 0 70px rgba(122,26,54,.18);overflow:hidden}
+.ava-stage{position:relative;display:flex;flex-direction:column;border:0;background:none;box-shadow:none;overflow:visible}
 .ava-frame{position:relative;aspect-ratio:1/1;overflow:hidden;background:radial-gradient(ellipse 62% 56% at 50% 30%,rgba(122,26,54,.55),rgba(6,5,7,0) 74%)}
 .ava-zoom{position:absolute;inset:0;transform-origin:50% 30%;transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
 /* no camera zoom: all motion lives in the character layers */
@@ -138,8 +144,7 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 <p class="role" data-i="r1">Logistics Operations Coordinator</p><p class="role" data-i="r2">Writer & Content Creator</p><p class="role" data-i="r3">Specialized Dog Trainer</p>
 </header>
 <main>
-<section class="ava" id="assistant">
-<h2>Meet Amir's assistant</h2>
+<details class="abt sec ava" id="assistant"><summary><span>Meet Amir's assistant</span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <div class="ava-grid">
 <div class="ava-stage">
 <button type="button" class="ava-sound" id="avaSound" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 2.2v2.1a7.5 7.5 0 0 1 0 15.4v2.1a9.6 9.6 0 0 0 0-19.6z"/></svg></button>
@@ -170,7 +175,7 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 <p class="ava-note" id="avaNote">I answer only from what is written on this page, from a fixed set of answers, not a live AI. My voice comes from your device.</p>
 </div>
 </div>
-</section>
+</details>
 
 <section class="abt"><details id="about"><summary><span data-i="h_about">About</span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <div class="abody"><p class="lead" data-i="a1">Logistics coordinator with several years of experience keeping deliveries and shipments on schedule. Day to day I track cargo from port to warehouse, coordinate between the warehouse, suppliers and the finance team, and keep the documents and reports in order.</p><p data-i="a2">I work in Odoo ERP and Salesforce CRM, with advanced Excel. I verify purchasing and shipping documents, including bills of lading, work with customs agents on the Nafeza system, and negotiate to cut demurrage and container detention fees.</p><p data-i="a3">Before logistics I worked in project and property management at Edara Property Management (SODIC), and earlier as a customer service consultant at Vodafone. I hold a law degree (LL.B.) from Ain Shams University, which taught me to read contracts closely and to be exact with paperwork.</p><p data-i="a4">Outside work I write. My Arabic novel “Zaman al-Abeed” was published in 2025 by Dar Al-Reda, and I run the YouTube channel LuCeRo, prepare illustrated children’s books for Amazon KDP, and have six years of experience raising and training dogs. I analyze first, decide for myself, and learn fast.</p></div></details>
@@ -212,7 +217,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
   var LANGTAG={en:'en-US',es:'es-ES',ar:'ar-EG'};
   var UI={
     en:{h:"Meet Amir's assistant",start:"Tap to hear",ph:"Type your question…",send:"Send",soundOn:"Sound on",soundOff:"Sound off",
-      note:"I answer only from what is written on this page, from a fixed set of answers, not a live AI. My voice comes from your device.",
+      note:"I answer only from what is written on this page, from a fixed set of answers, not a live AI. My voice is pre-recorded.",
       greet:"Welcome. I'm the assistant on Amir's page. Ask me about his work, his novel, his projects, or how to reach him.",
       fallback:"I answer only from what is written on this page. Try asking about his work, his novel, his projects, or how to reach him.",
       hello:"Hello. Ask me about Amir's work, his novel, his projects, or how to reach him.",
@@ -220,7 +225,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
       self:"I'm the assistant on this page. I speak from what is written here, in English, Spanish and Arabic.",
       you:"You"},
     es:{h:"Conoce al asistente de Amir",start:"Toca para oír",ph:"Escribe tu pregunta…",send:"Enviar",soundOn:"Sonido activado",soundOff:"Sonido desactivado",
-      note:"Respondo solo con lo que está escrito en esta página, con respuestas fijas, no soy una IA en vivo. Mi voz sale de tu dispositivo.",
+      note:"Respondo solo con lo que está escrito en esta página, con respuestas fijas, no soy una IA en vivo. Mi voz está grabada.",
       greet:"Bienvenido. Soy el asistente de la página de Amir. Pregúntame por su trabajo, su novela, sus proyectos o cómo contactarlo.",
       fallback:"Solo respondo con lo que está escrito en esta página. Pregúntame por su trabajo, su novela, sus proyectos o cómo contactarlo.",
       hello:"Hola. Pregúntame por el trabajo de Amir, su novela, sus proyectos o cómo contactarlo.",
@@ -228,7 +233,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
       self:"Soy el asistente de esta página. Hablo de lo que está escrito aquí, en inglés, español y árabe.",
       you:"Tú"},
     ar:{h:"تعرّف على مساعد أمير",start:"دوس تسمع",ph:"اكتب سؤالك…",send:"ابعت",soundOn:"الصوت شغال",soundOff:"الصوت مقفول",
-      note:"أنا بجاوب من اللي مكتوب في الصفحة بس، بردود ثابتة، ومش ذكاء اصطناعي حي. صوتي من جهازك.",
+      note:"أجيب فقط عما هو مكتوب في هذه الصفحة، بردود ثابتة، ولست ذكاءً اصطناعياً حياً. صوتي مسجل مسبقاً.",
       greet:"أهلًا. أنا مساعد أمير على الصفحة. اسألني عن شغله، أو روايته، أو مشاريعه، أو طريقة التواصل معاه.",
       fallback:"أنا بجاوب من اللي مكتوب في الصفحة بس. اسألني عن شغله، أو روايته، أو مشاريعه، أو طريقة التواصل.",
       hello:"أهلًا. اسألني عن شغل أمير، أو روايته، أو مشاريعه، أو طريقة التواصل معاه.",
@@ -329,16 +334,16 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     return n;
   }
   function answerFor(q){
-    if(hits(q,SELF[lang])>0) return UI[lang].self;
-    if(hits(q,HELLO[lang])>=3) return UI[lang].hello;
-    if(hits(q,THANKS[lang])>=3) return UI[lang].thanks;
+    if(hits(q,SELF[lang])>0) return {k:'self',t:UI[lang].self};
+    if(hits(q,HELLO[lang])>=3) return {k:'hello',t:UI[lang].hello};
+    if(hits(q,THANKS[lang])>=3) return {k:'thanks',t:UI[lang].thanks};
     var best=null,score=0;
     for(var i=0;i<TOPICS.length;i++){
       var t=TOPICS[i],sc=hits(q,t.k[lang]||t.k.en);
       if(sc>score){score=sc;best=t}
     }
-    if(best&&score>=3) return best.a[lang];
-    return UI[lang].fallback;
+    if(best&&score>=3) return {k:best.id,t:best.a[lang]};
+    return {k:'fallback',t:UI[lang].fallback};
   }
 
   function loadVoices(){
@@ -433,10 +438,69 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     stopMouth();
     if(simTimer){clearTimeout(simTimer);simTimer=null}
   }
-  function speak(text){
-    stopTalk();
-    if(window.speechSynthesis){try{window.speechSynthesis.cancel()}catch(e){}}
-    if(!soundOn)return;
+  // ---- pre-recorded voice clips: voice/<lang>.json = {key:{d:ms,e:envelope,b:base64 mp3}}
+  var VOICE={},VSTATE={},vQueue={},curAudio=null,audioRaf=null,envNow=null;
+
+  function loadVoice(l,cb){
+    if(VSTATE[l]==='ready'){cb(true);return}
+    if(VSTATE[l]==='fail'){cb(false);return}
+    if(VSTATE[l]==='loading'){(vQueue[l]=vQueue[l]||[]).push(cb);return}
+    VSTATE[l]='loading';
+    var parts=['voice-'+l+'1.json','voice-'+l+'2.json'],got=0,fail=0,merged={};
+    parts.forEach(function(u){
+      fetch(u,{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+        for(var k in d)merged[k]=d[k];got++;
+      }).catch(function(){fail++}).then(function(){
+        if(got+fail<parts.length)return;
+        if(got){VOICE[l]=merged;VSTATE[l]='ready'}else{VSTATE[l]='fail'}
+        var q=vQueue[l]||[];vQueue[l]=[];
+        q.forEach(function(f){f(VSTATE[l]==='ready')});
+      });
+    });
+  }
+  function b64ToBlob(b64){
+    var bin=atob(b64),n=bin.length,u=new Uint8Array(n);
+    for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);
+    return new Blob([u],{type:'audio/mpeg'});
+  }
+  function mouthFromAudio(env){
+    envNow=env;
+    if(audioRaf)cancelAnimationFrame(audioRaf);
+    var m=$('avaMouth');if(m)m.classList.add('on');
+    (function loop(){
+      if(!curAudio||!envNow){audioRaf=null;return}
+      var i=Math.floor(curAudio.currentTime*25);
+      var a=envNow.charAt(i)?(+envNow.charAt(i))/9:0;
+      var target=0.06+0.94*a;
+      mouthLevel+=(target-mouthLevel)*(target>mouthLevel?0.5:0.35);
+      var mm=$('avaMouth');if(mm)mm.style.transform='scaleY('+mouthLevel.toFixed(3)+')';
+      audioRaf=requestAnimationFrame(loop);
+    })();
+  }
+  function playClip(l,key,done){
+    var c=VOICE[l]&&VOICE[l][key];
+    if(!c){done(false);return}
+    try{
+      if(curAudio){try{curAudio.pause()}catch(e){}}
+      var url=URL.createObjectURL(b64ToBlob(c.b));
+      var a=new Audio(url);
+      curAudio=a;
+      a.onended=a.onerror=function(){
+        try{URL.revokeObjectURL(url)}catch(e){}
+        if(curAudio===a)curAudio=null;
+        if(audioRaf){cancelAnimationFrame(audioRaf);audioRaf=null}
+        envNow=null;done(true);
+      };
+      var p=a.play();
+      if(p&&p.catch)p.catch(function(){done(false)});
+      var z=$('avaZoom');if(z)z.classList.add('speaking');
+      speaking=true;
+      mouthFromAudio(c.e);
+      if(a.requestVideoFrameCallback===undefined){}
+      return;
+    }catch(e){done(false)}
+  }
+  function legacySpeak(text){
     var tag=LANGTAG[lang]||'en-US';
     if(window.speechSynthesis&&typeof window.SpeechSynthesisUtterance!=='undefined'){
       try{
@@ -455,6 +519,22 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     var words=text.split(/\s+/).length;
     simTimer=setTimeout(stopTalk,Math.min(14000,Math.max(1800,words*340)));
   }
+  function speak(text,key){
+    stopTalk();
+    if(window.speechSynthesis){try{window.speechSynthesis.cancel()}catch(e){}}
+    if(!soundOn){startTalk(text);simTimer=setTimeout(stopTalk,Math.min(14000,Math.max(1800,text.split(/\s+/).length*340)));return}
+    var l=lang;
+    loadVoice(l,function(ok){
+      if(ok&&key){
+        var played=false;
+        playClip(l,key,function(finished){
+          if(!played){played=true;stopTalk()}
+        });
+        if(VOICE[l]&&VOICE[l][key])return;
+      }
+      legacySpeak(text);
+    });
+  }
 
   function addMsg(text,who){
     var log=$('avaLog');if(!log)return;
@@ -466,12 +546,12 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
   }
   function setBubble(text){var b=$('avaBubble');if(b)b.textContent=text}
 
-  function reply(text){setBubble(text);addMsg(text,'bot');speak(text)}
+  function reply(text,key){setBubble(text);addMsg(text,'bot');speak(text,key)}
 
   function ask(q){
     q=(q||'').trim();if(!q)return;
     addMsg(q,'me');
-    reply(answerFor(q));
+    var an=answerFor(q);reply(an.t,an.k);
   }
 
   function renderChips(){
@@ -481,7 +561,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
       if(!t.chip)return;
       var b=D.createElement('button');
       b.type='button';b.className='ava-chip';b.textContent=t.c[lang]||t.c.en;
-      b.addEventListener('click',function(){unlock();addMsg(t.c[lang]||t.c.en,'me');reply(t.a[lang]||t.a.en)});
+      b.addEventListener('click',function(){unlock();addMsg(t.c[lang]||t.c.en,'me');reply(t.a[lang]||t.a.en,t.id)});
       box.appendChild(b);
     });
   }
@@ -490,7 +570,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     if(!UI[c])c='en';
     lang=c;
     var s=UI[c];
-    var h=D.querySelector('.ava h2');if(h)h.textContent=s.h;
+    var h=D.querySelector('.ava>summary span');if(h)h.textContent=s.h;
     var st=$('avaStart');if(st)st.textContent='▶ '+s.start;
     var inp=$('avaInput');if(inp){inp.placeholder=s.ph;inp.setAttribute('aria-label',s.ph)}
     var sd=$('avaSend');if(sd)sd.textContent=s.send;
@@ -509,7 +589,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     D.removeEventListener('pointerdown',unlock,true);
     D.removeEventListener('keydown',unlock,true);
     var st=$('avaStart');if(st)st.parentNode.removeChild(st);
-    speak(UI[lang].greet);
+    speak(UI[lang].greet,'greet');
   }
 
   function blink(){
