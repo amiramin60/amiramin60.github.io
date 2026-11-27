@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-TWFT34uXbEU6szgzDrBMhzkr8d97rBBEPVOsxFHf9JE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; media-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-j06NBES60x3J7Ul0xPc/FNe/WRZyAquN6x6/nWFU+d8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; media-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Amir Amin"><meta property="og:title" content="Amir Amin"><meta property="og:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta property="og:url" content="https://amiramin60.github.io/"><meta property="og:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Amir Amin"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amir Amin"><meta name="twitter:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta name="twitter:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><title>Amir Amin</title>
 <meta name="description" content="Amir Amin: Logistics Operations Coordinator, Writer & Content Creator, Specialized Dog Trainer. Cairo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -348,6 +348,57 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     if(best&&score>=3) return {k:best.id,t:best.a[lang]};
     return {k:'fallback',t:UI[lang].fallback};
   }
+
+  // ---- mouth + speaking state
+  var mouthRaf=null,mouthEnv=null,mouthT0=0,mouthLevel=0.06;
+  function isAr(s){return /[\u0600-\u06FF]/.test(s)}
+  function sylCount(w){
+    var s=w.replace(/[^\p{L}]/gu,'').toLowerCase();if(!s)return 1;
+    if(isAr(s)){var n=(s.match(/[اويى]/g)||[]).length+1;return Math.max(1,Math.min(6,n))}
+    var m=s.match(/[aeiouyáéíóúü]+/g);return m?Math.max(1,Math.min(6,m.length)):1;
+  }
+  function hashAmp(seed){var x=Math.sin(seed*12.9898)*43758.5453;return x-Math.floor(x)}
+  function buildEnv(text){
+    var env=[],t=0,idx=0,seed=7,parts=text.split(/(\s+)/);
+    for(var i=0;i<parts.length;i++){
+      var w=parts[i];if(!w)continue;
+      if(/^\s+$/.test(w)){env.push({t:t,ci:idx,d:45,a:0.04});t+=45;idx+=w.length;continue}
+      var n=sylCount(w);
+      for(var k=0;k<n;k++){seed++;var amp=0.30+0.70*hashAmp(seed);var dur=80+Math.round(55*hashAmp(seed+31));env.push({t:t,ci:idx,d:dur,a:amp});t+=dur}
+      var tail=w.slice(-1);
+      if(/[.,!?;:،؟]/.test(tail)){env.push({t:t,ci:idx+w.length-1,d:230,a:0});t+=230}
+      else{env.push({t:t,ci:idx+w.length-1,d:55,a:0.06});t+=55}
+      idx+=w.length;
+    }
+    return {steps:env,total:t||600};
+  }
+  function envAt(ms){
+    var st=mouthEnv.steps;
+    for(var i=0;i<st.length;i++){if(ms<st[i].t+st[i].d)return {a:st[i].a,local:(ms-st[i].t)/st[i].d,ci:st[i].ci}}
+    return {a:0,local:1,ci:1e9};
+  }
+  function mouthFrame(){
+    if(!mouthEnv)return;
+    var ms=(performance.now?performance.now():Date.now())-mouthT0;
+    var e=envAt(ms),target=0.06+0.94*e.a;
+    mouthLevel+=(target-mouthLevel)*(target>mouthLevel?0.42:0.30);
+    var m=$('avaMouth');if(m)m.style.transform='scaleY('+mouthLevel.toFixed(3)+')';
+    if(ms>mouthEnv.total+220){stopMouth();return}
+    mouthRaf=requestAnimationFrame(mouthFrame);
+  }
+  function startMouth(text){
+    stopMouth();mouthEnv=buildEnv(text);mouthT0=(performance.now?performance.now():Date.now());mouthLevel=0.06;
+    var m=$('avaMouth');if(m)m.classList.add('on');
+    mouthRaf=requestAnimationFrame(mouthFrame);
+  }
+  function stopMouth(){
+    if(mouthRaf){cancelAnimationFrame(mouthRaf);mouthRaf=null}
+    mouthEnv=null;mouthLevel=0.06;
+    var m=$('avaMouth');if(m){m.classList.remove('on');m.style.transform='scaleY(0.06)'}
+  }
+  function syncMouth(ci){if(!mouthEnv)return;var st=mouthEnv.steps;for(var i=0;i<st.length;i++){if(st[i].ci>=ci){mouthT0=(performance.now?performance.now():Date.now())-st[i].t;return}}}
+  function startTalk(text){var z=$('avaZoom');if(z)z.classList.add('speaking');speaking=true;startMouth(text||'')}
+  function stopTalk(){var z=$('avaZoom');if(z)z.classList.remove('speaking');speaking=false;stopMouth();if(simTimer){clearTimeout(simTimer);simTimer=null}}
 
   // ---- pre-recorded voice clips: voice/<lang>.json = {key:{d:ms,e:envelope,b:base64 mp3}}
   var VOICE={},VSTATE={},vQueue={},curAudio=null,audioRaf=null,envNow=null;
