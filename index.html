@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-VOSinOQ+guMRNfZcqIYTY9X+ow+I4inpMgQuZVUHhaQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-E3hCP0KwozOm412kPRat4Jr6vLznQdNI+Kf9ioVW2vE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Amir Amin"><meta property="og:title" content="Amir Amin"><meta property="og:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta property="og:url" content="https://amiramin60.github.io/"><meta property="og:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Amir Amin"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amir Amin"><meta name="twitter:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta name="twitter:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><title>Amir Amin</title>
 <meta name="description" content="Amir Amin: Logistics Operations Coordinator, Writer & Content Creator, Specialized Dog Trainer. Cairo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,8 +92,6 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 .ava-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #avaMouth{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.06);opacity:0;transition:opacity .16s}
 #avaMouth.on{opacity:.88}
-#avaMouth.talk{animation:avaTalk .34s steps(1,end) infinite}
-@keyframes avaTalk{0%{transform:scaleY(.18)}20%{transform:scaleY(.95)}40%{transform:scaleY(.42)}60%{transform:scaleY(1)}80%{transform:scaleY(.3)}100%{transform:scaleY(.62)}}
 .ava-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);opacity:0}
 .ava-lid.blink{animation:avaBlink .18s ease-in-out}
 @keyframes avaBlink{0%,100%{transform:scaleY(0);opacity:0}45%,55%{transform:scaleY(1);opacity:.97}}
@@ -130,7 +128,7 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 .ava-zoom.speaking .ava-arm{animation-duration:2.6s}
 .ava-zoom.speaking .ava-tail{animation-duration:2.9s}
 .ava-zoom.speaking .ava-body{animation-duration:5s}
-@media(prefers-reduced-motion:reduce){.ava-breathe,.ava-body,.ava-arm,.ava-tail,.ava-mouth.talk,.ava-lid.blink{animation:none!important}.ava-zoom{transition:none}}
+@media(prefers-reduced-motion:reduce){.ava-breathe,.ava-body,.ava-arm,.ava-tail,.ava-lid.blink{animation:none!important}.ava-zoom{transition:none}}
 </style></head><body>
 <div class="wrap">
 <header class="hero">
@@ -354,17 +352,85 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     return pref[0]||list[0];
   }
 
-  function startTalk(){
-    var z=$('avaZoom'),m=$('avaMouth');
+  // ---- mouth animation: syllable envelope, synced to the utterance when the
+  // browser reports word boundaries, otherwise paced from the text itself.
+  var mouthRaf=null,mouthEnv=null,mouthT0=0,mouthLevel=0.06,mouthPos=0;
+
+  function isAr(s){return /[\u0600-\u06FF]/.test(s)}
+  function sylCount(w){
+    var s=w.replace(/[^\p{L}]/gu,'').toLowerCase();if(!s)return 1;
+    if(isAr(s)){var n=(s.match(/[اويى]/g)||[]).length+1;return Math.max(1,Math.min(6,n))}
+    var m=s.match(/[aeiouyáéíóúü]+/g);return m?Math.max(1,Math.min(6,m.length)):1;
+  }
+  function hashAmp(seed){var x=Math.sin(seed*12.9898)*43758.5453;return x-Math.floor(x)}
+  function buildEnv(text){
+    var env=[],t=0,idx=0,seed=7;
+    var parts=text.split(/(\s+)/);
+    for(var i=0;i<parts.length;i++){
+      var w=parts[i];
+      if(!w){continue}
+      if(/^\s+$/.test(w)){env.push({t:t,ci:idx,d:45,a:0.04});t+=45;idx+=w.length;continue}
+      var n=sylCount(w);
+      for(var k=0;k<n;k++){
+        seed++;
+        var amp=0.30+0.70*hashAmp(seed);
+        var dur=80+Math.round(55*hashAmp(seed+31));
+        env.push({t:t,ci:idx,d:dur,a:amp});t+=dur;
+      }
+      var tail=w.slice(-1);
+      if(/[.,!?;:،؟]/.test(tail)){env.push({t:t,ci:idx+w.length-1,d:230,a:0});t+=230}
+      else {env.push({t:t,ci:idx+w.length-1,d:55,a:0.06});t+=55}
+      idx+=w.length;
+    }
+    return {steps:env,total:t||600};
+  }
+  function envAt(ms){
+    var st=mouthEnv.steps;
+    for(var i=0;i<st.length;i++){
+      if(ms<st[i].t+st[i].d)return {a:st[i].a,local:(ms-st[i].t)/st[i].d,ci:st[i].ci};
+    }
+    return {a:0,local:1,ci:1e9};
+  }
+  function mouthFrame(){
+    if(!mouthEnv){return}
+    var ms=(performance.now?performance.now():Date.now())-mouthT0;
+    var e=envAt(ms),target=0.06+0.94*e.a;
+    // jaw eases in, snaps a touch faster closed: reads as speech, not a metronome
+    var k=target>mouthLevel?0.42:0.30;
+    mouthLevel+=(target-mouthLevel)*k;
+    var m=$('avaMouth');
+    if(m){m.style.transform='scaleY('+mouthLevel.toFixed(3)+')'}
+    if(ms>mouthEnv.total+220){stopMouth();return}
+    mouthRaf=requestAnimationFrame(mouthFrame);
+  }
+  function startMouth(text){
+    stopMouth();
+    mouthEnv=buildEnv(text);mouthT0=(performance.now?performance.now():Date.now());mouthLevel=0.06;
+    var m=$('avaMouth');if(m){m.classList.add('on')}
+    mouthRaf=requestAnimationFrame(mouthFrame);
+  }
+  function stopMouth(){
+    if(mouthRaf){cancelAnimationFrame(mouthRaf);mouthRaf=null}
+    mouthEnv=null;mouthLevel=0.06;
+    var m=$('avaMouth');if(m){m.classList.remove('on');m.style.transform='scaleY(0.06)'}
+  }
+  function syncMouth(charIndex){
+    if(!mouthEnv)return;
+    var st=mouthEnv.steps;
+    for(var i=0;i<st.length;i++){if(st[i].ci>=charIndex){mouthT0=(performance.now?performance.now():Date.now())-st[i].t;return}}
+  }
+
+  function startTalk(text){
+    var z=$('avaZoom');
     if(z)z.classList.add('speaking');
-    if(m){m.classList.add('on');m.classList.add('talk')}
     speaking=true;
+    startMouth(text||'');
   }
   function stopTalk(){
-    var z=$('avaZoom'),m=$('avaMouth');
+    var z=$('avaZoom');
     if(z)z.classList.remove('speaking');
-    if(m){m.classList.remove('talk');m.classList.remove('on')}
     speaking=false;
+    stopMouth();
     if(simTimer){clearTimeout(simTimer);simTimer=null}
   }
   function speak(text){
@@ -377,13 +443,15 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
         var u=new SpeechSynthesisUtterance(text);
         u.lang=tag;u.rate=.98;u.pitch=1.0;
         var v=pickVoice(tag);if(v)u.voice=v;
+        u.onstart=function(){startTalk(text)};
+        u.onboundary=function(ev){if(ev&&typeof ev.charIndex==='number')syncMouth(ev.charIndex)};
         u.onend=stopTalk;u.onerror=stopTalk;
         window.speechSynthesis.speak(u);
-        startTalk();
+        startTalk(text);
         return;
       }catch(e){}
     }
-    startTalk();
+    startTalk(text);
     var words=text.split(/\s+/).length;
     simTimer=setTimeout(stopTalk,Math.min(14000,Math.max(1800,words*340)));
   }
@@ -480,6 +548,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     scheduleBlink();
   }
   if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
+  window.__avaTalk=function(t){startTalk(t||UI[lang].greet)};
 })();
 
 </script>
