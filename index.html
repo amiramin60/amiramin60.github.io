@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-qiCZqzFihnQvoTMdBOP4cIdJcVSe/XCacXAw9wlwQ20='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; media-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-M1HLNapDOuotirIMiKl6PLw1d54AyhN5aRHwIMppu9Y='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; media-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Amir Amin"><meta property="og:title" content="Amir Amin"><meta property="og:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta property="og:url" content="https://amiramin60.github.io/"><meta property="og:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Amir Amin"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amir Amin"><meta name="twitter:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta name="twitter:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><title>Amir Amin</title>
 <meta name="description" content="Amir Amin: Logistics Operations Coordinator, Writer & Content Creator, Specialized Dog Trainer. Cairo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +135,9 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 .ava-zoom.speaking .ava-tail{animation-duration:2.9s}
 .ava-zoom.speaking .ava-body{animation-duration:5s}
 @media(prefers-reduced-motion:reduce){.ava-breathe,.ava-body,.ava-arm,.ava-tail,.ava-lid.blink{animation:none!important}.ava-zoom{transition:none}}
+
+.ava-replay{position:absolute;inset-inline-end:10px;bottom:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(224,184,114,.5);background:rgba(20,12,14,.7);color:#e0b872;font-size:14px;cursor:pointer;z-index:3}
+.ava-replay[hidden]{display:none}
 </style></head><body>
 <div class="wrap">
 <header class="hero">
@@ -446,7 +449,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     if(VSTATE[l]==='fail'){cb(false);return}
     if(VSTATE[l]==='loading'){(vQueue[l]=vQueue[l]||[]).push(cb);return}
     VSTATE[l]='loading';
-    var parts=['voice-'+l+'1.json','voice-'+l+'2.json'],got=0,fail=0,merged={};
+    var parts=['voice-'+l+'1.json?v=2','voice-'+l+'2.json?v=2'],got=0,fail=0,merged={};
     parts.forEach(function(u){
       fetch(u,{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
         for(var k in d)merged[k]=d[k];got++;
@@ -483,7 +486,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     try{
       if(curAudio){try{curAudio.pause()}catch(e){}}
       var url=URL.createObjectURL(b64ToBlob(c.b));
-      var a=new Audio(url);
+      var a=new Audio();a.playsInline=true;a.setAttribute('playsinline','');a.preload='auto';a.src=url;
       curAudio=a;
       a.onended=a.onerror=function(){
         try{URL.revokeObjectURL(url)}catch(e){}
@@ -500,42 +503,24 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
       return;
     }catch(e){done(false)}
   }
-  function legacySpeak(text){
-    var tag=LANGTAG[lang]||'en-US';
-    if(window.speechSynthesis&&typeof window.SpeechSynthesisUtterance!=='undefined'){
-      try{
-        var u=new SpeechSynthesisUtterance(text);
-        u.lang=tag;u.rate=.98;u.pitch=1.0;
-        var v=pickVoice(tag);if(v)u.voice=v;
-        u.onstart=function(){startTalk(text)};
-        u.onboundary=function(ev){if(ev&&typeof ev.charIndex==='number')syncMouth(ev.charIndex)};
-        u.onend=stopTalk;u.onerror=stopTalk;
-        window.speechSynthesis.speak(u);
-        startTalk(text);
-        return;
-      }catch(e){}
-    }
-    startTalk(text);
-    var words=text.split(/\s+/).length;
-    simTimer=setTimeout(stopTalk,Math.min(14000,Math.max(1800,words*340)));
-  }
   function speak(text,key){
     stopTalk();
     if(window.speechSynthesis){try{window.speechSynthesis.cancel()}catch(e){}}
     if(!soundOn){startTalk(text);simTimer=setTimeout(stopTalk,Math.min(14000,Math.max(1800,text.split(/\s+/).length*340)));return}
     var l=lang;
+    if(VOICE[l]&&key&&VOICE[l][key]){playClip(l,key,function(ok){if(!ok){stopTalk();showReplay(l,key)}});return}
     loadVoice(l,function(ok){
-      if(ok&&key){
-        var played=false;
-        playClip(l,key,function(finished){
-          if(!played){played=true;stopTalk()}
-        });
-        if(VOICE[l]&&VOICE[l][key])return;
-      }
-      legacySpeak(text);
+      if(ok&&key&&VOICE[l][key]){playClip(l,key,function(o){if(!o){stopTalk();showReplay(l,key)}});return}
+      stopTalk();showReplay(l,key);
     });
   }
-
+  function showReplay(l,key){
+    var b=$('avaReplay');
+    if(!b){b=D.createElement('button');b.id='avaReplay';b.type='button';b.className='ava-replay';b.textContent='\u25B6';b.setAttribute('aria-label','Play voice');
+      var host=$('avaBubble');if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);}
+    b.hidden=false;
+    b.onclick=function(){b.hidden=true;if(!key)return;loadVoice(l,function(ok){if(ok)playClip(l,key,function(){})})};
+  }
   function addMsg(text,who){
     var log=$('avaLog');if(!log)return;
     var d=D.createElement('div');
@@ -608,7 +593,8 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     applyLang(UI[docLang]?docLang:'en');
     if(window.speechSynthesis){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices}
     var orig=window.setLang;
-    window.setLang=function(c){if(typeof orig==='function')orig(c);applyLang(c)};
+    window.setLang=function(c){if(typeof orig==='function')orig(c);applyLang(c);loadVoice(lang,function(){})};
+    loadVoice(lang,function(){});
 
     var send=$('avaSend'),inp=$('avaInput');
     if(send)send.addEventListener('click',function(){unlock();ask(inp.value);inp.value=''});
@@ -629,6 +615,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
   }
   if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
   window.__avaTalk=function(t){startTalk(t||UI[lang].greet)};
+  window.__avaState=function(){return {vstate:VSTATE,keys:VOICE[lang]?Object.keys(VOICE[lang]):[],audio:curAudio?{t:+curAudio.currentTime.toFixed(2),paused:curAudio.paused,src:curAudio.src.slice(0,24)}:null,speaking:speaking,lang:lang}};
 })();
 
 </script>
