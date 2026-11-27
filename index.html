@@ -84,7 +84,7 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 .ava-stage{position:relative;display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(224,184,114,.26);background:radial-gradient(ellipse at 50% 0%,rgba(122,26,54,.5),rgba(6,5,7,.96) 68%);box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 0 70px rgba(122,26,54,.18);overflow:hidden}
 .ava-frame{position:relative;aspect-ratio:1/1;overflow:hidden;background:radial-gradient(ellipse 62% 56% at 50% 30%,rgba(122,26,54,.55),rgba(6,5,7,0) 74%)}
 .ava-zoom{position:absolute;inset:0;transform-origin:50% 30%;transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.ava-zoom.speaking{transform:translateY(6%) scale(1.2)}
+/* no camera zoom: all motion lives in the character layers */
 .ava-breathe{position:absolute;inset:0;animation:avaBreathe 5.4s ease-in-out infinite}
 @keyframes avaBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.7%) scale(1.007)}}
 .ava-img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
