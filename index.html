@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-j06NBES60x3J7Ul0xPc/FNe/WRZyAquN6x6/nWFU+d8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; media-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-praTiTZWxo1RrvbHmYpvcFUE/KKV/rhczFYAgVCou7o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src 'self'; media-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Amir Amin"><meta property="og:title" content="Amir Amin"><meta property="og:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta property="og:url" content="https://amiramin60.github.io/"><meta property="og:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Amir Amin"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amir Amin"><meta name="twitter:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta name="twitter:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><title>Amir Amin</title>
 <meta name="description" content="Amir Amin: Logistics Operations Coordinator, Writer & Content Creator, Specialized Dog Trainer. Cairo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +101,7 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 .ava-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);opacity:0}
 .ava-lid.blink{animation:avaBlink .18s ease-in-out}
 @keyframes avaBlink{0%,100%{transform:scaleY(0);opacity:0}45%,55%{transform:scaleY(1);opacity:.97}}
-.ava-bubble{margin:0;padding:14px 16px 16px;border-top:1px solid rgba(224,184,114,.2);background:rgba(6,5,8,.78);display:flex;flex-direction:column;gap:11px;min-height:96px;justify-content:space-between}
+.ava-bubble{margin:0;padding:14px 4px 16px;border-top:0;background:none;display:flex;flex-direction:column;gap:11px;min-height:96px;justify-content:space-between}
 .ava-bubble p{margin:0;color:#f6f0e4;font-size:15px;line-height:1.62;max-width:none}
 .ava-start{align-self:flex-start;font:inherit;font-size:13px;font-weight:700;color:#14100a;background:#e0b872;border:0;border-radius:999px;padding:9px 16px;min-height:38px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .ava-start:hover{background:#fff7e0}
@@ -138,6 +138,12 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 
 .ava-replay{position:absolute;inset-inline-end:10px;bottom:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(224,184,114,.5);background:rgba(20,12,14,.7);color:#e0b872;font-size:14px;cursor:pointer;z-index:3}
 .ava-replay[hidden]{display:none}
+
+.ava-perch{order:3;height:112px;width:auto;margin-inline-start:6px;margin-bottom:-30px;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.ava[open] .ava-perch{display:none}
+@keyframes avaDrop{0%{opacity:0;transform:translateY(-26px) scale(.86)}60%{opacity:1}100%{opacity:1;transform:none}}
+.ava[open] .ava-stage{animation:avaDrop .75s cubic-bezier(.2,.8,.2,1) both}
+@media(max-width:600px){.ava-perch{height:78px;margin-bottom:-22px}}
 </style></head><body>
 <div class="wrap">
 <header class="hero">
@@ -147,7 +153,7 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 <p class="role" data-i="r1">Logistics Operations Coordinator</p><p class="role" data-i="r2">Writer & Content Creator</p><p class="role" data-i="r3">Specialized Dog Trainer</p>
 </header>
 <main>
-<details class="abt sec ava" id="assistant"><summary><span>Meet Amir's assistant</span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="abt sec ava" id="assistant"><summary><span>Meet Amir's assistant</span><img class="ava-perch" id="avaPerch" alt="" aria-hidden="true" draggable="false"><svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <div class="ava-grid">
 <div class="ava-stage">
 <button type="button" class="ava-sound" id="avaSound" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 2.2v2.1a7.5 7.5 0 0 1 0 15.4v2.1a9.6 9.6 0 0 0 0-19.6z"/></svg></button>
@@ -566,6 +572,11 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
     var orig=window.setLang;
     window.setLang=function(c){if(typeof orig==='function')orig(c);applyLang(c);loadVoice(lang,function(){})};
     loadVoice(lang,function(){});
+    fetch('seated.json?v=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+      var bin=atob(d.b),n=bin.length,u=new Uint8Array(n);
+      for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);
+      var img=$('avaPerch');if(img)img.src=URL.createObjectURL(new Blob([u],{type:'image/webp'}));
+    }).catch(function(){});
 
     try{D.addEventListener('pointerdown',function(){unlockAudio()},{once:true,capture:true});D.addEventListener('touchstart',function(){unlockAudio()},{once:true,capture:true,passive:true})}catch(e){}
     var send=$('avaSend'),inp=$('avaInput');
