@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-oS4pt0IHdAhg6gLACkGkQwDMCqrZ2mbXEqfmhoZFeKg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src 'self'; media-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KArVXDBbbrTm8TA3zMOiG1R7i3Ex9M1l0Xv6RFBUFnU=' 'sha256-R/JPTG9Fl0eo880Gbh84TZgzXrdIhmQ7fADmA1vUb+E='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src 'self'; media-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noai, noimageai"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Amir Amin"><meta property="og:title" content="Amir Amin"><meta property="og:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta property="og:url" content="https://amiramin60.github.io/"><meta property="og:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Amir Amin"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amir Amin"><meta name="twitter:description" content="Logistics Operations Coordinator, Writer &amp; Content Creator, Specialized Dog Trainer. Cairo."><meta name="twitter:image" content="https://github.com/user-attachments/assets/a2555fca-e2b5-4d88-8b15-df74c79777ea"><title>Amir Amin</title>
 <meta name="description" content="Amir Amin: Logistics Operations Coordinator, Writer & Content Creator, Specialized Dog Trainer. Cairo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,7 +168,7 @@ button.sharebtn{cursor:pointer;font:inherit}.links button{display:flex;align-ite
 <div class="ava-zoom" id="avaZoom">
 <div class="ava-breathe">
 <div class="ava-body" id="avaBody">
-<img class="ava-img" id="avaBody" alt="Amir's assistant: a white shepherd character in a black tuxedo holding a red rose" draggable="false">
+<img class="ava-img" id="avaBodyImg" alt="Amir's assistant: a white shepherd character in a black tuxedo holding a red rose" draggable="false">
 <svg class="ava-face" viewBox="0 0 1254 1254" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="avM" cx="50%" cy="22%" r="78%"><stop offset="0%" stop-color="#5c1721"/><stop offset="55%" stop-color="#3a0d14"/><stop offset="100%" stop-color="#1d060a"/></radialGradient><linearGradient id="avL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fdfaf3"/><stop offset="70%" stop-color="#efe5d4"/><stop offset="100%" stop-color="#dfd3be"/></linearGradient><filter id="avS" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter></defs><ellipse id="avaMouth" cx="610" cy="271" rx="38" ry="18" fill="url(#avM)" filter="url(#avS)"/><ellipse class="ava-lid" cx="576" cy="176" rx="32" ry="18" fill="url(#avL)" filter="url(#avS)"/><ellipse class="ava-lid" cx="641" cy="178" rx="32" ry="18" fill="url(#avL)" filter="url(#avS)"/></svg>
 <img class="ava-arm" id="avaArm" alt="" draggable="false">
 <img class="ava-pose" id="avaPose" alt="" draggable="false">
@@ -448,7 +448,7 @@ document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener
   }
   function loadArt(){
     fetch('ava-art.json?v=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-      var m={body:'avaBody',arm:'avaArm',tail:'avaTail'};
+      var m={body:'avaBodyImg',arm:'avaArm',tail:'avaTail'};
       for(var k in m){var el=$(m[k]);if(el&&d[k])el.src=b64blob(d[k]);}
     }).catch(function(){});
   }
