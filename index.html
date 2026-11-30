@@ -242,7 +242,10 @@
       <label><span data-i18n="tp_name">Your name</span>
         <input type="text" id="tpName" autocomplete="name" required>
       </label>
-      <label><span data-i18n="tp_cat">Category</span>
+      <label><span data-i18n="tp_email">Your email (so Amir can reply)</span>
+        <input type="email" id="tpEmail" autocomplete="email">
+      </label>
+      <label class="full"><span data-i18n="tp_cat">Category</span>
         <select id="tpCat">
           <option value="novel" data-i18n="tp_c1">About the novel</option>
           <option value="logistics" data-i18n="tp_c2">Logistics work</option>
@@ -275,6 +278,32 @@
     <a href="#top" class="mono-cap foot-top" data-i18n="foot_top">Back to the top</a>
   </div>
 </footer>
+
+<div id="guide" class="guide">
+  <div id="guidePanel" class="guide-panel" hidden>
+    <div class="gp-head">
+      <span class="gp-tag" data-i18n="guide_tag">THE GUIDE</span>
+      <button type="button" id="guideClose" aria-label="Close">✕</button>
+    </div>
+    <p class="gp-title" data-i18n="guide_title">Ask the guide</p>
+    <div class="gp-bubble" id="guideBubble" aria-live="polite"></div>
+    <div class="gp-questions" id="guideQuestions"></div>
+    <form id="guideForm" class="gp-form">
+      <input type="text" id="guideInput" data-i18n-ph="guide_ask_ph" placeholder="ask me…" autocomplete="off">
+      <button type="submit" data-i18n="guide_ask_btn">Ask</button>
+    </form>
+    <p class="gp-hint" data-i18n="guide_hint">I talk only about what's on this page — and I answer out loud.</p>
+  </div>
+  <button type="button" id="guideBtn" class="guide-stage" aria-label="Ask the guide">
+    <span class="g-tilt">
+      <span class="g-ring" aria-hidden="true"></span>
+      <span class="g-dog" id="guideDog" aria-hidden="true"></span>
+      <span class="g-shadow" aria-hidden="true"></span>
+      <span class="g-tag" data-i18n="guide_tag">THE GUIDE</span>
+      <span class="g-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </span>
+  </button>
+</div>
 
 <script src="content.js"></script>
 <script src="app.js"></script>

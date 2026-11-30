@@ -41,7 +41,12 @@ function setLang(l, push){
   roleIdx = 0; $("#roleRotator").textContent = d.roles[0];
   // lang buttons
   $$(".lang-switch button").forEach(b => b.classList.toggle("on", b.getAttribute("data-lang") === l));
+  $$("[data-i18n-ph]").forEach(el => {
+    const k = el.getAttribute("data-i18n-ph");
+    if (d[k] !== undefined) el.setAttribute("placeholder", d[k]);
+  });
   buildDesk(currentWorld);
+  buildGuide();
   paintVoiceBtn();
   localStorage.setItem("manifest-lang", l);
   if (push) {
@@ -98,7 +103,8 @@ if (matchMedia("(hover:hover)").matches) {
     });
     row.addEventListener("mouseleave", () => preview.classList.remove("show"));
     row.addEventListener("mousemove", e => {
-      preview.style.left = Math.min(innerWidth - 270, e.clientX + 24) + "px";
+      const rtl = document.documentElement.dir === "rtl";
+      preview.style.left = (rtl ? Math.max(10, e.clientX - 274) : Math.min(innerWidth - 270, e.clientX + 24)) + "px";
       preview.style.top = Math.max(70, e.clientY - 70) + "px";
     });
   });
@@ -119,7 +125,13 @@ let currentWorld = "all";
 let voiceOn = true;
 const VOICE_TXT = { en:["VOICE ON","VOICE OFF"], es:["VOZ ACTIVADA","VOZ DESACTIVADA"], ar:["الصوت شغال","الصوت مقفول"] };
 const SPEAK_LANG = { en:"en-US", es:"es-ES", ar:"ar-EG" };
-function stopSpeak(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function setSpeaking(on){
+  const g = $("#guide"); if (!g) return;
+  g.classList.toggle("speaking", on);
+  g.classList.toggle("pose-point", on);
+  if (!on) g.classList.remove("pose-hold");
+}
+function stopSpeak(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); setSpeaking(false); }
 function speak(text){
   if (!voiceOn || !("speechSynthesis" in window)) return;
   stopSpeak();
@@ -127,6 +139,8 @@ function speak(text){
   u.lang = SPEAK_LANG[lang] || "en-US"; u.rate = 1;
   const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.indexOf(u.lang.slice(0,2)) === 0);
   if (vs.length) u.voice = vs[0];
+  u.onstart = () => setSpeaking(true);
+  u.onend = u.onerror = () => setSpeaking(false);
   speechSynthesis.speak(u);
 }
 function paintVoiceBtn(){
@@ -173,6 +187,7 @@ $$("#deskFilters button").forEach(b => b.addEventListener("click", () => {
 $("#tpForm").addEventListener("submit", e => {
   e.preventDefault();
   const name = $("#tpName").value.trim(), msg = $("#tpMsg").value.trim();
+  const replyTo = $("#tpEmail").value.trim();
   const cat = $("#tpCat"); const catLabel = cat.options[cat.selectedIndex].textContent;
   if (!name || !msg) return;
   const svg = $("#tpRoute"), path = $("#tpPath"), dot = $("#tpDot");
@@ -186,11 +201,74 @@ $("#tpForm").addEventListener("submit", e => {
     else {
       $("#tpStatus").textContent = I18N[lang].tp_sent;
       const subject = encodeURIComponent("Travelling Post — " + catLabel + " — from " + name);
-      const body = encodeURIComponent(msg + "\n\n— " + name + " (via amiramin60.github.io)");
+      const body = encodeURIComponent(msg + "\n\n— " + name + (replyTo ? "\nReply to: " + replyTo : "") + " (via amiramin60.github.io)");
       window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + subject + "&body=" + body, "_blank");
     }
   })(t0);
 });
+
+/* ---------- the guide (dog assistant) ---------- */
+let guideGreeted = false;
+function guideSay(text, aloud){
+  const b = $("#guideBubble"); if (b) b.textContent = text;
+  if (aloud !== false) speak(text);
+}
+function buildGuide(){
+  const box = $("#guideQuestions"); if (!box) return;
+  box.innerHTML = "";
+  QA.forEach(item => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "gp-q"; b.textContent = item.q[lang];
+    b.addEventListener("click", () => guideSay(item.a[lang]));
+    box.appendChild(b);
+  });
+  const bub = $("#guideBubble");
+  if (bub && !bub.textContent) bub.textContent = I18N[lang].guide_hello;
+}
+function matchQuestion(text){
+  const norm = s => s.toLowerCase().replace(/[\u064B-\u0652]/g, "").replace(/[^\p{L}\p{N}\s]/gu, " ");
+  const toks = norm(text).split(/\s+/).filter(t => t.length >= 3);
+  if (!toks.length) return null;
+  let best = null, bestScore = 0;
+  QA.forEach(item => {
+    const hay = norm(item.q.en + " " + item.q.es + " " + item.q.ar + " " + item.a[lang]);
+    let score = 0;
+    toks.forEach(t => { if (hay.indexOf(t) >= 0) score += (t.length >= 5 ? 2 : 1); });
+    if (score > bestScore) { bestScore = score; best = item; }
+  });
+  return bestScore >= 2 ? best : null;
+}
+const guideEl = $("#guide"), guidePanel = $("#guidePanel");
+$("#guideBtn").addEventListener("click", () => {
+  const opening = guidePanel.hidden;
+  guidePanel.hidden = !opening;
+  if (opening) {
+    guideEl.classList.add("pose-hold");
+    if (!guideGreeted) { guideGreeted = true; guideSay(I18N[lang].guide_hello); }
+    setTimeout(() => guideEl.classList.remove("pose-hold"), 2400);
+  } else stopSpeak();
+});
+$("#guideClose").addEventListener("click", () => { guidePanel.hidden = true; stopSpeak(); });
+$("#guideForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("#guideInput").value.trim(); if (!v) return;
+  $("#guideInput").value = "";
+  const m = matchQuestion(v);
+  guideSay(m ? m.a[lang] : I18N[lang].guide_fallback);
+});
+if (matchMedia("(hover:hover) and (prefers-reduced-motion: no-preference)").matches) {
+  const tilt = $(".g-tilt", guideEl); let raf = null;
+  addEventListener("mousemove", e => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      const r = $("#guideBtn").getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
+      const dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      tilt.style.transform = "rotateY(" + (dx * 14).toFixed(2) + "deg) rotateX(" + (-dy * 10).toFixed(2) + "deg)";
+    });
+  }, { passive:true });
+}
 
 /* ---------- init language ---------- */
 const qLang = new URLSearchParams(location.search).get("lang");

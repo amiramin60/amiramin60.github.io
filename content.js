@@ -79,9 +79,9 @@ const QA = [
         ar:"أيوه — للفرص المهنية والتعاون، سيرته الذاتية موجودة على الصفحة دي، وأسرع طريق هو طرد مسافر."}},
     {w:'contact', go:'#contact',
      q:{en:"Who are you?", es:"¿Quién eres?", ar:"انت مين؟"},
-     a:{en:"I'm the Desk of this page — a small set of answers Amir prepared and approved himself. Nothing here is improvised: if your question isn't listed, send a Travelling Post and Amir will read it himself.",
-        es:"Soy el Escritorio de esta página — un pequeño conjunto de respuestas que Amir preparó y aprobó personalmente. Nada aquí es improvisado: si tu pregunta no está en la lista, envía un Correo Viajero y Amir lo leerá personalmente.",
-        ar:"أنا مكتب الصفحة دي — شوية إجابات أمير جهّزها ووافق عليها بنفسه. مفيش هنا أي ارتجال: لو سؤالك مش في القايمة، ابعت طرد مسافر وأمير هيقراه بنفسه."}}
+     a:{en:"I'm the page guide — Amir's warehouse dog. I only talk about what's on this page: the novel, the logistics record, the two channels and the dog-care guide. Pick a question and I'll answer it out loud.",
+        es:"Soy el guía de esta página — el perro de almacén de Amir. Solo hablo de lo que hay en esta página: la novela, el registro logístico, los dos canales y la guía de perros. Elige una pregunta y te la respondo en voz alta.",
+        ar:"أنا مرشد الصفحة دي — كلب أمير بتاع المخزن. بتكلم بس عن اللي موجود في الصفحة دي: الرواية، والسجل اللوجستي، والقناتين، ودليل تربية الكلاب. اختار سؤال وهجاوبك بصوت عالٍ."}}
   ];
 
 const I18N = {
@@ -131,12 +131,17 @@ en: {
   desk_all:"All",
   contact_label:"FINAL ENTRY — CONTACT", contact_title:"Sign for it.",
   contact_intro:"The Travelling Post: write below, choose a category, and your message travels — by air or by sea — straight into Amir's Gmail.",
-  tp_name:"Your name", tp_cat:"Category", tp_msg:"Your message",
+  tp_name:"Your name", tp_email:"Your email (so Amir can reply)", tp_cat:"Category", tp_msg:"Your message",
   tp_c1:"About the novel", tp_c2:"Logistics work", tp_c3:"Videos & content", tp_c4:"Dog care", tp_c5:"Something else",
   tp_send:"Send the parcel", tp_sent:"On its way — your mail app opens next.",
   tp_direct:"Direct:", tp_copy:"Copy email", tp_copied:"Copied",
   foot_colo:"30.0444° N, 31.2357° E — CAIRO · SET IN SPACE GROTESK, ALEXANDRIA & PLEX · © MMXXVI AMIR AMIN",
-  foot_top:"Back to the top"
+  foot_top:"Back to the top",
+  guide_tag:"THE GUIDE", guide_title:"Ask the guide",
+  guide_hint:"I talk only about what's on this page — and I answer out loud.",
+  guide_hello:"Hello — I'm Amir's guide dog. Ask me about the novel, the work, the channels, or the dogs.",
+  guide_ask_ph:"ask me…", guide_ask_btn:"Ask",
+  guide_fallback:"That's beyond my page. I only know the novel, the logistics record, the two channels and the dog-care guide — pick a question from the list, or send Amir a Travelling Post."
 },
 es: {
   doc_title:"Amir Amin — El Manifiesto",
@@ -184,12 +189,17 @@ es: {
   desk_all:"Todo",
   contact_label:"ÚLTIMO REGISTRO — CONTACTO", contact_title:"Firma la entrega.",
   contact_intro:"El Correo Viajero: escribe abajo, elige una categoría, y tu mensaje viaja — por aire o por mar — directo al Gmail de Amir.",
-  tp_name:"Tu nombre", tp_cat:"Categoría", tp_msg:"Tu mensaje",
+  tp_name:"Tu nombre", tp_email:"Tu correo (para que Amir pueda responder)", tp_cat:"Categoría", tp_msg:"Tu mensaje",
   tp_c1:"Sobre la novela", tp_c2:"Trabajo logístico", tp_c3:"Vídeos y contenido", tp_c4:"Cuidado de perros", tp_c5:"Otra cosa",
   tp_send:"Enviar el paquete", tp_sent:"En camino — tu correo se abre enseguida.",
   tp_direct:"Directo:", tp_copy:"Copiar el correo", tp_copied:"Copiado",
   foot_colo:"30.0444° N, 31.2357° E — EL CAIRO · COMPUESTO EN SPACE GROTESK, ALEXANDRIA Y PLEX · © MMXXVI AMIR AMIN",
-  foot_top:"Volver arriba"
+  foot_top:"Volver arriba",
+  guide_tag:"EL GUÍA", guide_title:"Pregúntale al guía",
+  guide_hint:"Solo hablo de lo que hay en esta página — y respondo en voz alta.",
+  guide_hello:"Hola — soy el perro guía de Amir. Pregúntame por la novela, el trabajo, los canales o los perros.",
+  guide_ask_ph:"pregúntame…", guide_ask_btn:"Preguntar",
+  guide_fallback:"Eso queda fuera de mi página. Solo conozco la novela, el registro logístico, los dos canales y la guía de perros — elige una pregunta de la lista, o envía a Amir un Correo Viajero."
 },
 ar: {
   doc_title:"أمير أمين — البيان",
@@ -237,11 +247,16 @@ ar: {
   desk_all:"الكل",
   contact_label:"القيد الأخير — تواصل", contact_title:"وقّع بالاستلام.",
   contact_intro:"البريد المسافر: اكتب تحت، اختار تصنيف، ورسالتك هتسافر — جوًا أو بحرًا — على جيميل أمير مباشرة.",
-  tp_name:"اسمك", tp_cat:"التصنيف", tp_msg:"رسالتك",
+  tp_name:"اسمك", tp_email:"إيميلك (علشان أمير يقدر يرد)", tp_cat:"التصنيف", tp_msg:"رسالتك",
   tp_c1:"عن الرواية", tp_c2:"شغل لوجستي", tp_c3:"فيديوهات ومحتوى", tp_c4:"تربية كلاب", tp_c5:"حاجة تانية",
   tp_send:"ابعت الطرد", tp_sent:"في الطريق — بريدك هيفتح دلوقتي.",
   tp_direct:"مباشرة:", tp_copy:"انسخ الإيميل", tp_copied:"اتنسخ",
   foot_colo:"30.0444° شمالًا، 31.2357° شرقًا — القاهرة · مضبوط بخطوط Space Grotesk وAlexandria وPlex · © ٢٠٢٦ أمير أمين",
-  foot_top:"ارجع لفوق"
+  foot_top:"ارجع لفوق",
+  guide_tag:"المرشد", guide_title:"اسأل المرشد",
+  guide_hint:"بتكلم بس عن اللي موجود في الصفحة دي — وبجاوب بصوت عالٍ.",
+  guide_hello:"أهلاً — أنا كلب أمير المرشد. اسألني عن الرواية، أو الشغل، أو القنوات، أو الكلاب.",
+  guide_ask_ph:"اسألني…", guide_ask_btn:"اسأل",
+  guide_fallback:"دا برّه صفحتي. أنا أعرف بس الرواية، والسجل اللوجستي، والقناتين، ودليل تربية الكلاب — اختار سؤال من القايمة، أو ابعت لأمير طرد مسافر."
 }
 };
