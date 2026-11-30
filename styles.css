@@ -135,3 +135,20 @@ html[dir="rtl"] .ship-scene{border-left:none;border-right:3px solid var(--gold);
 .secret-note{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--gold2);margin-top:1.6rem;padding-left:1rem;border-left:2px solid var(--gold)}
 html[dir="rtl"] .secret-note{padding-left:0;padding-right:1rem;border-left:none;border-right:2px solid var(--gold)}
 .revisions{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin-top:1.4rem;line-height:1.9}
+
+.ship-box input[type="text"]{width:100%;background:rgba(6,11,24,.7);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:var(--sans);font-size:1rem;padding:.8rem;margin:.4rem 0 1rem}
+.ship-box input[type="text"]:focus{outline:2px solid var(--gold);border-color:transparent}
+.certificate{position:relative;margin-top:1.6rem;background:#f5ecd7;color:#1c2434;border-radius:10px;padding:1.6rem;font-family:var(--mono);box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden}
+.cert-head{display:flex;justify-content:space-between;gap:1rem;font-size:.72rem;letter-spacing:.18em;border-bottom:2px solid #1c2434;padding-bottom:.6rem;margin-bottom:1rem}
+.cert-row{font-size:.85rem;margin:.35rem 0}
+.cert-k{opacity:.55;letter-spacing:.14em;font-size:.7rem}
+.cert-finding{font-size:.95rem;line-height:1.7;margin-top:.4rem}
+.cert-duty{font-size:.8rem;margin-top:.8rem;font-style:italic}
+.cert-foot{font-size:.68rem;letter-spacing:.12em;margin-top:1.4rem;opacity:.7}
+.cert-stamp{position:absolute;top:3.4rem;right:1.2rem;font-family:var(--mono);font-weight:700;letter-spacing:.14em;font-size:.8rem;padding:.5rem .9rem;border:3px solid;border-radius:6px;transform:rotate(-8deg);animation:stampIn .35s ease-out}
+.cert-stamp.ok{color:#2e7d32;border-color:#2e7d32}
+.cert-stamp.held{color:#b3402a;border-color:#b3402a}
+html[dir="rtl"] .cert-stamp{right:auto;left:1.2rem}
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-16deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.cert-actions{margin-top:1.2rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.cert-again-btn{color:#1c2434;border-color:#1c2434}

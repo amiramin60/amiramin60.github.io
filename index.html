@@ -223,6 +223,38 @@
     </div>
   </section>
 
+  <section class="chapter" id="customs">
+    <div class="chapter-head reveal">
+      <span class="chapter-no">⚖</span>
+      <div>
+        <p class="chapter-kicker" data-i18n="customs_kicker">FINAL STATION — CUSTOMS &amp; CLEARANCE</p>
+        <h2 data-i18n="customs_title">The Customs Desk</h2>
+      </div>
+    </div>
+    <p class="epilogue-text reveal" data-i18n="customs_intro">Every traveller carries something. Declare yours — a profession, a hobby, the odd thing you carry around — and this desk will inspect it, classify it, and stamp your clearance. No forms in triplicate. Almost no forms at all.</p>
+    <div class="ship-box reveal">
+      <div id="customs-form">
+        <label class="note-label" for="customs-input" data-i18n="customs_label">WHAT DO YOU CARRY?</label>
+        <input id="customs-input" type="text" maxlength="60" placeholder="accountant, amateur beekeeper, grief, a guitar…">
+        <button class="btn btn-gold" id="customs-btn" data-i18n="customs_btn">Declare</button>
+      </div>
+    </div>
+    <div id="cert" class="certificate" hidden>
+      <div class="cert-head"><span data-i18n="cert_title">CLEARANCE CERTIFICATE</span><span id="cert-track"></span></div>
+      <p class="cert-row"><span class="cert-k" data-i18n="cert_declared">DECLARED</span> <span id="cert-item"></span></p>
+      <p class="cert-row"><span class="cert-k" data-i18n="cert_code">HS CODE</span> <span id="cert-code"></span></p>
+      <p class="cert-row"><span class="cert-k" data-i18n="cert_find">FINDING</span></p>
+      <p class="cert-finding" id="cert-finding"></p>
+      <p class="cert-duty" id="cert-duty"></p>
+      <div class="cert-stamp" id="cert-stamp"></div>
+      <p class="cert-foot" data-i18n="cert_foot">Cleared at amiramin60.github.io — One Person. Four Worlds.</p>
+      <div class="cert-actions">
+        <button class="btn btn-gold" id="cert-copy" data-i18n="copy_link">Copy share link</button>
+        <button class="btn btn-ghost cert-again-btn" id="cert-again" data-i18n="declare_again">Declare another</button>
+      </div>
+    </div>
+  </section>
+
   <section class="chapter epilogue" id="next">
     <div class="chapter-head reveal">
       <span class="chapter-no">V</span>
@@ -233,7 +265,7 @@
     </div>
     <p class="epilogue-text reveal" data-i18n="epilogue_text">A second book is taking shape, the channels grow episode by episode, and the manifest always has a next shipment. This page is a living manuscript — it changes as the story does.</p>
 
-    <p class="revisions reveal" data-i18n="revisions_text">MANIFEST REVISIONS — 30 NOV 2026: rebuilt as Four Worlds · Ship a Sentence added · custody chain completed · field notes added. This page keeps moving.</p>
+    <p class="revisions reveal" data-i18n="revisions_text">MANIFEST REVISIONS — 30 NOV 2026: rebuilt as Four Worlds · Ship a Sentence added · custody chain completed · field notes added · the Customs Desk opened. This page keeps moving.</p>
     <div class="assistant-card reveal">
       <p class="note-label" data-i18n="assistant_label">MEET AMIR'S ASSISTANT</p>
       <p data-i18n="assistant_text">Welcome. I'm the assistant on Amir's page. Ask me about his work, his novel, his projects, or how to reach him — the fastest way is email.</p>

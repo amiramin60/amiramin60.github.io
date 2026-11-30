@@ -47,7 +47,25 @@ en: {
   secret_author:"Secretly logistics: a plot twist is a delayed container — everything downstream rearranges around it.",
   secret_creator:"Secretly logistics: every video is a shipment — the script is the packing list, the edit is customs, publishing is delivery.",
   secret_companion:"Secretly logistics: house-training is inventory rotation — the right thing, in the right place, at the right time.",
-  revisions_text:"MANIFEST REVISIONS — 30 NOV 2026: rebuilt as Four Worlds · Ship a Sentence added · custody chain completed · field notes added. This page keeps moving.",
+  revisions_text:"MANIFEST REVISIONS — 30 NOV 2026: rebuilt as Four Worlds · Ship a Sentence added · custody chain completed · field notes added · the Customs Desk opened. This page keeps moving.",
+  customs_kicker:"FINAL STATION — CUSTOMS & CLEARANCE", customs_title:"The Customs Desk",
+  customs_intro:"Every traveller carries something. Declare yours — a profession, a hobby, the odd thing you carry around — and this desk will inspect it, classify it, and stamp your clearance. No forms in triplicate. Almost no forms at all.",
+  customs_label:"WHAT DO YOU CARRY?", customs_ph:"accountant, amateur beekeeper, grief, a guitar…", customs_btn:"Declare",
+  cert_title:"CLEARANCE CERTIFICATE", cert_declared:"DECLARED", cert_code:"HS CODE", cert_find:"FINDING",
+  stamp_cleared:"CLEARED", stamp_held:"HELD FOR FURTHER QUESTIONING",
+  find_declared:"Declared: one {item}.",
+  find_author:"Inspection finds Author traits — ink on the fingers, whole worlds in the luggage.",
+  find_operator:"Inspection finds Operator traits — everything labelled, nothing ever late.",
+  find_creator:"Inspection finds Creator traits — carries light around and edits it into stories.",
+  find_companion:"Inspection finds Companion traits — tends to others without being asked.",
+  find_heart:"Inspection finds a human who carries other humans. Rare cargo. Handle with gratitude.",
+  find_none:"Inspection finds no contraband — only the most interesting kind of cargo: an unlabelled one.",
+  find_class:"Classification: {c}.", find_held_reason:"Reason: {r}.",
+  duty_line:"Duty payable: one story, to be paid within 30 days.",
+  classes:"Dual-Use Human|Certified Original|Frequent Traveller Between Worlds|Single-Origin Soul|Priority Cargo",
+  held_reasons:"Insufficient snacks declared|Undeclared daydreams in the side pocket|Too many unfinished stories|Suspiciously high hopes, undeclared|A second heart was found that is not on the form",
+  copy_link:"Copy share link", copied:"Copied!", declare_again:"Declare another",
+  cert_foot:"Cleared at amiramin60.github.io — One Person. Four Worlds.",
   ship_kicker:"INTERLUDE — AN INTERACTIVE SHIPMENT", ship_title:"Ship a Sentence",
   ship_intro:"Write one sentence — a wish, a line from your life, anything. We seal it into a container, give it a tracking number, and ship it across the worlds of this page. Journeys take real time: come back to watch it move, and when it is delivered, a small scene will be waiting for you.",
   ship_label:"YOUR SENTENCE", ship_ph:"One sentence, sealed with care…", ship_btn:"Seal & Ship It",
@@ -106,7 +124,25 @@ es: {
   secret_author:"En secreto, logística: un giro de trama es un contenedor retrasado; todo lo demás se reorganiza a su alrededor.",
   secret_creator:"En secreto, logística: cada video es un envío: el guion es la lista de empaque, la edición es la aduana y la publicación es la entrega.",
   secret_companion:"En secreto, logística: educar a un cachorro en casa es rotación de inventario: lo correcto, en el lugar correcto, en el momento correcto.",
-  revisions_text:"REVISIONES DEL MANIFIESTO — 30 NOV 2026: reconstruido como Cuatro Mundos · se añadió Envía una Frase · cadena de custodia completada · notas de campo añadidas. Esta página sigue en movimiento.",
+  revisions_text:"REVISIONES DEL MANIFIESTO — 30 NOV 2026: reconstruido como Cuatro Mundos · se añadió Envía una Frase · cadena de custodia completada · notas de campo añadidas · se abrió la Mesa de Aduanas. Esta página sigue en movimiento.",
+  customs_kicker:"ÚLTIMA ESTACIÓN — ADUANAS Y DESPACHO", customs_title:"La Mesa de Aduanas",
+  customs_intro:"Todo viajero lleva algo. Declara lo tuyo — una profesión, un pasatiempo, esa cosa rara que siempre llevas contigo — y esta mesa lo inspeccionará, lo clasificará y sellará tu despacho. Sin formularios por triplicado. Casi sin formularios.",
+  customs_label:"¿QUÉ LLEVAS CONTIGO?", customs_ph:"contable, apicultor aficionado, duelo, una guitarra…", customs_btn:"Declarar",
+  cert_title:"CERTIFICADO DE DESPACHO", cert_declared:"DECLARADO", cert_code:"CÓDIGO SA", cert_find:"RESULTADO",
+  stamp_cleared:"DESPACHADO", stamp_held:"RETENIDO PARA INTERROGATORIO",
+  find_declared:"Declarado: un(a) {item}.",
+  find_author:"La inspección encuentra rasgos de Autor: tinta en los dedos y mundos enteros en el equipaje.",
+  find_operator:"La inspección encuentra rasgos de Operador: todo etiquetado y nada llega tarde, jamás.",
+  find_creator:"La inspección encuentra rasgos de Creador: lleva la luz consigo y la edita hasta volverla historias.",
+  find_companion:"La inspección encuentra rasgos de Compañero: cuida de los demás sin que se lo pidan.",
+  find_heart:"La inspección encuentra a un humano que carga a otros humanos. Carga rara. Tratar con gratitud.",
+  find_none:"Sin contrabando: solo el tipo de carga más interesante, la que no lleva etiqueta.",
+  find_class:"Clasificación: {c}.", find_held_reason:"Motivo: {r}.",
+  duty_line:"Derecho a pagar: una historia, dentro de 30 días.",
+  classes:"Humano de Doble Uso|Original Certificado|Viajero Frecuente entre Mundos|Alma de Origen Único|Carga Prioritaria",
+  held_reasons:"Snacks declarados insuficientes|Sueños despiertos no declarados en el bolsillo lateral|Demasiadas historias sin terminar|Esperanzas sospechosamente altas, no declaradas|Se encontró un segundo corazón que no figura en el formulario",
+  copy_link:"Copiar enlace para compartir", copied:"¡Copiado!", declare_again:"Declarar otra cosa",
+  cert_foot:"Despachado en amiramin60.github.io — Una Persona. Cuatro Mundos.",
   ship_kicker:"INTERLUDIO — UN ENVÍO INTERACTIVO", ship_title:"Envía una Frase",
   ship_intro:"Escribe una frase: un deseo, una línea de tu vida, lo que sea. La sellamos en un contenedor, le damos un número de seguimiento y la enviamos a través de los mundos de esta página. El viaje toma tiempo real: vuelve para verla moverse, y cuando se entregue, una pequeña escena te estará esperando.",
   ship_label:"TU FRASE", ship_ph:"Una frase, sellada con cuidado…", ship_btn:"Sellar y Enviar",
@@ -165,7 +201,25 @@ ar: {
   secret_author:"في السر، لوجستيات: الحبكة المفاجئة حاوية تأخرت — وكل ما بعدها يعيد ترتيب نفسه حولها.",
   secret_creator:"في السر، لوجستيات: كل فيديو شحنة — النص قائمة التعبئة، والمونتاج هو الجمارك، والنشر هو التسليم.",
   secret_companion:"في السر، لوجستيات: تدريب الجرو على البيت هو تدوير مخزون — الشيء الصحيح، في المكان الصحيح، في الوقت الصحيح.",
-  revisions_text:"مراجعات البيان — ٣٠ نوفمبر ٢٠٢٦: أُعيد البناء كأربعة عوالم · أُضيفت «اشحن جملة» · اكتملت سلسلة الحيازة · أُضيفت ملاحظات ميدانية. هذه الصفحة ما زالت تتحرك.",
+  revisions_text:"مراجعات البيان — ٣٠ نوفمبر ٢٠٢٦: أُعيد البناء كأربعة عوالم · أُضيفت «اشحن جملة» · اكتملت سلسلة الحيازة · أُضيفت ملاحظات ميدانية · افتُتح مكتب الجمارك. هذه الصفحة ما زالت تتحرك.",
+  customs_kicker:"المحطة الأخيرة — الجمارك والتخليص", customs_title:"مكتب الجمارك",
+  customs_intro:"كل مسافر يحمل شيئًا. صرّح بما تحمله — مهنة، أو هواية، أو ذلك الشيء الغريب الذي تحمله معك دائمًا — وسيقوم هذا المكتب بفحصه وتصنيفه وختم تخليصك. بلا نماذج من ثلاث نسخ. تقريبًا بلا نماذج إطلاقًا.",
+  customs_label:"ما الذي تحمله؟", customs_ph:"محاسب، مربي نحل هاوٍ، حزن، جيتار…", customs_btn:"صرّح الآن",
+  cert_title:"شهادة تخليص", cert_declared:"المُصرَّح به", cert_code:"الرمز المنسق", cert_find:"نتيجة الفحص",
+  stamp_cleared:"تم التخليص", stamp_held:"محتجَز لمزيد من الاستجواب",
+  find_declared:"المُصرَّح به: «{item}».",
+  find_author:"يكشف الفحص عن صفات المؤلف — حبر على الأصابع، وعوالم كاملة في الحقيبة.",
+  find_operator:"يكشف الفحص عن صفات المشغّل — كل شيء مُعلَّم، ولا شيء يتأخر أبدًا.",
+  find_creator:"يكشف الفحص عن صفات الصانع — يحمل الضوء معه ويحرّره قصصًا.",
+  find_companion:"يكشف الفحص عن صفات الرفيق — يعتني بالآخرين دون أن يُطلب منه.",
+  find_heart:"يكشف الفحص عن إنسان يحمل بشرًا آخرين. حمولة نادرة — تُعامل بامتنان.",
+  find_none:"لا مهربات هنا — فقط أمتع أنواع الحمولة: حمولة بلا بطاقة.",
+  find_class:"التصنيف: {c}.", find_held_reason:"السبب: {r}.",
+  duty_line:"الرسوم المستحقة: قصة واحدة، تُدفع خلال ٣٠ يومًا.",
+  classes:"إنسان متعدد الاستخدامات|أصلي معتمد|مسافر دائم بين العوالم|روح أحادية المنشأ|حمولة ذات أولوية",
+  held_reasons:"لم يُصرَّح بسناكس كافية|أحلام يقظة غير مُصرَّح بها في الجيب الجانبي|قصص غير منتهية أكثر من اللازم|آمال مرتفعة بشكل مريب، غير مُصرَّح بها|وُجد قلب ثانٍ غير مسجل في النموذج",
+  copy_link:"انسخ رابط المشاركة", copied:"تم النسخ!", declare_again:"صرّح بشيء آخر",
+  cert_foot:"خُلّص في amiramin60.github.io — شخص واحد. أربعة عوالم.",
   ship_kicker:"استراحة — شحنة تفاعلية", ship_title:"اشحن جملة",
   ship_intro:"اكتب جملة واحدة — أمنية، أو سطرًا من حياتك، أو أي شيء. نختمها في حاوية ونعطيها رقم تتبع ونشحنها عبر عوالم هذه الصفحة. الرحلة تأخذ وقتًا حقيقيًا: ارجع لتراها تتحرك، وحين تُسلَّم ستجد مشهدًا صغيرًا في انتظارك.",
   ship_label:"جملتك", ship_ph:"جملة واحدة، مختومة بعناية…", ship_btn:"اختم واشحن",
@@ -268,3 +322,89 @@ if(shipAgain){
 document.querySelectorAll('.lang-switch button').forEach(b=> b.addEventListener('click', ()=> setTimeout(applyExtras, 0)));
 applyExtras();
 setInterval(renderShip, 60000);
+
+// ---- The Customs Desk ----
+const WORLD_KEYS = [
+  ['find_companion', ['dog','perro','كلب','cat','gato','قط','animal','pet','حيوان']],
+  ['find_heart', ['nurse','doctor','teacher','mother','father','medic','care','ممرض','طبيب','معلم','enfermer','maestr','madre','padre','cuidad']],
+  ['find_author', ['writ','novel','poet','book','author','كاتب','رواي','شعر','كتاب','escrib','poeta','libro','autor']],
+  ['find_operator', ['logist','ship','warehouse','truck','cargo','supply','مخزن','لوجست','شحن','almac','envi','camion']],
+  ['find_creator', ['video','youtube','film','music','photo','camera','فيديو','تصوير','موسيق','foto','camar']]
+];
+let declaredItem = null;
+function hashStr(s){ let x = 0; for(let i = 0; i < s.length; i++){ x = (x * 31 + s.charCodeAt(i)) >>> 0; } return x; }
+function renderCert(item){
+  const d = curDict();
+  const cert = document.getElementById('cert');
+  if(!cert) return;
+  declaredItem = item;
+  const hx = hashStr(item.toLowerCase());
+  const low = item.toLowerCase();
+  let trait = d.find_none;
+  for(const [key, words] of WORLD_KEYS){ if(words.some(w => low.includes(w))){ trait = d[key]; break; } }
+  const classes = (d.classes || '').split('|');
+  const reasons = (d.held_reasons || '').split('|');
+  const held = hx % 5 === 0;
+  const cls = classes[(hx >> 5) % classes.length];
+  let finding = (d.find_declared || '').replace('{item}', item) + ' ' + trait + ' ' + (d.find_class || '').replace('{c}', cls);
+  const duty = document.getElementById('cert-duty');
+  if(held){ finding += ' ' + (d.find_held_reason || '').replace('{r}', reasons[(hx >> 3) % reasons.length]); duty.textContent = ''; }
+  else { duty.textContent = d.duty_line || ''; }
+  document.getElementById('cert-item').textContent = item;
+  document.getElementById('cert-code').textContent = (1000 + (hx % 9000)) + '.' + String((hx >> 4) % 100).padStart(2, '0') + ' · SOUL-GRADE ' + 'ABCDE'[hx % 5];
+  document.getElementById('cert-track').textContent = 'CLR-' + hx.toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+  document.getElementById('cert-finding').textContent = finding;
+  const stamp = document.getElementById('cert-stamp');
+  stamp.textContent = held ? d.stamp_held : d.stamp_cleared;
+  stamp.className = 'cert-stamp ' + (held ? 'held' : 'ok');
+  cert.hidden = false;
+}
+function customsExtras(){
+  const d = curDict();
+  const inp = document.getElementById('customs-input');
+  if(inp && d.customs_ph) inp.placeholder = d.customs_ph;
+  if(declaredItem) renderCert(declaredItem);
+}
+const customsBtn = document.getElementById('customs-btn');
+if(customsBtn){
+  customsBtn.addEventListener('click', ()=>{
+    const inp = document.getElementById('customs-input');
+    const v = (inp.value || '').trim();
+    if(!v){ inp.focus(); return; }
+    try{ localStorage.setItem('amir-declared', v); }catch(e){}
+    renderCert(v);
+    document.getElementById('cert').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+}
+const certAgain = document.getElementById('cert-again');
+if(certAgain){
+  certAgain.addEventListener('click', ()=>{
+    declaredItem = null;
+    try{ localStorage.removeItem('amir-declared'); }catch(e){}
+    document.getElementById('cert').hidden = true;
+    const inp = document.getElementById('customs-input');
+    inp.value = ''; inp.focus();
+  });
+}
+const certCopy = document.getElementById('cert-copy');
+if(certCopy){
+  certCopy.addEventListener('click', ()=>{
+    if(!declaredItem) return;
+    const link = location.origin + location.pathname + '#d=' + btoa(unescape(encodeURIComponent(declaredItem)));
+    const done = ()=>{ const d = curDict(); certCopy.textContent = d.copied || 'Copied!'; setTimeout(()=>{ certCopy.textContent = d.copy_link || 'Copy share link'; }, 2000); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(done).catch(done); } else { done(); }
+  });
+}
+document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', ()=> setTimeout(customsExtras, 0)));
+(function initCustoms(){
+  customsExtras();
+  let item = null;
+  if(location.hash.startsWith('#d=')){
+    try{ item = decodeURIComponent(escape(atob(location.hash.slice(3)))); }catch(e){}
+  }
+  if(!item){ try{ item = localStorage.getItem('amir-declared'); }catch(e){} }
+  if(item){
+    renderCert(item);
+    if(location.hash.startsWith('#d=')) setTimeout(()=> document.getElementById('cert').scrollIntoView({block:'center'}), 400);
+  }
+})();
