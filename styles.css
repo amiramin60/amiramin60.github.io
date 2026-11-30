@@ -1,6 +1,6 @@
 :root{
   --bg:#060b18; --bg2:#0a1226; --panel:#0d1730; --panel2:#101d3d;
-  --gold:#d4af37; --gold2:#f0d98c; --ink:#eef1f8; --muted:#9aa7c7;
+  --gold:#d4af37; --gold2:#f0d98c; --ink:#eef1f8; --muted:#b9c5da;
   --line:rgba(212,175,55,.28); --mono:'IBM Plex Mono',monospace;
   --serif:'Cinzel',serif; --sans:'Manrope',system-ui,sans-serif;
 }
@@ -100,8 +100,8 @@ img{max-width:100%;display:block}
 .footer-line{margin:2.2rem 0 3rem;color:var(--muted);font-size:.85rem;font-family:var(--mono);letter-spacing:.06em}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
+html.io-ok .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+html.io-ok .reveal.in{opacity:1;transform:none}
 
 /* RTL */
 html[dir="rtl"] body{font-family:'Tajawal',var(--sans)}
@@ -156,3 +156,8 @@ html[dir="rtl"] .cert-stamp{right:auto;left:1.2rem}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
 }
+
+/* audit round fixes */
+.orbit-wrap:hover .orbit-ring, .orbit-wrap:focus-within .orbit-ring{animation-play-state:paused}
+.ship-code,.stamp,.manifest-line,.cert-head,.cert-row,.cargo-line,.ship-step,.revisions{font-variant-numeric:tabular-nums}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}

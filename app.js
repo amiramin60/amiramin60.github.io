@@ -254,10 +254,13 @@ try{
 }catch(e){}
 
 // Reveal on scroll
-const io = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('io-ok');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+}
 
 
 // ---- Ship a Sentence + Shift Clock ----
