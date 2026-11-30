@@ -57,6 +57,7 @@ function setLang(l, push){
   const gp = $("#guidePanel"); if (gp) { gp.hidden = true; const gb2 = $("#guideBtn"); if (gb2) gb2.setAttribute("aria-expanded", "false"); }
   buildDesk(currentWorld);
   buildGuide();
+  buildFilings(); applyTrack(); calcDm(); calcCb(); paintKennel();
   paintVoiceBtn();
   localStorage.setItem("manifest-lang", l);
   if (push) {
@@ -358,6 +359,67 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion: no-preference)").matc
     });
   }, { passive:true });
   document.addEventListener("mouseleave", () => { tilt.style.transform = ""; });
+}
+
+
+/* ---------- v10.5: filings, career tracker, desk tools, kennel note ---------- */
+function buildFilings(){
+  const ul = $("#filingsList"); if (!ul) return;
+  ul.innerHTML = FILINGS.map(f =>
+    '<li><span class="fil-d">' + f.d + '</span><a href="' + f.href + '" target="_blank" rel="noopener">' + f.text[lang] + '</a></li>'
+  ).join("");
+}
+function normQ(s){ return (s || "").toLowerCase().replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي"); }
+function applyTrack(){
+  const inp = $("#trackInput"); if (!inp) return;
+  const q = normQ(inp.value.trim());
+  $$(".waybill tbody tr").forEach(tr => {
+    tr.style.display = (!q || normQ(tr.textContent).includes(q)) ? "" : "none";
+  });
+}
+const trackEl = $("#trackInput"); if (trackEl) trackEl.addEventListener("input", applyTrack);
+function num(id){ const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; }
+function calcDm(){
+  const out = $("#dmOut"); if (!out) return;
+  const d = I18N[lang];
+  const dv = $("#dmDate").value, free = num("dmFree"), rate = num("dmRate"), boxes = num("dmBoxes") || 1;
+  if (!dv || !isFinite(free) || !isFinite(rate)) { out.textContent = d.dm_wait; return; }
+  const p = dv.split("-").map(Number);
+  const exp = Date.UTC(p[0], p[1] - 1, p[2]) + free * 86400000;
+  const now = new Date(); const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const left = Math.round((exp - today) / 86400000);
+  const expStr = new Date(exp).toLocaleDateString(lang === "ar" ? "ar-EG" : lang === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  let s = d.dm_until + ": " + expStr + " · ";
+  if (left >= 0) s += left + " " + d.dm_left;
+  else { const over = -left; s += over + " " + d.dm_over + " · " + d.dm_cost + ": " + (over * rate * boxes).toLocaleString(); }
+  out.textContent = s;
+}
+["dmDate","dmFree","dmRate","dmBoxes"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("input", calcDm); });
+function calcCb(){
+  const out = $("#cbOut"); if (!out) return;
+  const d = I18N[lang];
+  const L = num("cbL"), W = num("cbW"), H = num("cbH"), pcs = num("cbPcs"), gross = num("cbGross"), div = num("cbDiv") || 6000;
+  if (!isFinite(L) || !isFinite(W) || !isFinite(H) || !isFinite(pcs) || !isFinite(gross)) { out.textContent = d.cb_wait; return; }
+  const cbm = L * W * H * pcs / 1000000;
+  const vol = L * W * H * pcs / div;
+  const charge = Math.max(gross, vol);
+  const f = (n, dp) => n.toLocaleString(undefined, { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  out.textContent = d.cb_cbm + ": " + f(cbm, 3) + " m\u00B3 · " + d.cb_vol + ": " + f(vol, 1) + " kg · " + d.cb_charge + ": " + f(charge, 1) + " kg";
+}
+["cbL","cbW","cbH","cbPcs","cbGross","cbDiv"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("input", calcCb); });
+function paintKennel(){
+  const box = $("#kennelNote"); if (!box) return;
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "numeric", hour12: false, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date());
+    const g = k => Number(parts.find(x => x.type === k).value);
+    const hour = g("hour") % 24;
+    if (hour >= 22 || hour < 5) {
+      const doy = Math.floor((Date.UTC(g("year"), g("month") - 1, g("day")) - Date.UTC(g("year"), 0, 0)) / 86400000);
+      const tips = KENNEL_TIPS[lang] || KENNEL_TIPS.en;
+      $("#kennelText").textContent = tips[doy % tips.length];
+      box.hidden = false;
+    } else box.hidden = true;
+  } catch (e) { box.hidden = true; }
 }
 
 /* ---------- init language ---------- */

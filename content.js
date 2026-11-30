@@ -127,7 +127,7 @@ en: {
   creator_label:"CARGO 03 — CREATOR", creator_title:"Two channels. Two audiences.",
   lucero_d:"Countries and curiosities of the world — researched, narrated and edited, in Arabic. New videos are filed here as they land.",
   mrl_d:"Zaman al-Abeed in Spanish — the novel retold as video episodes, for the Spanish-speaking world.",
-  watch_on:"Watch on YouTube", visit_channel:"Visit the channel",
+  visit_channel:"Visit the channel",
   companion_label:"CARGO 04 — COMPANION", companion_title:"The care log.",
   companion_intro:"Six years of raising and caring for dogs — feeding, training and everyday life — written up in Arabic as a practical, source-based guide. No costumes, no shortcuts: what daily practice teaches.",
   log1_t:"House-training a puppy, step by step", log1_d:"The first guide on the blog — a complete, corrected routine, with the warning signs that mean: see a vet.",
@@ -140,6 +140,7 @@ en: {
   tp_name:"Your name", tp_email:"Your email (so Amir can reply)", tp_cat:"Category", tp_msg:"Your message",
   tp_c1:"About the novel", tp_c2:"Logistics work", tp_c3:"Videos & content", tp_c4:"Dog care", tp_c5:"Something else",
   tp_send:"Send the parcel", tp_bademail:"That email looks incomplete — check it so Amir can reply, or leave the field empty.", tp_blocked:"Your browser blocked the mail window — allow popups for this page and press Send again.",  tp_sent:"On its way — your mail app opens next.",
+  track_ph:"Track this career — type a year, a company, a role…", tools_label:"DESK TOOLS — WORK THEM YOURSELF", dm_title:"Demurrage counter", dm_date:"Discharge date", dm_free:"Free days", dm_rate:"Rate / day (per container)", dm_boxes:"Containers", dm_wait:"Enter the discharge date, free days and rate.", dm_note:"Estimate only — free time and tariffs vary by carrier and port.", dm_until:"Free time ends", dm_left:"days left", dm_over:"days over", dm_cost:"Estimated demurrage", cb_title:"CBM & chargeable weight", cb_l:"Length (cm)", cb_w:"Width (cm)", cb_h:"Height (cm)", cb_pcs:"Cartons", cb_gross:"Total gross (kg)", cb_div:"Divisor", cb_wait:"Enter the carton size, count and gross weight.", cb_note:"Air-freight estimate — 6000 is the IATA standard divisor; couriers often use 5000.", cb_cbm:"Volume", cb_vol:"Volumetric weight", cb_charge:"Chargeable weight", filings_label:"LATEST FILINGS", kennel_label:"AFTER-HOURS — THE KENNEL NOTE",
   foot_colo:"30.0444° N, 31.2357° E — CAIRO · SET IN SPACE GROTESK, INTER, ALEXANDRIA & PLEX · © MMXXVI AMIR AMIN",
   foot_top:"Back to the top",
   guide_tag:"THE GUIDE", guide_title:"Ask the guide",
@@ -184,7 +185,7 @@ es: {
   creator_label:"CARGA 03 — CREADOR", creator_title:"Dos canales. Dos públicos.",
   lucero_d:"Países y curiosidades del mundo — investigados, narrados y editados, en árabe. Los vídeos nuevos se archivan aquí al llegar.",
   mrl_d:"Zaman al-Abeed en español — la novela contada en episodios de vídeo, para el mundo hispanohablante.",
-  watch_on:"Ver en YouTube", visit_channel:"Visitar el canal",
+  visit_channel:"Visitar el canal",
   companion_label:"CARGA 04 — COMPAÑERO", companion_title:"El diario de cuidados.",
   companion_intro:"Seis años criando y cuidando perros — alimentación, entrenamiento y vida diaria — escritos en árabe como una guía práctica y basada en fuentes. Sin disfraces ni atajos: lo que enseña la práctica diaria.",
   log1_t:"Enseñar a un cachorro a hacer sus necesidades fuera, paso a paso", log1_d:"La primera guía del blog — una rutina completa y corregida, con las señales de alarma que significan: al veterinario.",
@@ -197,6 +198,7 @@ es: {
   tp_name:"Tu nombre", tp_email:"Tu correo (para que Amir pueda responder)", tp_cat:"Categoría", tp_msg:"Tu mensaje",
   tp_c1:"Sobre la novela", tp_c2:"Trabajo logístico", tp_c3:"Vídeos y contenido", tp_c4:"Cuidado de perros", tp_c5:"Otra cosa",
   tp_send:"Enviar el paquete", tp_bademail:"Ese correo parece incompleto — revísalo para que Amir pueda responderte, o deja el campo vacío.", tp_blocked:"Tu navegador bloqueó la ventana de correo — permite las ventanas emergentes y pulsa Enviar de nuevo.",  tp_sent:"En camino — tu correo se abre enseguida.",
+  track_ph:"Sigue esta carrera — escribe un año, una empresa, un puesto…", tools_label:"HERRAMIENTAS — ÚSALAS TÚ MISMO", dm_title:"Contador de demurrage", dm_date:"Fecha de descarga", dm_free:"Días libres", dm_rate:"Tarifa / día (por contenedor)", dm_boxes:"Contenedores", dm_wait:"Escribe la fecha de descarga, los días libres y la tarifa.", dm_note:"Solo una estimación — los días libres y las tarifas varían según la naviera y el puerto.", dm_until:"El tiempo libre termina", dm_left:"días restantes", dm_over:"días de exceso", dm_cost:"Demurrage estimado", cb_title:"CBM y peso facturable", cb_l:"Largo (cm)", cb_w:"Ancho (cm)", cb_h:"Alto (cm)", cb_pcs:"Cajas", cb_gross:"Peso bruto total (kg)", cb_div:"Divisor", cb_wait:"Escribe el tamaño de la caja, la cantidad y el peso bruto.", cb_note:"Estimación aérea — 6000 es el divisor estándar IATA; la mensajería suele usar 5000.", cb_cbm:"Volumen", cb_vol:"Peso volumétrico", cb_charge:"Peso facturable", filings_label:"ÚLTIMOS REGISTROS", kennel_label:"FUERA DE HORARIO — LA NOTA DE LA PERRERA",
   foot_colo:"30.0444° N, 31.2357° E — EL CAIRO · COMPUESTO EN SPACE GROTESK, INTER, ALEXANDRIA Y PLEX · © MMXXVI AMIR AMIN",
   foot_top:"Volver arriba",
   guide_tag:"EL GUÍA", guide_title:"Pregúntale al guía",
@@ -241,7 +243,7 @@ ar: {
   creator_label:"شحنة ٠٣ — صانع المحتوى", creator_title:"قناتان. جمهوران.",
   lucero_d:"بلدان العالم وغرائبها — بحثًا وروايةً ومونتاجًا، بالعربية. تُقيَّد الفيديوهات الجديدة هنا فور وصولها.",
   mrl_d:"«زمن العبيد» بالإسبانية — الرواية تُروى في حلقات فيديو، للعالم الناطق بالإسبانية.",
-  watch_on:"شاهد على يوتيوب", visit_channel:"زور القناة",
+  visit_channel:"زور القناة",
   companion_label:"شحنة ٠٤ — الرفيق", companion_title:"يوميات العناية.",
   companion_intro:"ست سنوات من تربية الكلاب والعناية بها — تغذية وتدريبًا وحياة يومية — مكتوبة بالعربية دليلًا عمليًا معتمدًا على مصادر. بلا أزياء ولا اختصارات: ما تُعلّمه الممارسة اليومية.",
   log1_t:"تدريب الجرو على قضاء الحاجة برّه البيت، خطوة بخطوة", log1_d:"أول دليل في المدونة — روتين كامل ومصحّح، مع علامات الخطر التي تعني: روح للطبيب البيطري.",
@@ -254,6 +256,7 @@ ar: {
   tp_name:"اسمك", tp_email:"إيميلك (علشان أمير يقدر يرد)", tp_cat:"التصنيف", tp_msg:"رسالتك",
   tp_c1:"عن الرواية", tp_c2:"شغل لوجستي", tp_c3:"فيديوهات ومحتوى", tp_c4:"تربية كلاب", tp_c5:"حاجة تانية",
   tp_send:"ابعت الطرد", tp_bademail:"الإيميل ده شكله ناقص — راجعه عشان أمير يقدر يرد عليك، أو سيب الخانة فاضية.", tp_blocked:"المتصفح منع نافذة البريد — اسمح بالنوافذ المنبثقة للصفحة دي ودوس إرسال تاني.",  tp_sent:"في الطريق — بريدك هيفتح دلوقتي.",
+  track_ph:"تتبع المسار المهني — اكتب سنة أو شركة أو وظيفة…", tools_label:"أدوات المكتب — جرّبها بنفسك", dm_title:"حاسبة غرامة التأخير (الديموراج)", dm_date:"تاريخ التفريغ", dm_free:"الأيام المجانية", dm_rate:"التعرفة / يوم (للحاوية)", dm_boxes:"الحاويات", dm_wait:"اكتب تاريخ التفريغ والأيام المجانية والتعرفة.", dm_note:"تقدير فقط — الأيام المجانية والتعرفات تختلف حسب شركة الشحن والميناء.", dm_until:"الفترة المجانية تنتهي", dm_left:"يوم متبقٍ", dm_over:"يوم تأخير", dm_cost:"غرامة التأخير التقديرية", cb_title:"الحجم والوزن المحاسبي", cb_l:"الطول (سم)", cb_w:"العرض (سم)", cb_h:"الارتفاع (سم)", cb_pcs:"الكراتين", cb_gross:"الوزن القائم الكلي (كجم)", cb_div:"المقسوم عليه", cb_wait:"اكتب مقاس الكرتونة والعدد والوزن القائم.", cb_note:"تقدير للشحن الجوي — ٦٠٠٠ هو المقسوم القياسي لدى IATA، وشركات البريد السريع تستخدم ٥٠٠٠ غالبًا.", cb_cbm:"الحجم", cb_vol:"الوزن الحجمي", cb_charge:"الوزن المحاسبي", filings_label:"أحدث الإيداعات", kennel_label:"بعد الدوام — ملحوظة بيت الكلب",
   foot_colo:"30.0444° شمالًا، 31.2357° شرقًا — القاهرة · مضبوط بخطوط Space Grotesk وInter وAlexandria وPlex · © ٢٠٢٦ أمير أمين",
   foot_top:"ارجع لفوق",
   guide_tag:"المرشد", guide_title:"اسأل المرشد",
@@ -262,4 +265,16 @@ ar: {
   guide_ask_ph:"اسألني…", guide_ask_btn:"اسأل",
   guide_fallback:"دا برّه صفحتي. أنا أعرف بس الرواية، والسجل اللوجستي، والقناتين، ودليل تربية الكلاب — اختار سؤال من القايمة، أو ابعت لأمير طرد مسافر."
 }
+};
+
+const FILINGS = [
+  { d:"30 NOV 2026", href:"https://youtu.be/IBsDVRSCCn0", text:{ en:"Creator — MR. L, Episodio 3: La Espada Azul, published", es:"Creador — MR. L, Episodio 3: La Espada Azul, publicado", ar:"المبدع — MR. L، الحلقة ٣: السيف الأزرق، نُشرت" } },
+  { d:"30 NOV 2026", href:"https://www.youtube.com/watch?v=E3PZZSnCsSg", text:{ en:"Creator — LuCeRo: the Iberian lynx, back from the edge", es:"Creador — LuCeRo: el lince ibérico, de vuelta del borde", ar:"المبدع — LuCeRo: الوشق الإيبيري، العودة من حافة الانقراض" } },
+  { d:"30 NOV 2026", href:"https://dalil-kelab.blogspot.com/2026/11/blog-post.html", text:{ en:"Companion — Dog Care Guide, Entry 001: house-training a puppy", es:"Compañero — Guía de cuidado canino, entrada 001: educar a un cachorro en casa", ar:"الرفيق — دليل تربية الكلاب، الإدخال ٠٠١: تدريب الجرو على قضاء الحاجة" } },
+  { d:"30 NOV 2026", href:"https://www.facebook.com/61583413870864", text:{ en:"Author — the novel's Facebook Page returns, first post of the revival", es:"Autor — vuelve la página de Facebook de la novela, primera publicación", ar:"المؤلف — صفحة الرواية على فيسبوك تعود، أول منشور في الإحياء" } }
+];
+const KENNEL_TIPS = {
+  en:["Fresh water before lights-out, and the bowl washed — small habits, done nightly.","A short, calm last walk settles a dog better than a long, exciting one.","A dog sleeps deepest in the same quiet corner every night — routine is comfort."],
+  es:["Agua fresca antes de dormir, y el cuenco lavado — pequeños hábitos, cada noche.","Un último paseo corto y tranquilo calma al perro mejor que uno largo y excitante.","Un perro duerme más profundo en el mismo rincón tranquilo cada noche — la rutina es consuelo."],
+  ar:["مية نضيفة قبل النوم، والطبق مغسول — عادات صغيرة، بس كل ليلة.","آخر خروجة قصيرة وهادية بتروّق الكلب أكتر من خروجة طويلة ومليانة إثارة.","الكلب بينام بعمق في نفس الركن الهادي كل ليلة — الروتين راحة."]
 };

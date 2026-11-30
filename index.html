@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amir Amin — The Manifest</title>
 <meta name="description" content="Amir Amin — author of Zaman al-Abeed, logistics operations coordinator, creator of LuCeRo and MR. L. One man, four cargoes.">
-<meta name="build" content="v10.4.2">
+<meta name="build" content="v10.5">
 <meta property="og:title" content="Amir Amin — The Manifest">
 <meta property="og:description" content="One man, four cargoes: Author · Operator · Creator · Companion.">
 <meta property="og:type" content="website">
@@ -105,6 +105,10 @@
       </a>
     </div>
     <div id="platePreview" aria-hidden="true"></div>
+    <div class="filings reveal">
+      <p class="mono-label small" data-i18n="filings_label">LATEST FILINGS</p>
+      <ul id="filingsList" class="filings-list"></ul>
+    </div>
   </section>
 
   <section id="author" class="chapter paper">
@@ -143,6 +147,9 @@
     <div class="op-grid">
       <div>
         <p class="lead reveal" data-i18n="operator_intro">Logistics Operations Coordinator at Unival. Day to day: track cargo from port to warehouse, coordinate the warehouse, suppliers and the finance team, verify purchasing and shipping documents — bills of lading included — work customs on Nafeza, and negotiate down demurrage and container detention fees. A law degree from Ain Shams University taught me to read contracts closely and be exact with paperwork.</p>
+        <div class="wb-tools reveal">
+          <input id="trackInput" class="track-input" type="search" data-i18n-ph="track_ph" placeholder="Track this career — type a year, a company, a role…" aria-label="Filter the career table">
+        </div>
         <div class="waybill reveal">
           <table>
             <thead><tr>
@@ -164,6 +171,33 @@
         <div class="link-row reveal">
           <a class="cta-link" href="cv.pdf"><span data-i18n="operator_cv">Download the CV (PDF)</span> ↓</a>
           <a class="cta-link" href="https://www.linkedin.com/in/amir-amin-1054862b3" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <p class="mono-label small reveal" data-i18n="tools_label">DESK TOOLS — WORK THEM YOURSELF</p>
+        <div class="tools reveal">
+          <div class="tool">
+            <h3 class="tool-t" data-i18n="dm_title">Demurrage counter</h3>
+            <div class="tool-grid">
+              <label><span data-i18n="dm_date">Discharge date</span><input id="dmDate" type="date"></label>
+              <label><span data-i18n="dm_free">Free days</span><input id="dmFree" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label><span data-i18n="dm_rate">Rate / day (per container)</span><input id="dmRate" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="dm_boxes">Containers</span><input id="dmBoxes" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+            </div>
+            <p class="tool-out" id="dmOut" data-i18n="dm_wait">Enter the discharge date, free days and rate.</p>
+            <p class="tool-note" data-i18n="dm_note">Estimate only — free time and tariffs vary by carrier and port.</p>
+          </div>
+          <div class="tool">
+            <h3 class="tool-t" data-i18n="cb_title">CBM &amp; chargeable weight</h3>
+            <div class="tool-grid">
+              <label><span data-i18n="cb_l">Length (cm)</span><input id="cbL" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="cb_w">Width (cm)</span><input id="cbW" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="cb_h">Height (cm)</span><input id="cbH" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="cb_pcs">Cartons</span><input id="cbPcs" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+              <label><span data-i18n="cb_gross">Total gross (kg)</span><input id="cbGross" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="cb_div">Divisor</span><input id="cbDiv" type="number" min="1" step="1" value="6000" inputmode="numeric"></label>
+            </div>
+            <p class="tool-out" id="cbOut" data-i18n="cb_wait">Enter the carton size, count and gross weight.</p>
+            <p class="tool-note" data-i18n="cb_note">Air-freight estimate — 6000 is the IATA standard divisor; couriers often use 5000.</p>
+          </div>
         </div>
       </div>
       <figure class="plate reveal"><div class="plate-img plate-operator" role="img" aria-label="A container port at night"></div></figure>
@@ -209,6 +243,10 @@
           <p class="mono-cap">30 NOV 2026 — ENTRY 001</p>
           <h3 data-i18n="log1_t">House-training a puppy, step by step</h3>
           <p data-i18n="log1_d">The first guide on the blog — a complete, corrected routine, with the warning signs that mean: see a vet.</p>
+        </div>
+        <div class="kennel reveal" id="kennelNote" hidden>
+          <p class="mono-cap" data-i18n="kennel_label">AFTER-HOURS — THE KENNEL NOTE</p>
+          <p class="kennel-text" id="kennelText"></p>
         </div>
         <div class="link-row reveal">
           <a class="cta-link" href="https://dalil-kelab.blogspot.com/2026/11/blog-post.html" target="_blank" rel="noopener"><span data-i18n="log_blog">Read the Dog Care Guide (Arabic)</span> →</a>
