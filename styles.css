@@ -152,3 +152,7 @@ html[dir="rtl"] .cert-stamp{right:auto;left:1.2rem}
 @keyframes stampIn{0%{transform:scale(2.4) rotate(-16deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
 .cert-actions{margin-top:1.2rem;display:flex;gap:.7rem;flex-wrap:wrap}
 .cert-again-btn{color:#1c2434;border-color:#1c2434}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
