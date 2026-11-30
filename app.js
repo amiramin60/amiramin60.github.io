@@ -80,6 +80,8 @@ en: {
   guide_worlds_label:"Which world would you like to explore?",
   guide_note:"Pre-written, verified answers about Amir's work — no improvisation. For anything else, the Travelling Post reaches him directly.",
   guide_go:"Take me there",
+  novel_h3:"Zaman al-Abeed", blog_h3:"Dalil Al-Kelab — The Dog-Care Guide",
+  orbit_hint:"Tap a planet — each one is a world",
   ship_kicker:"INTERLUDE — AN INTERACTIVE SHIPMENT", ship_title:"Ship a Sentence",
   ship_intro:"Write one sentence — a wish, a line from your life, anything. We seal it into a container, give it a tracking number, and ship it across the worlds of this page. Journeys take real time: come back to watch it move, and when it is delivered, a small scene will be waiting for you.",
   ship_label:"YOUR SENTENCE", ship_ph:"One sentence, sealed with care…", ship_btn:"Seal & Ship It",
@@ -171,6 +173,8 @@ es: {
   guide_worlds_label:"¿Qué mundo quieres explorar?",
   guide_note:"Respuestas preescritas y verificadas sobre el trabajo de Amir, sin improvisación. Para cualquier otra cosa, el Correo Viajero llega directamente a él.",
   guide_go:"Llévame allí",
+  novel_h3:"Zaman al-Abeed", blog_h3:"Dalil Al-Kelab — La guía de cuidado de perros",
+  orbit_hint:"Toca un planeta: cada uno es un mundo",
   ship_kicker:"INTERLUDIO — UN ENVÍO INTERACTIVO", ship_title:"Envía una Frase",
   ship_intro:"Escribe una frase: un deseo, una línea de tu vida, lo que sea. La sellamos en un contenedor, le damos un número de seguimiento y la enviamos a través de los mundos de esta página. El viaje toma tiempo real: vuelve para verla moverse, y cuando se entregue, una pequeña escena te estará esperando.",
   ship_label:"TU FRASE", ship_ph:"Una frase, sellada con cuidado…", ship_btn:"Sellar y Enviar",
@@ -262,6 +266,8 @@ ar: {
   guide_worlds_label:"تحب تستكشف أنهي عالم؟",
   guide_note:"إجابات مكتوبة مسبقًا وموثقة عن شغل أمير — من غير ارتجال. وأي حاجة تانية، البريد المسافر بيوصله مباشرة.",
   guide_go:"وديني هناك",
+  novel_h3:"زمن العبيد", blog_h3:"دليل تربية الكلاب",
+  orbit_hint:"دوس على كوكب — كل كوكب عالم",
   ship_kicker:"استراحة — شحنة تفاعلية", ship_title:"اشحن جملة",
   ship_intro:"اكتب جملة واحدة — أمنية، أو سطرًا من حياتك، أو أي شيء. نختمها في حاوية ونعطيها رقم تتبع ونشحنها عبر عوالم هذه الصفحة. الرحلة تأخذ وقتًا حقيقيًا: ارجع لتراها تتحرك، وحين تُسلَّم ستجد مشهدًا صغيرًا في انتظارك.",
   ship_label:"جملتك", ship_ph:"جملة واحدة، مختومة بعناية…", ship_btn:"اختم واشحن",
@@ -454,92 +460,151 @@ document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener
   }
 })();
 
-// ---- Orbit 3D: four worlds around Amir (canvas, no library) ----
+// ---- Orbit 3D v2: crafted planets around the portrait ----
 (function(){
   const wrap = document.getElementById('orbit3d');
   const cv = document.getElementById('orbitCanvas');
   if(!wrap || !cv || !cv.getContext) return;
-  const ctx = cv.getContext('2d');
-  const fb = document.getElementById('coreFallback');
-  const portrait = fb ? fb.querySelector('img') : null;
-  const WORLDS = [
-    {href:'#author', color:'#b48ce0', key:'w_author', r:15},
-    {href:'#operator', color:'#d4af37', key:'w_operator', r:17},
-    {href:'#creator', color:'#e07a5f', key:'w_creator', r:14},
-    {href:'#companion', color:'#7bc47f', key:'w_companion', r:16}
+  const fbEl = document.getElementById('coreFallback');
+  const PORTRAIT = fbEl ? fbEl.getAttribute('src') : '';
+  const img = new Image();
+  img.src = PORTRAIT;
+  const fallback = document.getElementById('coreFallback');
+  if(fallback) fallback.style.display = 'none';
+  const caption = document.getElementById('orbitCaption');
+  const planets = [
+    {target:'#author', key:'w_author', color:'#9a7bff', r:13},
+    {target:'#operator', key:'w_operator', color:'#d4af37', r:15, ring:true, bands:true},
+    {target:'#creator', key:'w_creator', color:'#c96f4a', r:12},
+    {target:'#companion', key:'w_companion', color:'#3f9d63', r:14, moon:true}
   ];
-  let W = 0, H = 0, cx = 0, cy = 0, R = 0;
-  function resize(){
-    const rect = wrap.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = rect.width; H = rect.height;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cx = W / 2; cy = H / 2; R = Math.min(W, H) * 0.36;
-  }
-  resize(); window.addEventListener('resize', resize);
-  const stars = Array.from({length: 70}, () => ({x: Math.random(), y: Math.random(), s: Math.random() * 1.4 + 0.3, p: Math.random() * 6.28}));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = performance.now();
-  let hover = null;
-  const pos = WORLDS.map(() => ({x: 0, y: 0, z: 0, scale: 1}));
-  function planetPos(i, t){
-    const a = t * 0.00016 * (1 + i * 0.13) + i * (Math.PI / 2) + 0.6;
-    return {x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R * 0.36, z: (Math.sin(a) + 1) / 2, scale: 0.72 + ((Math.sin(a) + 1) / 2) * 0.5};
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const stars = Array.from({length: 90}, (_, i) => ({x: (i * 37.7) % 1, y: (i * 53.3) % 1, s: (i % 3) * 0.5 + 0.4, p: i * 1.7}));
+  let hover = -1;
+  function hx(hex, f){
+    const n = parseInt(hex.slice(1), 16);
+    let r = (n >> 16) & 255, g = (n >> 8) & 255, bl = n & 255;
+    if(f >= 0){ r += (255 - r) * f; g += (255 - g) * f; bl += (255 - bl) * f; }
+    else { r *= 1 + f; g *= 1 + f; bl *= 1 + f; }
+    return 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(bl) + ')';
   }
-  function drawCore(){
-    const cr = R * 0.52;
+  function drawPlanet(ctx, x, y, p, now, isHover){
+    const r = p.r * (isHover ? 1.18 : 1);
+    if(p.ring){ // back half of the ring
+      ctx.save(); ctx.translate(x, y); ctx.rotate(-0.32); ctx.scale(1, 0.36);
+      ctx.beginPath(); ctx.arc(0, 0, r * 1.9, Math.PI, 2 * Math.PI);
+      ctx.strokeStyle = 'rgba(240,217,140,.55)'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore();
+    }
     ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, cr, 0, 6.29); ctx.clip();
-    if(portrait && portrait.complete && portrait.naturalWidth){ ctx.drawImage(portrait, cx - cr, cy - cr, cr * 2, cr * 2); }
-    else { ctx.fillStyle = '#0c1428'; ctx.fillRect(cx - cr, cy - cr, cr * 2, cr * 2); }
+    ctx.shadowColor = p.color; ctx.shadowBlur = isHover ? 26 : 16;
+    const g = ctx.createRadialGradient(x - r * 0.4, y - r * 0.45, r * 0.1, x, y, r * 1.05);
+    g.addColorStop(0, hx(p.color, 0.75)); g.addColorStop(0.25, hx(p.color, 0.25));
+    g.addColorStop(0.6, p.color); g.addColorStop(0.85, hx(p.color, -0.45)); g.addColorStop(1, '#05070d');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fill();
     ctx.restore();
-    ctx.beginPath(); ctx.arc(cx, cy, cr, 0, 6.29); ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, cy, cr + 7, 0, 6.29); ctx.strokeStyle = 'rgba(212,175,55,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+    if(p.bands){
+      ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.clip();
+      ctx.globalAlpha = 0.10; ctx.fillStyle = '#ffffff';
+      [-0.45, 0.05, 0.5].forEach((o, i) => { ctx.beginPath(); ctx.ellipse(x, y + r * o, r * 1.05, r * 0.16, 0, 0, 6.29); ctx.fill(); });
+      ctx.globalAlpha = 0.12; ctx.fillStyle = '#000000';
+      [-0.2, 0.28].forEach(o => { ctx.beginPath(); ctx.ellipse(x, y + r * o, r * 1.05, r * 0.13, 0, 0, 6.29); ctx.fill(); });
+      ctx.restore();
+    }
+    // terminator shade
+    const t = ctx.createRadialGradient(x + r * 0.55, y + r * 0.6, r * 0.2, x, y, r * 1.25);
+    t.addColorStop(0, 'rgba(3,5,10,0)'); t.addColorStop(1, 'rgba(3,5,10,.5)');
+    ctx.fillStyle = t; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fill();
+    if(p.ring){ // front half of the ring
+      ctx.save(); ctx.translate(x, y); ctx.rotate(-0.32); ctx.scale(1, 0.36);
+      ctx.beginPath(); ctx.arc(0, 0, r * 1.9, 0, Math.PI);
+      ctx.strokeStyle = 'rgba(240,217,140,.9)'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore();
+    }
+    if(p.moon){
+      const ma = now * 0.0016 + 2, mx = x + Math.cos(ma) * r * 1.85, my = y + Math.sin(ma) * r * 0.85;
+      ctx.fillStyle = '#cfd6e4'; ctx.beginPath(); ctx.arc(mx, my, 3, 0, 6.29); ctx.fill();
+      ctx.fillStyle = 'rgba(3,5,10,.35)'; ctx.beginPath(); ctx.arc(mx + 1.2, my + 1, 3, 0, 6.29); ctx.fill();
+    }
   }
-  function drawPlanet(p, w, label){
-    const r = w.r * p.scale * (hover === w ? 1.3 : 1);
-    const g = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.4);
-    g.addColorStop(0, w.color + '55'); g.addColorStop(1, w.color + '00');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.4, 0, 6.29); ctx.fill();
-    const s = ctx.createRadialGradient(p.x - r * 0.4, p.y - r * 0.4, r * 0.1, p.x, p.y, r);
-    s.addColorStop(0, '#ffffff'); s.addColorStop(0.25, w.color); s.addColorStop(1, '#0a0f1e');
-    ctx.fillStyle = s; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.29); ctx.fill();
-    ctx.font = '600 11px Manrope, "IBM Plex Sans Arabic", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(238,241,248,' + (0.55 + p.z * 0.45) + ')';
-    ctx.fillText(label, p.x, p.y + r + 16);
-  }
-  function frame(now){
-    const t = now - start;
+  function draw(now){
+    const W = wrap.clientWidth, H = wrap.clientHeight;
+    if(cv.width !== Math.round(W * dpr)){ cv.width = W * dpr; cv.height = H * dpr; }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    stars.forEach(st => { const tw = 0.35 + 0.3 * Math.sin(t * 0.001 + st.p); ctx.fillStyle = 'rgba(240,217,140,' + (tw * 0.5) + ')'; ctx.fillRect(st.x * W, st.y * H, st.s, st.s); });
-    ctx.strokeStyle = 'rgba(212,175,55,0.28)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.ellipse(cx, cy, R, R * 0.36, 0, 0, 6.29); ctx.stroke();
-    ctx.strokeStyle = 'rgba(237,241,247,0.10)';
-    ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.78, R * 0.78 * 0.36, 0, 0, 6.29); ctx.stroke();
-    const d = (window.I18N && I18N[document.documentElement.lang]) || I18N.en;
-    const items = WORLDS.map((w, i) => { const p = planetPos(i, t); pos[i] = p; return {w, p}; });
-    items.sort((a, b) => a.p.z - b.p.z);
-    let coreDrawn = false;
-    items.forEach(({w, p}) => { if(p.z > 0.5 && !coreDrawn){ drawCore(); coreDrawn = true; } drawPlanet(p, w, d[w.key] || ''); });
-    if(!coreDrawn) drawCore();
-    if(!reduced) requestAnimationFrame(frame);
+    const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.385, Rp = R * 0.94;
+    // nebula wash
+    [['rgba(122,90,248,.07)', cx - R, cy - R * 0.6], ['rgba(212,175,55,.05)', cx + R, cy + R * 0.7]].forEach(([c, x, y]) => {
+      const ng = ctx.createRadialGradient(x, y, 0, x, y, R * 1.5);
+      ng.addColorStop(0, c); ng.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = ng; ctx.fillRect(0, 0, W, H);
+    });
+    // stars with a gentle twinkle
+    stars.forEach(s => {
+      ctx.globalAlpha = 0.35 + 0.3 * (0.5 + 0.5 * Math.sin(now * 0.001 + s.p));
+      ctx.fillStyle = '#dfe6ff';
+      ctx.fillRect(s.x * W, s.y * H, s.s, s.s);
+    });
+    ctx.globalAlpha = 1;
+    // orbit path
+    ctx.strokeStyle = 'rgba(212,175,55,.20)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R, R * 0.36, -0.42, 0, 6.29); ctx.stroke();
+    // planet positions
+    const pos = planets.map((p, i) => {
+      const a = now * 0.00016 + i * (Math.PI / 2) + 0.6;
+      const lx = Math.cos(a) * R, lz = Math.sin(a) * R;
+      const x = cx + lx * Math.cos(-0.42) - lz * 0.36 * Math.sin(-0.42);
+      const y = cy + lx * Math.sin(-0.42) + lz * 0.36 * Math.cos(-0.42);
+      return {p, x, y, z: lz};
+    });
+    pos.filter(o => o.z < 0).forEach(o => drawPlanet(ctx, o.x, o.y, o.p, now, planets.indexOf(o.p) === hover));
+    // portrait core
+    if(img.complete && img.naturalWidth){
+      ctx.save();
+      ctx.shadowColor = 'rgba(212,175,55,.45)'; ctx.shadowBlur = 34;
+      ctx.beginPath(); ctx.arc(cx, cy, Rp, 0, 6.29);
+      ctx.fillStyle = '#0a1120'; ctx.fill();
+      ctx.clip();
+      const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(Rp * 2 / iw, Rp * 2 / ih);
+      ctx.drawImage(img, cx - iw * s / 2, cy - ih * s / 2, iw * s, ih * s);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(cx, cy, Rp, 0, 6.29);
+      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, Rp + 6, 0, 6.29);
+      ctx.strokeStyle = 'rgba(212,175,55,.28)'; ctx.lineWidth = 1; ctx.stroke();
+    }
+    pos.filter(o => o.z >= 0).forEach(o => drawPlanet(ctx, o.x, o.y, o.p, now, planets.indexOf(o.p) === hover));
+    if(!reduced) requestAnimationFrame(draw);
   }
-  function pick(x, y){
-    let best = null, bd = 1e9;
-    WORLDS.forEach((w, i) => { const p = pos[i]; const dist = Math.hypot(x - p.x, y - p.y); if(dist < w.r * p.scale * 2 && dist < bd){ bd = dist; best = w; } });
-    return best;
+  requestAnimationFrame(draw);
+  function nearest(e){
+    const r = cv.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    const cx = r.width / 2, cy = r.height / 2, R = Math.min(r.width, r.height) * 0.385;
+    let best = -1, bd = 1e9;
+    planets.forEach((p, i) => {
+      const a = performance.now() * 0.00016 + i * (Math.PI / 2) + 0.6;
+      const lx = Math.cos(a) * R, lz = Math.sin(a) * R;
+      const x = cx + lx * Math.cos(-0.42) - lz * 0.36 * Math.sin(-0.42);
+      const y = cy + lx * Math.sin(-0.42) + lz * 0.36 * Math.cos(-0.42);
+      const d = Math.hypot(mx - x, my - y);
+      if(d < bd){ bd = d; best = i; }
+    });
+    return bd <= 30 ? best : -1;
   }
-  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); hover = pick(e.clientX - r.left, e.clientY - r.top); cv.style.cursor = hover ? 'pointer' : 'default'; });
-  cv.addEventListener('pointerleave', () => { hover = null; });
-  cv.addEventListener('click', () => { if(hover){ const el = document.querySelector(hover.href); if(el) el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); } });
-  document.querySelectorAll('.worlds-nav a').forEach(a => {
-    a.addEventListener('pointerenter', () => { hover = WORLDS[+a.dataset.world]; });
-    a.addEventListener('pointerleave', () => { hover = null; });
+  function setCaption(){
+    if(!caption) return;
+    const d = curDict();
+    caption.textContent = hover >= 0 ? (d[planets[hover].key] || '') : (d.orbit_hint || '');
+  }
+  cv.addEventListener('pointermove', e => { const n = nearest(e); if(n !== hover){ hover = n; cv.style.cursor = n >= 0 ? 'pointer' : 'default'; setCaption(); } });
+  cv.addEventListener('pointerleave', () => { hover = -1; setCaption(); });
+  cv.addEventListener('click', e => {
+    const n = nearest(e);
+    if(n >= 0){ const el = document.querySelector(planets[n].target); if(el) el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }
   });
-  if(fb) fb.style.display = 'none';
-  requestAnimationFrame(frame);
+  document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setTimeout(setCaption, 0)));
 })();
 
 // ---- The Travelling Post ----
