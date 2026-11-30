@@ -4,12 +4,12 @@
 const $ = (s, c) => (c||document).querySelector(s);
 const $$ = (s, c) => Array.from((c||document).querySelectorAll(s));
 const GO_LABEL = {en:"Go there", es:"Ir allí", ar:"روح هناك"};
-const EMAIL = "amiramin60@gmail.com";
+const EMAIL = atob("YW1pcmFtaW42MEBnbWFpbC5jb20="); /* decoded at runtime: the address is never displayed or stored as page text */
 let lang = "en";
 
 /* ---------- preloader ---------- */
 const pre = $("#preloader");
-if (sessionStorage.getItem("manifest-seen")) { pre.remove(); }
+if (sessionStorage.getItem("manifest-seen") || matchMedia("(prefers-reduced-motion: reduce)").matches) { pre.remove(); }
 else {
   const words = ["HELLO","HOLA","أهلاً"];
   const wEl = $("#preWord"); let wi = 0;
@@ -31,9 +31,13 @@ function setLang(l, push){
     if (d[k] !== undefined) el.textContent = d[k];
   });
   // excerpt follows the UI language (note in the section explains the original)
-  $("#excerptText").textContent = d.excerpt[l];
-  $("#luceroTitle").textContent = VIDEOS.lucero.featured.title[l];
-  $("#mrlTitle").textContent = VIDEOS.mrl.featured.title[l];
+  const exEl = $("#excerptText"); if (exEl) exEl.textContent = d.excerpt[l];
+  const ltEl = $("#luceroTitle"); if (ltEl) ltEl.textContent = VIDEOS.lucero.featured.title[l];
+  const mtEl = $("#mrlTitle"); if (mtEl) mtEl.textContent = VIDEOS.mrl.featured.title[l];
+  $$(".video-facade").forEach(f => {
+    const v = f.getAttribute("data-video") === VIDEOS.lucero.featured.id ? VIDEOS.lucero.featured : VIDEOS.mrl.featured;
+    f.setAttribute("aria-label", "Play: " + v.title[l]);
+  });
   // ticker
   const t = d.ticker.repeat(4);
   $("#tickerTrack").textContent = t + t;
@@ -45,6 +49,12 @@ function setLang(l, push){
     const k = el.getAttribute("data-i18n-ph");
     if (d[k] !== undefined) el.setAttribute("placeholder", d[k]);
   });
+  // no stale answers across a language switch: reset panels to their neutral state
+  stopSpeak();
+  const da = $("#deskAnswer"); if (da) da.innerHTML = '<p class="desk-placeholder">—</p>';
+  $$(".desk-q").forEach(x => x.classList.remove("on"));
+  const gb = $("#guideBubble"); if (gb) gb.textContent = d.guide_hello;
+  const gp = $("#guidePanel"); if (gp) { gp.hidden = true; const gb2 = $("#guideBtn"); if (gb2) gb2.setAttribute("aria-expanded", "false"); }
   buildDesk(currentWorld);
   buildGuide();
   paintVoiceBtn();
@@ -58,7 +68,7 @@ $$(".lang-switch button").forEach(b => b.addEventListener("click", () => setLang
 
 /* ---------- role rotator ---------- */
 let roleIdx = 0;
-setInterval(() => {
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
   const roles = I18N[lang].roles; if (!roles || roles.length < 2) return;
   const el = $("#roleRotator"); if (!el) return;
   el.classList.add("swap");
@@ -66,13 +76,13 @@ setInterval(() => {
 }, 3400);
 
 /* ---------- Cairo clock ---------- */
+const clockFmt = new Intl.DateTimeFormat("en-GB", { timeZone:"Africa/Cairo", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false });
+const clockFmt2 = new Intl.DateTimeFormat("en-GB", { timeZone:"Africa/Cairo", hour:"2-digit", minute:"2-digit", hour12:false });
 function tickClock(){
   try {
-    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone:"Africa/Cairo", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false });
-    const fmt2 = new Intl.DateTimeFormat("en-GB", { timeZone:"Africa/Cairo", hour:"2-digit", minute:"2-digit", hour12:false });
     const c1 = $("#cairoClock"), c2 = $("#footClock");
-    if (c1) c1.textContent = "CAIRO " + fmt.format(new Date());
-    if (c2) c2.textContent = "CAIRO " + fmt2.format(new Date());
+    if (c1) c1.textContent = "CAIRO " + clockFmt.format(new Date());
+    if (c2) c2.textContent = "CAIRO " + clockFmt2.format(new Date());
   } catch(e){}
 }
 tickClock(); setInterval(tickClock, 1000);
@@ -114,7 +124,8 @@ if (matchMedia("(hover:hover)").matches) {
 $$(".video-facade").forEach(f => {
   const play = () => {
     const id = f.getAttribute("data-video");
-    f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="YouTube video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    const v = id === VIDEOS.lucero.featured.id ? VIDEOS.lucero.featured : VIDEOS.mrl.featured;
+    f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + v.title[lang].replace(/"/g, "") + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
   };
   f.addEventListener("click", play);
   f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
@@ -122,7 +133,7 @@ $$(".video-facade").forEach(f => {
 
 /* ---------- the desk (prepared answers, read aloud) ---------- */
 let currentWorld = "all";
-let voiceOn = true;
+let voiceOn = localStorage.getItem("manifest-voice") !== "off";
 const VOICE_TXT = { en:["VOICE ON","VOICE OFF"], es:["VOZ ACTIVADA","VOZ DESACTIVADA"], ar:["الصوت شغال","الصوت مقفول"] };
 const SPEAK_LANG = { en:"en-US", es:"es-ES", ar:"ar-EG" };
 function setSpeaking(on){
@@ -131,17 +142,41 @@ function setSpeaking(on){
   g.classList.toggle("pose-point", on);
   if (!on) g.classList.remove("pose-hold");
 }
-function stopSpeak(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); setSpeaking(false); }
+let speakToken = 0;
+function stopSpeak(){ speakToken++; if ("speechSynthesis" in window) speechSynthesis.cancel(); setSpeaking(false); }
+let voiceCache = [];
+function warmVoices(){
+  if (!("speechSynthesis" in window)) return;
+  voiceCache = speechSynthesis.getVoices();
+}
+if ("speechSynthesis" in window) {
+  warmVoices();
+  speechSynthesis.onvoiceschanged = warmVoices;
+}
 function speak(text){
   if (!voiceOn || !("speechSynthesis" in window)) return;
   stopSpeak();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = SPEAK_LANG[lang] || "en-US"; u.rate = 1;
-  const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.indexOf(u.lang.slice(0,2)) === 0);
-  if (vs.length) u.voice = vs[0];
-  u.onstart = () => setSpeaking(true);
-  u.onend = u.onerror = () => setSpeaking(false);
-  speechSynthesis.speak(u);
+  const token = ++speakToken;
+  const parts = text.match(/[^.!?؟。]+[.!?؟。]*\s*/g) || [text];
+  const chunks = [];
+  let cur = "";
+  parts.forEach(p => { if ((cur + p).length > 180 && cur.trim()) { chunks.push(cur); cur = p; } else cur += p; });
+  if (cur.trim()) chunks.push(cur);
+  const lg = SPEAK_LANG[lang] || "en-US";
+  const vs = (voiceCache.length ? voiceCache : speechSynthesis.getVoices()).filter(v => v.lang && v.lang.indexOf(lg.slice(0,2)) === 0);
+  let i = 0;
+  const next = () => {
+    if (token !== speakToken) return;
+    if (i >= chunks.length) { setSpeaking(false); return; }
+    const u = new SpeechSynthesisUtterance(chunks[i].trim());
+    u.lang = lg; u.rate = 1;
+    if (vs.length) u.voice = vs[0];
+    u.onstart = () => { if (token === speakToken) setSpeaking(true); };
+    u.onend = () => { i++; next(); };
+    u.onerror = () => { if (token === speakToken) setSpeaking(false); };
+    speechSynthesis.speak(u);
+  };
+  next();
 }
 function paintVoiceBtn(){
   const b = $("#voiceToggle"); if (!b) return;
@@ -150,7 +185,7 @@ function paintVoiceBtn(){
   b.setAttribute("aria-pressed", voiceOn ? "true" : "false");
 }
 const vBtn = $("#voiceToggle");
-if (vBtn) vBtn.addEventListener("click", () => { voiceOn = !voiceOn; if (!voiceOn) stopSpeak(); paintVoiceBtn(); });
+if (vBtn) vBtn.addEventListener("click", () => { voiceOn = !voiceOn; localStorage.setItem("manifest-voice", voiceOn ? "on" : "off"); if (!voiceOn) stopSpeak(); paintVoiceBtn(); });
 
 function openAnswer(item, btn, aloud){
   $$(".desk-q").forEach(x => x.classList.remove("on")); if (btn) btn.classList.add("on");
@@ -165,9 +200,9 @@ function openAnswer(item, btn, aloud){
   }
   if (aloud) speak(item.a[lang]);
 }
+let deskBuilt = false;
 function buildDesk(world){
   currentWorld = world || "all";
-  stopSpeak();
   const box = $("#deskQuestions"); if (!box) return;
   box.innerHTML = "";
   QA.filter(q => currentWorld === "all" || q.w === currentWorld).forEach((item, i) => {
@@ -175,11 +210,12 @@ function buildDesk(world){
     b.type = "button"; b.className = "desk-q"; b.textContent = item.q[lang];
     b.addEventListener("click", () => openAnswer(item, b, true));
     box.appendChild(b);
-    if (i === 0) openAnswer(item, b, false);
+    if (i === 0 && !deskBuilt) openAnswer(item, b, false);
   });
+  deskBuilt = true;
 }
-$$("#deskFilters button").forEach(b => b.addEventListener("click", () => {
-  $$("#deskFilters button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+$$("#deskFilters button[data-world]").forEach(b => b.addEventListener("click", () => {
+  $$("#deskFilters button[data-world]").forEach(x => x.classList.remove("on")); b.classList.add("on");
   buildDesk(b.getAttribute("data-world"));
 }));
 
@@ -190,6 +226,11 @@ $("#tpForm").addEventListener("submit", e => {
   const replyTo = $("#tpEmail").value.trim();
   const cat = $("#tpCat"); const catLabel = cat.options[cat.selectedIndex].textContent;
   if (!name || !msg) return;
+  if (replyTo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(replyTo)) {
+    $("#tpStatus").textContent = I18N[lang].tp_bademail;
+    $("#tpEmail").focus();
+    return;
+  }
   const svg = $("#tpRoute"), path = $("#tpPath"), dot = $("#tpDot");
   svg.classList.add("show");
   const len = path.getTotalLength(); const t0 = performance.now();
@@ -199,10 +240,10 @@ $("#tpForm").addEventListener("submit", e => {
     dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
     if (p < 1) requestAnimationFrame(step);
     else {
-      $("#tpStatus").textContent = I18N[lang].tp_sent;
       const subject = encodeURIComponent("Travelling Post — " + catLabel + " — from " + name);
       const body = encodeURIComponent(msg + "\n\n— " + name + (replyTo ? "\nReply to: " + replyTo : "") + " (via amiramin60.github.io)");
-      window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + subject + "&body=" + body, "_blank");
+      const w = window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + subject + "&body=" + body, "_blank");
+      $("#tpStatus").textContent = w ? I18N[lang].tp_sent : I18N[lang].tp_blocked;
     }
   })(t0);
 });
@@ -225,30 +266,78 @@ function buildGuide(){
   const bub = $("#guideBubble");
   if (bub && !bub.textContent) bub.textContent = I18N[lang].guide_hello;
 }
+const STOPWORDS = new Set(["how","does","did","the","what","when","which","who","whom","is","are","was","were","can","could","you","your","with","from","this","that","have","has","que","qué","como","cómo","cuando","cuándo","donde","dónde","cual","cuál","quien","quién","por","para","una","uno","los","las","del","هل","ما","ماذا","متى","أين","كيف","لماذا","من","هو","هي","في","على","إلى","عن","ايه","إيه","ازاي","امتى","ليه","عايز","عاوز","tell","please","know"]);
+const PRICE_TOKENS = new Set(["cost","price","prices","precio","coste","much","سعر","اسعار","أسعار","بكام","تمن","ثمن"]);
+const GUIDE_KEYS = [
+  "novel libro novela رواية روايه story book كتاب قصة esclavos slaves عبيد fantasy فانتازيا zaman abeed about",
+  "buy get order purchase comprar شراء اشتري follow seguir متابعة amazon reda دار رضا publish نشتري",
+  "manga مانجا spanish español اسباني اسبانية version نسخة رسم ترجمة",
+  "work job unival logistics شغل عمل وظيفة وظيفه trabajo empleo coordinator منسق لوجستيات بيشتغل شغال شغله وظيفته where فين",
+  "career path history trayectoria مسار مهني خبرة experience vodafone edara sodic تاريخ",
+  "tools odoo salesforce excel nafeza أدوات ادوات herramientas برامج systems أنظمة انظمة",
+  "lucero youtube channel canal قناة قناه videos فيديو countries دول عالم curiosities",
+  "mister novel spanish youtube channel canal قناة serie series مسلسل رواية اسباني",
+  "children kids books libros niños niños اطفال أطفال كتب قصص amazon illustrated رسوم",
+  "dog dogs perro perros كلب كلاب مدونة مدونه blog care training تربية تدريب",
+  "train training dog perro كلب تدريب تربية help ayuda ساعدني teach علمني",
+  "dog perro كلب warehouse مخزن vantec products منتجات صمامات valves assistant مساعد",
+  "contact reach email correo تواصل اتصال ايميل إيميل mensaje رسالة parcel طرد اوصل اكلمه اتواصل اوصله",
+  "open work collaborations jobs hire توظيف تعاون شغل عمل oportunidades freelance",
+  "who you guide dog من انت مين eres quién كلب مرشد",
+  "languages language idiomas لغات لغة لغه english inglés ingles عربي arabic spanish español اسباني يتكلم habla speaks speak"
+];
 function matchQuestion(text){
-  const norm = s => s.toLowerCase().replace(/[\u064B-\u0652]/g, "").replace(/[^\p{L}\p{N}\s]/gu, " ");
-  const toks = norm(text).split(/\s+/).filter(t => t.length >= 3);
+  const norm = s => s.toLowerCase()
+    .replace(/[\u064B-\u0652]/g, "")
+    .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ");
+  const rawToks = norm(text).split(/\s+/).filter(Boolean);
+  if (rawToks.includes("mister") || (" " + rawToks.join(" ") + " ").includes(" mr l ")) return QA[7];
+  if (rawToks.includes("who") && rawToks.includes("you")) return QA[14];
+  const toks = [...new Set(rawToks.filter(t => t.length >= 3 && !STOPWORDS.has(t)))];
   if (!toks.length) return null;
-  let best = null, bestScore = 0;
-  QA.forEach(item => {
-    const hay = norm(item.q.en + " " + item.q.es + " " + item.q.ar + " " + item.a[lang]);
-    let score = 0;
-    toks.forEach(t => { if (hay.indexOf(t) >= 0) score += (t.length >= 5 ? 2 : 1); });
-    if (score > bestScore) { bestScore = score; best = item; }
+  const asksPrice = rawToks.some(t => PRICE_TOKENS.has(t));
+  let best = null, bestScore = 0, bestQ = -1;
+  QA.forEach((item, idx) => {
+    const qHay = norm(item.q.en + " " + item.q.es + " " + item.q.ar + " " + (GUIDE_KEYS[idx] || ""));
+    const aHay = norm(item.a[lang]);
+    const curQ = norm(item.q[lang]);
+    let score = 0, distinct = 0, qScore = 0, strongSingle = false;
+    toks.forEach(t => {
+      if (qHay.indexOf(t) >= 0) { const w = t.length >= 5 ? 3 : 2; score += w; distinct++; if (t.length >= 5) strongSingle = true; }
+      else if (aHay.indexOf(t) >= 0) { score += 1; distinct++; }
+      if (curQ.indexOf(t) >= 0) qScore += 1;
+    });
+    const ok = (distinct >= 2 && score >= 4) || (distinct === 1 && strongSingle && score >= 3);
+    if (ok && (score > bestScore || (score === bestScore && qScore > bestQ))) { best = item; bestScore = score; bestQ = qScore; }
   });
-  return bestScore >= 2 ? best : null;
+  if (best && asksPrice) {
+    const idx = QA.indexOf(best);
+    const hay = norm(best.q.en + best.q.es + best.q.ar + " " + (GUIDE_KEYS[idx] || ""));
+    if (!rawToks.some(t => PRICE_TOKENS.has(t) && hay.indexOf(t) >= 0)) return null;
+  }
+  return best;
 }
-const guideEl = $("#guide"), guidePanel = $("#guidePanel");
-$("#guideBtn").addEventListener("click", () => {
+const guideEl = $("#guide"), guidePanel = $("#guidePanel"), guideBtn = $("#guideBtn");
+function setGuideOpen(open){
+  guidePanel.hidden = !open;
+  guideBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (!open) stopSpeak();
+}
+guideBtn.addEventListener("click", () => {
   const opening = guidePanel.hidden;
-  guidePanel.hidden = !opening;
+  setGuideOpen(opening);
   if (opening) {
     guideEl.classList.add("pose-hold");
     if (!guideGreeted) { guideGreeted = true; guideSay(I18N[lang].guide_hello); }
     setTimeout(() => guideEl.classList.remove("pose-hold"), 2400);
-  } else stopSpeak();
+    $("#guideClose").focus();
+  }
 });
-$("#guideClose").addEventListener("click", () => { guidePanel.hidden = true; stopSpeak(); });
+$("#guideClose").addEventListener("click", () => setGuideOpen(false));
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && !guidePanel.hidden) setGuideOpen(false);
+});
 $("#guideForm").addEventListener("submit", e => {
   e.preventDefault();
   const v = $("#guideInput").value.trim(); if (!v) return;
@@ -268,9 +357,11 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion: no-preference)").matc
       tilt.style.transform = "rotateY(" + (dx * 14).toFixed(2) + "deg) rotateX(" + (-dy * 10).toFixed(2) + "deg)";
     });
   }, { passive:true });
+  document.addEventListener("mouseleave", () => { tilt.style.transform = ""; });
 }
 
 /* ---------- init language ---------- */
 const qLang = new URLSearchParams(location.search).get("lang");
-setLang(qLang || localStorage.getItem("manifest-lang") || "en", false);
+try { setLang(qLang || localStorage.getItem("manifest-lang") || "en", false); }
+catch (err) { /* static page still reads; interactive layers degrade gracefully */ }
 })();

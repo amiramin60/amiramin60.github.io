@@ -69,9 +69,9 @@ const QA = [
         ar:"تجربة تفاعلية ثلاثية الأبعاد طلعت من مشروع العناية بالكلاب — ادخل، بص حواليك، وقابل الكلب. بتفتح بملء الشاشة وأحلى على شاشة كبيرة."}},
     {w:'contact', go:'#contact',
      q:{en:"How do I reach Amir?", es:"¿Cómo puedo contactar a Amir?", ar:"أوصل لأمير إزاي؟"},
-     a:{en:"The Travelling Post on this page is the nicest way: pick a topic, choose air or sea, and your parcel lands in his Gmail.",
-        es:"El Correo Viajero de esta página es la forma más bonita: elige un tema, elige aire o mar, y tu paquete llega a su Gmail.",
-        ar:"البريد المسافر في الصفحة دي هو أحلى طريقة: اختار الموضوع، واختار طيارة ولا مركب، وطردك هيوصل على جيميله."}},
+     a:{en:"The Travelling Post on this page is the nicest way: write your name, pick a topic, add your email so he can reply, and your parcel lands in his inbox.",
+        es:"El Correo Viajero de esta página es la forma más bonita: escribe tu nombre, elige un tema, añade tu correo para que pueda responderte, y tu paquete llega a su bandeja.",
+        ar:"البريد المسافر في الصفحة دي هو أحلى طريقة: اكتب اسمك، واختار الموضوع، وحط إيميلك عشان يقدر يرد عليك، وطردك هيوصل لصندوق بريده."}},
     {w:'contact', go:'cv.pdf',
      q:{en:"Is Amir open to work or collaborations?", es:"¿Amir está abierto a trabajo o colaboraciones?", ar:"أمير متاح لشغل أو تعاون؟"},
      a:{en:"Yes — for professional opportunities and collaborations, his CV is on this page, and the fastest route is a Travelling Post.",
@@ -82,7 +82,13 @@ const QA = [
      a:{en:"I'm the page guide — Amir's warehouse dog. I only talk about what's on this page: the novel, the logistics record, the two channels and the dog-care guide. Pick a question and I'll answer it out loud.",
         es:"Soy el guía de esta página — el perro de almacén de Amir. Solo hablo de lo que hay en esta página: la novela, el registro logístico, los dos canales y la guía de perros. Elige una pregunta y te la respondo en voz alta.",
         ar:"أنا مرشد الصفحة دي — كلب أمير بتاع المخزن. بتكلم بس عن اللي موجود في الصفحة دي: الرواية، والسجل اللوجستي، والقناتين، ودليل تربية الكلاب. اختار سؤال وهجاوبك بصوت عالٍ."}}
-  ];
+  ,
+{ w:'operator',
+  q:{ en:'Which languages does Amir speak?', es:'¿Qué idiomas habla Amir?', ar:'أمير بيتكلم لغات إيه؟' },
+  a:{ en:'Arabic is his native language, his English is very good, and he is learning Spanish. He picks up new languages easily — and new work, too.',
+      es:'El árabe es su lengua materna, su inglés es muy bueno y está aprendiendo español. Aprende idiomas nuevos con facilidad — y trabajos nuevos, también.',
+      ar:'العربي لغته الأم، وإنجليزيته كويسة جدًا، وبيتعلم إسباني. بيتعلم اللغات الجديدة بسهولة — والشغل الجديد كمان.' } }
+];
 
 const I18N = {
 en: {
@@ -133,8 +139,7 @@ en: {
   contact_intro:"The Travelling Post: write below, choose a category, and your message travels — by air or by sea — straight into Amir's Gmail.",
   tp_name:"Your name", tp_email:"Your email (so Amir can reply)", tp_cat:"Category", tp_msg:"Your message",
   tp_c1:"About the novel", tp_c2:"Logistics work", tp_c3:"Videos & content", tp_c4:"Dog care", tp_c5:"Something else",
-  tp_send:"Send the parcel", tp_sent:"On its way — your mail app opens next.",
-  tp_direct:"Direct:", tp_copy:"Copy email", tp_copied:"Copied",
+  tp_send:"Send the parcel", tp_bademail:"That email looks incomplete — check it so Amir can reply, or leave the field empty.", tp_blocked:"Your browser blocked the mail window — allow popups for this page and press Send again.",  tp_sent:"On its way — your mail app opens next.",
   foot_colo:"30.0444° N, 31.2357° E — CAIRO · SET IN SPACE GROTESK, INTER, ALEXANDRIA & PLEX · © MMXXVI AMIR AMIN",
   foot_top:"Back to the top",
   guide_tag:"THE GUIDE", guide_title:"Ask the guide",
@@ -191,8 +196,7 @@ es: {
   contact_intro:"El Correo Viajero: escribe abajo, elige una categoría, y tu mensaje viaja — por aire o por mar — directo al Gmail de Amir.",
   tp_name:"Tu nombre", tp_email:"Tu correo (para que Amir pueda responder)", tp_cat:"Categoría", tp_msg:"Tu mensaje",
   tp_c1:"Sobre la novela", tp_c2:"Trabajo logístico", tp_c3:"Vídeos y contenido", tp_c4:"Cuidado de perros", tp_c5:"Otra cosa",
-  tp_send:"Enviar el paquete", tp_sent:"En camino — tu correo se abre enseguida.",
-  tp_direct:"Directo:", tp_copy:"Copiar el correo", tp_copied:"Copiado",
+  tp_send:"Enviar el paquete", tp_bademail:"Ese correo parece incompleto — revísalo para que Amir pueda responderte, o deja el campo vacío.", tp_blocked:"Tu navegador bloqueó la ventana de correo — permite las ventanas emergentes y pulsa Enviar de nuevo.",  tp_sent:"En camino — tu correo se abre enseguida.",
   foot_colo:"30.0444° N, 31.2357° E — EL CAIRO · COMPUESTO EN SPACE GROTESK, INTER, ALEXANDRIA Y PLEX · © MMXXVI AMIR AMIN",
   foot_top:"Volver arriba",
   guide_tag:"EL GUÍA", guide_title:"Pregúntale al guía",
@@ -249,8 +253,7 @@ ar: {
   contact_intro:"البريد المسافر: اكتب تحت، اختار تصنيف، ورسالتك هتسافر — جوًا أو بحرًا — على جيميل أمير مباشرة.",
   tp_name:"اسمك", tp_email:"إيميلك (علشان أمير يقدر يرد)", tp_cat:"التصنيف", tp_msg:"رسالتك",
   tp_c1:"عن الرواية", tp_c2:"شغل لوجستي", tp_c3:"فيديوهات ومحتوى", tp_c4:"تربية كلاب", tp_c5:"حاجة تانية",
-  tp_send:"ابعت الطرد", tp_sent:"في الطريق — بريدك هيفتح دلوقتي.",
-  tp_direct:"مباشرة:", tp_copy:"انسخ الإيميل", tp_copied:"اتنسخ",
+  tp_send:"ابعت الطرد", tp_bademail:"الإيميل ده شكله ناقص — راجعه عشان أمير يقدر يرد عليك، أو سيب الخانة فاضية.", tp_blocked:"المتصفح منع نافذة البريد — اسمح بالنوافذ المنبثقة للصفحة دي ودوس إرسال تاني.",  tp_sent:"في الطريق — بريدك هيفتح دلوقتي.",
   foot_colo:"30.0444° شمالًا، 31.2357° شرقًا — القاهرة · مضبوط بخطوط Space Grotesk وInter وAlexandria وPlex · © ٢٠٢٦ أمير أمين",
   foot_top:"ارجع لفوق",
   guide_tag:"المرشد", guide_title:"اسأل المرشد",

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amir Amin — The Manifest</title>
 <meta name="description" content="Amir Amin — author of Zaman al-Abeed, logistics operations coordinator, creator of LuCeRo and MR. L. One man, four cargoes.">
+<meta name="build" content="v10.4">
 <meta property="og:title" content="Amir Amin — The Manifest">
 <meta property="og:description" content="One man, four cargoes: Author · Operator · Creator · Companion.">
 <meta property="og:type" content="website">
@@ -54,7 +55,7 @@
           <span class="line-mask"><span class="line">AMIR</span></span>
           <span class="line-mask"><span class="line outline">AMIN</span></span>
         </h1>
-        <p class="hero-role"><span id="roleRotator">Author of Zaman al-Abeed</span></p>
+        <p class="hero-role"><span id="roleRotator" aria-hidden="true">Author of Zaman al-Abeed</span></p>
         <div class="hero-ctas reveal">
           <a class="cta-link" href="#author"><span data-i18n="hero_cta_novel">Read the novel</span> ↓</a>
           <a class="cta-link" href="cv.pdf"><span data-i18n="hero_cta_cv">Download the CV</span> ↓</a>
@@ -270,6 +271,7 @@
   </section>
 
 </main>
+<noscript><p style="text-align:center;padding:14px;font-family:monospace;font-size:.85rem">This manifest's Desk, Guide and language switch need JavaScript — the cargo list above still reads fine without it.</p></noscript>
 
 <footer>
   <div class="foot-name" aria-hidden="true">AMIR AMIN</div>
@@ -281,7 +283,7 @@
 </footer>
 
 <div id="guide" class="guide">
-  <div id="guidePanel" class="guide-panel" hidden>
+  <div id="guidePanel" class="guide-panel" role="dialog" aria-modal="false" aria-label="The Guide — questions and answers about this page" hidden>
     <div class="gp-head">
       <span class="gp-tag" data-i18n="guide_tag">THE GUIDE</span>
       <button type="button" id="guideClose" aria-label="Close">✕</button>
@@ -290,12 +292,12 @@
     <div class="gp-bubble" id="guideBubble" aria-live="polite"></div>
     <div class="gp-questions" id="guideQuestions"></div>
     <form id="guideForm" class="gp-form">
-      <input type="text" id="guideInput" data-i18n-ph="guide_ask_ph" placeholder="ask me…" autocomplete="off">
+      <input type="text" id="guideInput" data-i18n-ph="guide_ask_ph" placeholder="ask me…" autocomplete="off" aria-label="Ask the guide a question">
       <button type="submit" data-i18n="guide_ask_btn">Ask</button>
     </form>
     <p class="gp-hint" data-i18n="guide_hint">I talk only about what's on this page — and I answer out loud.</p>
   </div>
-  <button type="button" id="guideBtn" class="guide-stage" aria-label="Ask the guide">
+  <button type="button" id="guideBtn" class="guide-stage" aria-label="Ask the guide" aria-expanded="false" aria-controls="guidePanel">
     <span class="g-tilt">
       <span class="g-ring" aria-hidden="true"></span>
       <span class="g-dog" id="guideDog" aria-hidden="true"></span>

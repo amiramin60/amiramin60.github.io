@@ -27,7 +27,7 @@ body::after{ /* film grain */
 ::selection{background:var(--brass); color:var(--ink)}
 a{color:inherit}
 img{max-width:100%}
-:focus-visible{outline:1px solid var(--brass); outline-offset:3px}
+:focus-visible{outline:2px solid var(--brass); outline-offset:3px}
 
 /* ---------- preloader ---------- */
 #preloader{position:fixed; inset:0; z-index:200; background:var(--ink);
@@ -54,7 +54,7 @@ img{max-width:100%}
 .lang-switch button{background:none; border:0; color:var(--muted); font-family:var(--font-m); font-size:11px;
   padding:6px 10px; cursor:pointer; letter-spacing:.08em}
 .lang-switch button.on{background:var(--brass); color:var(--ink); font-weight:500}
-@media (max-width:900px){ .mainnav{display:none} }
+@media (max-width:900px){ .mainnav{display:flex; overflow-x:auto; white-space:nowrap; scrollbar-width:none; max-width:52vw} .mainnav::-webkit-scrollbar{display:none} }
 
 /* ---------- shared ---------- */
 .mono-label{font-family:var(--font-m); font-size:11px; letter-spacing:.3em; color:var(--brass); text-transform:uppercase}
@@ -220,7 +220,7 @@ html[lang="ar"] .tp-form label{letter-spacing:0; font-family:var(--font-b); font
 .tp-form label.full, .tp-actions.full{grid-column:1/-1}
 .tp-form input, .tp-form select, .tp-form textarea{background:var(--ink2); border:1px solid var(--line); color:var(--bone);
   font-family:var(--font-b); font-size:1rem; padding:12px 14px; border-radius:0; width:100%}
-.tp-form input:focus, .tp-form select:focus, .tp-form textarea:focus{border-color:var(--brass); outline:none}
+.tp-form input:focus, .tp-form select:focus, .tp-form textarea:focus{border-color:var(--brass); outline:2px solid var(--brass); outline-offset:1px}
 .tp-actions{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
 .tp-send{background:var(--brass); color:var(--ink); border:0; font-family:var(--font-d); font-weight:700; font-size:1rem;
   padding:13px 26px; cursor:pointer; letter-spacing:.03em; transition:background .25s}
@@ -279,7 +279,7 @@ html[lang="ar"] .g-tag{letter-spacing:0; font-family:var(--font-b); font-weight:
 .guide.speaking .g-dog{animation:talkBob .46s ease-in-out infinite}
 @keyframes talkBob{0%,100%{transform:translateZ(0) rotate(-1.1deg)}50%{transform:translateZ(0) rotate(1.1deg) translateY(-2px)}}
 .guide-panel{position:fixed; bottom:182px; inset-inline-end:14px; z-index:130; width:min(362px, calc(100vw - 24px));
-  max-height:min(64vh, 560px); display:flex; flex-direction:column; background:var(--ink2);
+  max-height:min(64vh, 560px); display:flex; flex-direction:column; overflow:hidden; background:var(--ink2);
   border:1px solid var(--brass); box-shadow:0 24px 60px rgba(0,0,0,.55); padding:16px 16px 12px}
 .guide-panel[hidden]{display:none}
 .gp-head{display:flex; justify-content:space-between; align-items:center}
@@ -289,25 +289,26 @@ html[lang="ar"] .gp-tag{letter-spacing:0; font-family:var(--font-b); font-weight
 #guideClose:hover{color:var(--bone); border-color:var(--brass)}
 .gp-title{font-family:var(--font-d); font-weight:700; font-size:1.35rem; margin:6px 0 10px}
 .gp-bubble{background:var(--ink); border:1px solid var(--line); border-inline-start:2px solid var(--brass);
-  padding:12px 14px; font-size:.98rem; line-height:1.6; min-height:58px}
-.gp-questions{overflow-y:auto; margin-top:12px; display:flex; flex-direction:column; min-height:0}
+  padding:12px 14px; font-size:.98rem; line-height:1.6; min-height:58px; max-height:30vh; overflow-y:auto; flex:none}
+.gp-questions{overflow-y:auto; margin-top:12px; display:flex; flex-direction:column; min-height:0; flex:1 1 auto}
 .gp-q{background:none; border:0; border-bottom:1px solid var(--line); color:var(--bone); text-align:start;
   padding:9px 2px; font-family:var(--font-b); font-size:.94rem; cursor:pointer}
 .gp-q:hover{color:var(--brass2)}
 .gp-form{display:flex; gap:8px; margin-top:12px}
 .gp-form input{flex:1; background:var(--ink); border:1px solid var(--line); color:var(--bone); padding:10px 12px;
   font-family:var(--font-b); font-size:.95rem; min-width:0}
-.gp-form input:focus{border-color:var(--brass); outline:none}
+.gp-form input:focus{border-color:var(--brass); outline:2px solid var(--brass); outline-offset:1px}
 .gp-form button{background:var(--brass); color:var(--ink); border:0; font-family:var(--font-d); font-weight:700;
   padding:10px 16px; cursor:pointer}
 .gp-hint{color:var(--muted); font-size:.8rem; margin-top:9px}
 @media (max-width:640px){
   .guide-stage{width:92px; height:124px}
   .g-ring{width:82px; height:82px; margin:-41px 0 0 -41px}
-  .guide-panel{bottom:146px}
+  .guide-panel{bottom:0; inset-inline:0; width:auto; max-height:74vh; border-inline:0; border-bottom:0}
 }
 @media (prefers-reduced-motion: reduce){
   .g-dog, .g-shadow, .guide.speaking .g-dog{animation:none}
+  *, *::before, *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
 }
 
 .m-jump{display:none}
