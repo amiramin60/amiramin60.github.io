@@ -42,6 +42,7 @@ function setLang(l, push){
   // lang buttons
   $$(".lang-switch button").forEach(b => b.classList.toggle("on", b.getAttribute("data-lang") === l));
   buildDesk(currentWorld);
+  paintVoiceBtn();
   localStorage.setItem("manifest-lang", l);
   if (push) {
     const u = new URL(location.href); u.searchParams.set("lang", l);
@@ -113,30 +114,54 @@ $$(".video-facade").forEach(f => {
   f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
 });
 
-/* ---------- the desk (prepared answers) ---------- */
+/* ---------- the desk (prepared answers, read aloud) ---------- */
 let currentWorld = "all";
+let voiceOn = true;
+const VOICE_TXT = { en:["VOICE ON","VOICE OFF"], es:["VOZ ACTIVADA","VOZ DESACTIVADA"], ar:["الصوت شغال","الصوت مقفول"] };
+const SPEAK_LANG = { en:"en-US", es:"es-ES", ar:"ar-EG" };
+function stopSpeak(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function speak(text){
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  stopSpeak();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = SPEAK_LANG[lang] || "en-US"; u.rate = 1;
+  const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.indexOf(u.lang.slice(0,2)) === 0);
+  if (vs.length) u.voice = vs[0];
+  speechSynthesis.speak(u);
+}
+function paintVoiceBtn(){
+  const b = $("#voiceToggle"); if (!b) return;
+  b.textContent = VOICE_TXT[lang][voiceOn ? 0 : 1];
+  b.classList.toggle("voice-on", voiceOn);
+  b.setAttribute("aria-pressed", voiceOn ? "true" : "false");
+}
+const vBtn = $("#voiceToggle");
+if (vBtn) vBtn.addEventListener("click", () => { voiceOn = !voiceOn; if (!voiceOn) stopSpeak(); paintVoiceBtn(); });
+
+function openAnswer(item, btn, aloud){
+  $$(".desk-q").forEach(x => x.classList.remove("on")); if (btn) btn.classList.add("on");
+  const ans = $("#deskAnswer");
+  ans.innerHTML = '<p class="a-text"></p>';
+  ans.querySelector(".a-text").textContent = item.a[lang];
+  if (item.go) {
+    const a = document.createElement("a");
+    a.className = "cta-link a-go"; a.href = item.go; a.textContent = GO_LABEL[lang] + " →";
+    if (/^https?:/.test(item.go)) { a.target = "_blank"; a.rel = "noopener"; }
+    ans.appendChild(a);
+  }
+  if (aloud) speak(item.a[lang]);
+}
 function buildDesk(world){
   currentWorld = world || "all";
+  stopSpeak();
   const box = $("#deskQuestions"); if (!box) return;
   box.innerHTML = "";
   QA.filter(q => currentWorld === "all" || q.w === currentWorld).forEach((item, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "desk-q"; b.textContent = item.q[lang];
-    b.addEventListener("click", () => {
-      $$(".desk-q", box).forEach(x => x.classList.remove("on")); b.classList.add("on");
-      const ans = $("#deskAnswer");
-      let html = '<p class="a-text"></p>';
-      ans.innerHTML = html;
-      ans.querySelector(".a-text").textContent = item.a[lang];
-      if (item.go) {
-        const a = document.createElement("a");
-        a.className = "cta-link a-go"; a.href = item.go; a.textContent = GO_LABEL[lang] + " →";
-        if (/^https?:/.test(item.go)) { a.target = "_blank"; a.rel = "noopener"; }
-        ans.appendChild(a);
-      }
-    });
+    b.addEventListener("click", () => openAnswer(item, b, true));
     box.appendChild(b);
-    if (i === 0) b.click();
+    if (i === 0) openAnswer(item, b, false);
   });
 }
 $$("#deskFilters button").forEach(b => b.addEventListener("click", () => {
@@ -165,14 +190,6 @@ $("#tpForm").addEventListener("submit", e => {
       window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + subject + "&body=" + body, "_blank");
     }
   })(t0);
-});
-
-/* ---------- copy email ---------- */
-$("#copyEmail").addEventListener("click", function(){
-  const btn = this;
-  const done = () => { const old = btn.textContent; btn.textContent = I18N[lang].tp_copied; setTimeout(() => btn.textContent = old, 1600); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(EMAIL).then(done, done);
-  else done();
 });
 
 /* ---------- init language ---------- */

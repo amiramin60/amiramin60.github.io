@@ -11,12 +11,13 @@
   --font-m:"IBM Plex Mono",monospace;
 }
 html[lang="ar"]{--font-d:"Alexandria","Noto Kufi Arabic",sans-serif;--font-b:"IBM Plex Sans Arabic",sans-serif}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth; overflow-x:clip}
 section[id]{scroll-margin-top:66px}
+.hero-grid>*, .author-grid>*, .op-grid>*, .channels>*, .desk-grid>*, .hero-text{min-width:0}
 body{
   background:var(--ink); color:var(--bone);
   font-family:var(--font-b); font-size:17px; line-height:1.62;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; overflow-x:clip;
 }
 html[lang="ar"] body{font-size:18px; line-height:1.9}
 body::after{ /* film grain */
@@ -207,7 +208,9 @@ html[lang="ar"] .waybill th{letter-spacing:0}
 .desk-answer .a-text{font-size:1.06rem; line-height:1.7}
 .desk-answer .a-go{display:inline-block; margin-top:16px}
 .desk-placeholder{color:var(--muted); font-family:var(--font-m)}
-@media (max-width:820px){ .desk-grid{grid-template-columns:1fr} }
+@media (max-width:820px){ .desk-grid{grid-template-columns:1fr} .desk-answer{order:-1} }
+#voiceToggle{margin-inline-start:auto}
+#voiceToggle.voice-on{border-color:var(--brass); color:var(--brass2)}
 
 /* ---------- contact ---------- */
 .tp-form{display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:820px; margin-top:8px}
@@ -231,7 +234,7 @@ html[lang="ar"] .tp-form label{letter-spacing:0; font-family:var(--font-b); font
 @media (max-width:640px){ .tp-form{grid-template-columns:1fr} }
 
 /* ---------- footer ---------- */
-footer{border-top:1px solid var(--brass); padding:44px clamp(18px,6vw,84px) 30px; max-width:1460px; margin-inline:auto}
+footer{border-top:1px solid var(--brass); padding:44px clamp(18px,6vw,84px) 30px; max-width:1460px; margin-inline:auto; overflow:clip}
 .foot-name{font-family:var(--font-d); font-weight:700; font-size:clamp(3rem,11.5vw,10rem); line-height:.95; letter-spacing:-.02em;
   color:transparent; -webkit-text-stroke:1px var(--brass); opacity:.55; text-align:center; user-select:none}
 .foot-row{display:flex; flex-wrap:wrap; gap:10px 26px; justify-content:space-between; align-items:center; margin-top:26px}
