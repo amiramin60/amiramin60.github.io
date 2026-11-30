@@ -1,8 +1,8 @@
 :root{
   --bg:#060b18; --bg2:#0a1226; --panel:#0d1730; --panel2:#101d3d;
   --gold:#d4af37; --gold2:#f0d98c; --ink:#eef1f8; --muted:#b9c5da;
-  --line:rgba(212,175,55,.28); --mono:'IBM Plex Mono',monospace;
-  --serif:'Cinzel',serif; --sans:'Manrope',system-ui,sans-serif;
+  --line:rgba(212,175,55,.28); --mono:'IBM Plex Mono','IBM Plex Sans Arabic',ui-monospace,monospace;
+  --serif:'Fraunces','Amiri',Georgia,serif; --sans:'Manrope','IBM Plex Sans Arabic',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -161,3 +161,33 @@ html[dir="rtl"] .cert-stamp{right:auto;left:1.2rem}
 .orbit-wrap:hover .orbit-ring, .orbit-wrap:focus-within .orbit-ring{animation-play-state:paused}
 .ship-code,.stamp,.manifest-line,.cert-head,.cert-row,.cargo-line,.ship-step,.revisions{font-variant-numeric:tabular-nums}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* v6 — typography & 3D orbit & travelling post */
+body{overflow-x:clip}
+.hero{min-height:100svh}
+h1,h2,h3{text-wrap:balance}
+main p{max-width:68ch}
+html[dir="rtl"] *{letter-spacing:0 !important}
+html[dir="rtl"] body{line-height:1.9}
+.skip-link{position:absolute;left:1rem;top:-100px;z-index:60;background:var(--gold);color:#0a1226;padding:.6rem 1rem;border-radius:8px;font-weight:800;text-decoration:none}
+.skip-link:focus{top:1rem}
+.orbit3d{position:relative;width:min(88vw,460px);aspect-ratio:1;margin:0 auto 1.4rem}
+.orbit3d canvas{position:absolute;inset:0;width:100%;height:100%}
+.core-fallback{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:37%;aspect-ratio:1}
+.core-fallback img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 60px rgba(212,175,55,.35)}
+.worlds-nav{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.2rem}
+.worlds-nav a{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;min-height:44px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.85rem;background:rgba(12,20,40,.5)}
+.worlds-nav a i{width:.6rem;height:.6rem;border-radius:50%;background:var(--pc);box-shadow:0 0 10px var(--pc)}
+.worlds-nav a:hover{border-color:var(--gold)}
+.chip-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1.1rem}
+.chip{background:rgba(6,11,24,.6);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.5rem 1rem;min-height:44px;cursor:pointer;font-family:var(--sans);font-weight:600;font-size:.85rem}
+.chip.active{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.12)}
+.post-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media (max-width:640px){.post-grid{grid-template-columns:1fr}}
+.ship-box input[type="email"]{width:100%;background:rgba(6,11,24,.7);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:var(--sans);font-size:1rem;padding:.8rem;margin:.4rem 0 1rem}
+.route-track{position:relative;height:64px;margin:1rem 0 .4rem}
+.route-line{position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(212,175,55,.4)}
+.route-icon{position:absolute;top:50%;transform:translateY(-50%);left:0;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{from{margin-top:-3px}to{margin-top:3px}}
+.post-alt{display:inline-block;margin-inline-start:1rem;color:var(--muted);font-size:.85rem}
+#post-done{margin-bottom:1rem}

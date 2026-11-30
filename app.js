@@ -3,9 +3,9 @@ const I18N = {
 en: {
   hero_manifest:"MANIFEST Nº 001 — CARGO: ONE LIFE — STATUS: IN TRANSIT",
   w_author:"The Author", w_operator:"The Operator", w_creator:"The Creator", w_companion:"The Companion",
-  hero_line:"Some lives cannot be contained in a single story.",
+  hero_line:"I write stories, move cargo across borders, turn ideas into media, and share my days with dogs.",
   hero_sub:"Novelist · Logistics Coordinator · Creator · Dog-Care Writer",
-  cta_novel:"Enter the Novel", cta_cv:"Download CV",
+  cta_novel:"Enter the Novel", cta_cv:"Download CV (PDF)",
   ch1_kicker:"CHAPTER I — THE AUTHOR", ch1_title:"The Page",
   novel_text:"Arabic dark-fantasy novel, about 200 pages, published in 2025 by Dar Al-Reda. Dedicated to my parents.",
   novel_fb:"Follow the novel on Facebook", novel_es:"The novel in Spanish — MR. L",
@@ -25,17 +25,17 @@ en: {
   ch3_kicker:"CHAPTER III — THE CREATOR", ch3_title:"The Screen",
   lucero_text:"Videos about different countries and the curiosities of the world — real footage, long stories, one journey at a time.",
   mrl_text:"Zaman al-Abeed in Spanish: video episodes of the novel, chapter by chapter.",
-  watch:"Watch the channel ←", kdp_title:"Children’s Books",
+  watch:"Watch the channel", kdp_title:"Children’s Books",
   kdp_text:"A series of illustrated coloring books for ages 3 to 8, prepared for Amazon KDP, with more titles coming.",
   ch4_kicker:"CHAPTER IV — THE COMPANION", ch4_title:"The Trail",
   dog_tag:"FIELD JOURNAL · DOGS",
   dog_text:"An Arabic blog with practical, source-based guides on raising and training dogs — six years of raising, training and feeding dogs, written down.",
-  read_blog:"Read the blog ←", dog3d_title:"The Dog in 3D",
-  dog3d_text:"An interactive 3D corner from the dog-care project — step in and explore.", enter:"Enter ←",
+  read_blog:"Read the blog", dog3d_title:"The Dog in 3D",
+  dog3d_text:"An interactive 3D corner from the dog-care project — step in and explore.", enter:"Explore the 3D Dog",
   ch5_kicker:"EPILOGUE — WHAT COMES NEXT", ch5_title:"To Be Continued",
   epilogue_text:"A second book is taking shape, the channels grow episode by episode, and the manifest always has a next shipment. This page is a living manuscript — it changes as the story does.",
   assistant_label:"MEET AMIR'S ASSISTANT",
-  assistant_text:"Welcome. I'm the assistant on Amir's page. Ask me about his work, his novel, his projects, or how to reach him — the fastest way is email.",
+  assistant_text:"Welcome. I'm EYNUR, Amir's assistant on this page. Ask me about the novel, the shipments or the dogs — for anything urgent, email Amir.",
   link_novel_page:"Novel Page", link_blog:"Dog Blog",
   job0_text:"The foundation. A law degree from Ain Shams University — where reading contracts closely and being exact with paperwork became a habit.",
   job_gap_title:"Between Ports", job_gap_text:"2020 – 2022. Between ports — the crossing from customer service toward property and project management.",
@@ -66,6 +66,16 @@ en: {
   held_reasons:"Insufficient snacks declared|Undeclared daydreams in the side pocket|Too many unfinished stories|Suspiciously high hopes, undeclared|A second heart was found that is not on the form",
   copy_link:"Copy share link", copied:"Copied!", declare_again:"Declare another",
   cert_foot:"Cleared at amiramin60.github.io — One Person. Four Worlds.",
+  post_kicker:"THE TRAVELLING POST — WRITE TO AMIR", post_title:"Send a Travelling Parcel",
+  post_intro:"A question about a product, the novel, or dog training — or simply need to reach me? Write it here, seal it as a parcel, and choose how it travels. It lands directly in my Gmail.",
+  post_cat_label:"WHAT IS IT ABOUT?", cat_products:"A product", cat_novel:"My novel", cat_dogs:"Dog training", cat_hello:"Just contact",
+  post_way_label:"HOW SHOULD IT TRAVEL?", way_air:"By air — fast", way_sea:"By sea — the scenic route",
+  post_name:"Your name", post_email:"Your email (so I can reply)", post_msg_ph:"Write your message…",
+  post_btn:"Seal & Dispatch the Parcel",
+  post_sent:"Sealed and travelling! Parcel {n} is on its way {way}. One last step — deliver it through Gmail:",
+  post_deliver:"Deliver it in Gmail", post_mailto:"or use your mail app instead",
+  way_air_word:"by air", way_sea_word:"by sea",
+  subj_products:"A product question", subj_novel:"About the novel", subj_dogs:"Dog training", subj_hello:"Contact from the page",
   ship_kicker:"INTERLUDE — AN INTERACTIVE SHIPMENT", ship_title:"Ship a Sentence",
   ship_intro:"Write one sentence — a wish, a line from your life, anything. We seal it into a container, give it a tracking number, and ship it across the worlds of this page. Journeys take real time: come back to watch it move, and when it is delivered, a small scene will be waiting for you.",
   ship_label:"YOUR SENTENCE", ship_ph:"One sentence, sealed with care…", ship_btn:"Seal & Ship It",
@@ -80,9 +90,9 @@ en: {
 es: {
   hero_manifest:"MANIFIESTO Nº 001 — CARGA: UNA VIDA — ESTADO: EN TRÁNSITO",
   w_author:"El Autor", w_operator:"El Operador", w_creator:"El Creador", w_companion:"El Compañero",
-  hero_line:"Algunas vidas no caben en una sola historia.",
+  hero_line:"Escribo historias, muevo carga a través de fronteras, convierto ideas en medios y comparto mis días con perros.",
   hero_sub:"Novelista · Coordinador de Logística · Creador · Escritor sobre Perros",
-  cta_novel:"Entrar a la novela", cta_cv:"Descargar CV",
+  cta_novel:"Entrar a la novela", cta_cv:"Descargar CV (PDF)",
   ch1_kicker:"CAPÍTULO I — EL AUTOR", ch1_title:"La Página",
   novel_text:"Novela árabe de fantasía oscura, unas 200 páginas, publicada en 2025 por Dar Al-Reda. Dedicada a mis padres.",
   novel_fb:"Sigue la novela en Facebook", novel_es:"La novela en español — MR. L",
@@ -102,17 +112,17 @@ es: {
   ch3_kicker:"CAPÍTULO III — EL CREADOR", ch3_title:"La Pantalla",
   lucero_text:"Videos sobre diferentes países y las curiosidades del mundo: metraje real, historias largas, un viaje cada vez.",
   mrl_text:"Zaman al-Abeed en español: episodios en video de la novela, capítulo a capítulo.",
-  watch:"Ver el canal ←", kdp_title:"Libros Infantiles",
+  watch:"Ver el canal", kdp_title:"Libros Infantiles",
   kdp_text:"Una serie de libros ilustrados para colorear para niños de 3 a 8 años, preparados para Amazon KDP, con más títulos en camino.",
   ch4_kicker:"CAPÍTULO IV — EL COMPAÑERO", ch4_title:"El Sendero",
   dog_tag:"DIARIO DE CAMPO · PERROS",
   dog_text:"Un blog en árabe con guías prácticas y documentadas sobre la crianza y el entrenamiento de perros: seis años de experiencia, puestos por escrito.",
-  read_blog:"Leer el blog ←", dog3d_title:"El Perro en 3D",
-  dog3d_text:"Un rincón interactivo en 3D del proyecto de cuidado de perros: entra y explora.", enter:"Entrar ←",
+  read_blog:"Leer el blog", dog3d_title:"El Perro en 3D",
+  dog3d_text:"Un rincón interactivo en 3D del proyecto de cuidado de perros: entra y explora.", enter:"Explora el perro en 3D",
   ch5_kicker:"EPÍLOGO — LO QUE VIENE", ch5_title:"Continuará",
   epilogue_text:"Un segundo libro está tomando forma, los canales crecen episodio a episodio, y el manifiesto siempre tiene un próximo envío. Esta página es un manuscrito vivo: cambia a medida que cambia la historia.",
   assistant_label:"CONOCE A LA ASISTENTE DE AMIR",
-  assistant_text:"Bienvenido. Soy la asistente en la página de Amir. Pregúntame por su trabajo, su novela, sus proyectos o cómo contactarlo: la vía más rápida es el correo.",
+  assistant_text:"Bienvenido. Soy EYNUR, la asistente de Amir en esta página. Pregúntame por la novela, los envíos o los perros; para algo urgente, escríbele un correo.",
   link_novel_page:"Página de la novela", link_blog:"Blog de perros",
   job0_text:"La base. Una licenciatura en Derecho por la Universidad Ain Shams: donde leer contratos con atención y ser exacto con el papeleo se volvió un hábito.",
   job_gap_title:"Entre Puertos", job_gap_text:"2020 – 2022. Entre puertos: la travesía del servicio al cliente hacia la gestión de propiedades y proyectos.",
@@ -124,7 +134,7 @@ es: {
   secret_author:"En secreto, logística: un giro de trama es un contenedor retrasado; todo lo demás se reorganiza a su alrededor.",
   secret_creator:"En secreto, logística: cada video es un envío: el guion es la lista de empaque, la edición es la aduana y la publicación es la entrega.",
   secret_companion:"En secreto, logística: educar a un cachorro en casa es rotación de inventario: lo correcto, en el lugar correcto, en el momento correcto.",
-  revisions_text:"REVISIONES DEL MANIFIESTO — 30 NOV 2026: reconstruido como Cuatro Mundos · cadena de custodia completada · notas de campo añadidas · se abrió la Mesa de Aduanas. Esta página sigue en movimiento.",
+  revisions_text:"REVISIONES DEL MANIFIESTO — 30 NOV 2026: reconstruido como Cuatro Mundos · cadena de custodia completada · notas de campo añadidas. Esta página sigue en movimiento.",
   customs_kicker:"ÚLTIMA ESTACIÓN — ADUANAS Y DESPACHO", customs_title:"La Mesa de Aduanas",
   customs_intro:"Todo viajero lleva algo. Declara lo tuyo — una profesión, un pasatiempo, esa cosa rara que siempre llevas contigo — y esta mesa lo inspeccionará, lo clasificará y sellará tu despacho. Sin formularios por triplicado. Casi sin formularios.",
   customs_label:"¿QUÉ LLEVAS CONTIGO?", customs_ph:"contable, apicultor aficionado, duelo, una guitarra…", customs_btn:"Declarar",
@@ -143,6 +153,16 @@ es: {
   held_reasons:"Snacks declarados insuficientes|Sueños despiertos no declarados en el bolsillo lateral|Demasiadas historias sin terminar|Esperanzas sospechosamente altas, no declaradas|Se encontró un segundo corazón que no figura en el formulario",
   copy_link:"Copiar enlace para compartir", copied:"¡Copiado!", declare_again:"Declarar otra cosa",
   cert_foot:"Despachado en amiramin60.github.io — Una Persona. Cuatro Mundos.",
+  post_kicker:"EL CORREO VIAJERO — ESCRIBE A AMIR", post_title:"Envía un Paquete Viajero",
+  post_intro:"¿Una pregunta sobre un producto, la novela o el adiestramiento de perros, o simplemente necesitas contactarme? Escríbelo aquí, séllalo como un paquete y elige cómo viaja. Llega directamente a mi Gmail.",
+  post_cat_label:"¿DE QUÉ SE TRATA?", cat_products:"Un producto", cat_novel:"Mi novela", cat_dogs:"Adiestramiento de perros", cat_hello:"Solo contacto",
+  post_way_label:"¿CÓMO DEBE VIAJAR?", way_air:"Por aire — rápido", way_sea:"Por mar — la ruta escénica",
+  post_name:"Tu nombre", post_email:"Tu correo (para poder responderte)", post_msg_ph:"Escribe tu mensaje…",
+  post_btn:"Sellar y Enviar el Paquete",
+  post_sent:"¡Sellado y en camino! El paquete {n} viaja {way}. Un último paso: entrégalo a través de Gmail:",
+  post_deliver:"Entregarlo en Gmail", post_mailto:"o usa tu aplicación de correo",
+  way_air_word:"por aire", way_sea_word:"por mar",
+  subj_products:"Pregunta sobre un producto", subj_novel:"Sobre la novela", subj_dogs:"Adiestramiento de perros", subj_hello:"Contacto desde la página",
   ship_kicker:"INTERLUDIO — UN ENVÍO INTERACTIVO", ship_title:"Envía una Frase",
   ship_intro:"Escribe una frase: un deseo, una línea de tu vida, lo que sea. La sellamos en un contenedor, le damos un número de seguimiento y la enviamos a través de los mundos de esta página. El viaje toma tiempo real: vuelve para verla moverse, y cuando se entregue, una pequeña escena te estará esperando.",
   ship_label:"TU FRASE", ship_ph:"Una frase, sellada con cuidado…", ship_btn:"Sellar y Enviar",
@@ -157,9 +177,9 @@ es: {
 ar: {
   hero_manifest:"بيان الشحن رقم ٠٠١ — الحمولة: حياة واحدة — الحالة: في الطريق",
   w_author:"المؤلف", w_operator:"المشغّل", w_creator:"الصانع", w_companion:"الرفيق",
-  hero_line:"في حيوات ما تتسعش لحكاية واحدة.",
+  hero_line:"أكتب الحكايات، وأنقل البضائع عبر الحدود، وأحوّل الأفكار إلى محتوى، وأشارك أيامي مع الكلاب.",
   hero_sub:"روائي · منسق لوجستيات · صانع محتوى · كاتب في تربية الكلاب",
-  cta_novel:"ادخل عالم الرواية", cta_cv:"حمّل السيرة الذاتية",
+  cta_novel:"ادخل عالم الرواية", cta_cv:"حمّل السيرة الذاتية (PDF)",
   ch1_kicker:"الفصل الأول — المؤلف", ch1_title:"الصفحة",
   novel_text:"رواية فانتازيا عربية داكنة، حوالي ٢٠٠ صفحة، نُشرت عام ٢٠٢٥ عن دار الريدا. مهداة إلى والديّ.",
   novel_fb:"تابع الرواية على فيسبوك", novel_es:"الرواية بالإسبانية — MR. L",
@@ -179,17 +199,17 @@ ar: {
   ch3_kicker:"الفصل الثالث — الصانع", ch3_title:"الشاشة",
   lucero_text:"فيديوهات عن دول مختلفة وغرائب العالم — لقطات حقيقية وحكايات طويلة، رحلة في كل مرة.",
   mrl_text:"زمن العبيد بالإسبانية: حلقات مصوّرة من الرواية، فصلًا بعد فصل.",
-  watch:"شاهد القناة ←", kdp_title:"كتب الأطفال",
+  watch:"شاهد القناة", kdp_title:"كتب الأطفال",
   kdp_text:"سلسلة كتب تلوين مصوّرة للأطفال من ٣ إلى ٨ سنوات، جاهزة لأمازون KDP، مع عناوين جديدة قادمة.",
   ch4_kicker:"الفصل الرابع — الرفيق", ch4_title:"الدرب",
   dog_tag:"يوميات ميدانية · الكلاب",
   dog_text:"مدونة عربية بأدلة عملية موثّقة بالمصادر عن تربية الكلاب وتدريبها — ست سنوات من تربية الكلاب وتدريبها وإطعامها، مكتوبة.",
-  read_blog:"اقرأ المدونة ←", dog3d_title:"الكلب بتقنية 3D",
-  dog3d_text:"ركن تفاعلي ثلاثي الأبعاد من مشروع العناية بالكلاب — ادخل واستكشف.", enter:"ادخل ←",
+  read_blog:"اقرأ المدونة", dog3d_title:"الكلب بتقنية 3D",
+  dog3d_text:"ركن تفاعلي ثلاثي الأبعاد من مشروع العناية بالكلاب — ادخل واستكشف.", enter:"استكشف الكلب ثلاثي الأبعاد",
   ch5_kicker:"الخاتمة — ما هو قادم", ch5_title:"يُتبع",
   epilogue_text:"كتاب ثانٍ يتشكّل، والقنوات تكبر حلقة بعد حلقة، والبيان دائمًا فيه شحنة قادمة. هذه الصفحة مخطوطة حية — تتغير كلما تغيرت الحكاية.",
   assistant_label:"قابل مساعِدة أمير",
-  assistant_text:"أهلًا بيك. أنا المساعِدة في صفحة أمير. اسألني عن شغله أو روايته أو مشاريعه أو كيفية الوصول إليه — وأسرع وسيلة هي الإيميل.",
+  assistant_text:"أهلًا بيك. أنا إينور، مساعِدة أمير في الصفحة دي. اسألني عن الرواية أو الشحنات أو الكلاب — ولأي حاجة عاجلة، الإيميل أسرع.",
   link_novel_page:"صفحة الرواية", link_blog:"مدونة الكلاب",
   job0_text:"الأساس. ليسانس الحقوق من جامعة عين شمس — حيث أصبحت قراءة العقود بعناية والدقة في الأوراق عادة.",
   job_gap_title:"بين ميناءين", job_gap_text:"٢٠٢٠ – ٢٠٢٢. بين ميناءين — العبور من خدمة العملاء نحو إدارة العقارات والمشاريع.",
@@ -201,7 +221,7 @@ ar: {
   secret_author:"في السر، لوجستيات: الحبكة المفاجئة حاوية تأخرت — وكل ما بعدها يعيد ترتيب نفسه حولها.",
   secret_creator:"في السر، لوجستيات: كل فيديو شحنة — النص قائمة التعبئة، والمونتاج هو الجمارك، والنشر هو التسليم.",
   secret_companion:"في السر، لوجستيات: تدريب الجرو على البيت هو تدوير مخزون — الشيء الصحيح، في المكان الصحيح، في الوقت الصحيح.",
-  revisions_text:"مراجعات البيان — ٣٠ نوفمبر ٢٠٢٦: أُعيد البناء كأربعة عوالم · اكتملت سلسلة الحيازة · أُضيفت ملاحظات ميدانية · افتُتح مكتب الجمارك. هذه الصفحة ما زالت تتحرك.",
+  revisions_text:"مراجعات البيان — ٣٠ نوفمبر ٢٠٢٦: أُعيد البناء كأربعة عوالم · اكتملت سلسلة الحيازة · أُضيفت ملاحظات ميدانية. هذه الصفحة ما زالت تتحرك.",
   customs_kicker:"المحطة الأخيرة — الجمارك والتخليص", customs_title:"مكتب الجمارك",
   customs_intro:"كل مسافر يحمل شيئًا. صرّح بما تحمله — مهنة، أو هواية، أو ذلك الشيء الغريب الذي تحمله معك دائمًا — وسيقوم هذا المكتب بفحصه وتصنيفه وختم تخليصك. بلا نماذج من ثلاث نسخ. تقريبًا بلا نماذج إطلاقًا.",
   customs_label:"ما الذي تحمله؟", customs_ph:"محاسب، مربي نحل هاوٍ، حزن، جيتار…", customs_btn:"صرّح الآن",
@@ -220,6 +240,16 @@ ar: {
   held_reasons:"لم يُصرَّح بسناكس كافية|أحلام يقظة غير مُصرَّح بها في الجيب الجانبي|قصص غير منتهية أكثر من اللازم|آمال مرتفعة بشكل مريب، غير مُصرَّح بها|وُجد قلب ثانٍ غير مسجل في النموذج",
   copy_link:"انسخ رابط المشاركة", copied:"تم النسخ!", declare_again:"صرّح بشيء آخر",
   cert_foot:"خُلّص في amiramin60.github.io — شخص واحد. أربعة عوالم.",
+  post_kicker:"البريد المسافر — اكتب لأمير", post_title:"ابعت طردًا مسافرًا",
+  post_intro:"سؤال عن منتج، أو عن الرواية، أو عن تدريب الكلاب — أو محتاج توصلّي وخلاص؟ اكتبه هنا، اختمه كطرد، واختار يسافر إزاي. هيوصل مباشرة على جيميلي.",
+  post_cat_label:"الموضوع عن إيه؟", cat_products:"منتج", cat_novel:"روايتي", cat_dogs:"تدريب الكلاب", cat_hello:"مجرد تواصل",
+  post_way_label:"يسافر إزاي؟", way_air:"بالطيارة — سريع", way_sea:"بالمركب — الطريق الحلو",
+  post_name:"اسمك", post_email:"إيميلك (عشان أعرف أرد)", post_msg_ph:"اكتب رسالتك…",
+  post_btn:"اختم وابعت الطرد",
+  post_sent:"اتختم وسافر! الطرد {n} في طريقه {way}. خطوة أخيرة — سلّمه من خلال جيميل:",
+  post_deliver:"سلّمه في جيميل", post_mailto:"أو استخدم تطبيق الإيميل بتاعك",
+  way_air_word:"بالطيارة", way_sea_word:"بالمركب",
+  subj_products:"سؤال عن منتج", subj_novel:"عن الرواية", subj_dogs:"تدريب الكلاب", subj_hello:"تواصل من الصفحة",
   ship_kicker:"استراحة — شحنة تفاعلية", ship_title:"اشحن جملة",
   ship_intro:"اكتب جملة واحدة — أمنية، أو سطرًا من حياتك، أو أي شيء. نختمها في حاوية ونعطيها رقم تتبع ونشحنها عبر عوالم هذه الصفحة. الرحلة تأخذ وقتًا حقيقيًا: ارجع لتراها تتحرك، وحين تُسلَّم ستجد مشهدًا صغيرًا في انتظارك.",
   ship_label:"جملتك", ship_ph:"جملة واحدة، مختومة بعناية…", ship_btn:"اختم واشحن",
@@ -410,4 +440,149 @@ document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener
     renderCert(item);
     if(location.hash.startsWith('#d=')) setTimeout(()=> document.getElementById('cert').scrollIntoView({block:'center'}), 400);
   }
+})();
+
+// ---- Orbit 3D: four worlds around Amir (canvas, no library) ----
+(function(){
+  const wrap = document.getElementById('orbit3d');
+  const cv = document.getElementById('orbitCanvas');
+  if(!wrap || !cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  const fb = document.getElementById('coreFallback');
+  const portrait = fb ? fb.querySelector('img') : null;
+  const WORLDS = [
+    {href:'#author', color:'#b48ce0', key:'w_author', r:15},
+    {href:'#operator', color:'#d4af37', key:'w_operator', r:17},
+    {href:'#creator', color:'#e07a5f', key:'w_creator', r:14},
+    {href:'#companion', color:'#7bc47f', key:'w_companion', r:16}
+  ];
+  let W = 0, H = 0, cx = 0, cy = 0, R = 0;
+  function resize(){
+    const rect = wrap.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = rect.width; H = rect.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2; cy = H / 2; R = Math.min(W, H) * 0.36;
+  }
+  resize(); window.addEventListener('resize', resize);
+  const stars = Array.from({length: 70}, () => ({x: Math.random(), y: Math.random(), s: Math.random() * 1.4 + 0.3, p: Math.random() * 6.28}));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = performance.now();
+  let hover = null;
+  const pos = WORLDS.map(() => ({x: 0, y: 0, z: 0, scale: 1}));
+  function planetPos(i, t){
+    const a = t * 0.00016 * (1 + i * 0.13) + i * (Math.PI / 2) + 0.6;
+    return {x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R * 0.36, z: (Math.sin(a) + 1) / 2, scale: 0.72 + ((Math.sin(a) + 1) / 2) * 0.5};
+  }
+  function drawCore(){
+    const cr = R * 0.52;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, cr, 0, 6.29); ctx.clip();
+    if(portrait && portrait.complete && portrait.naturalWidth){ ctx.drawImage(portrait, cx - cr, cy - cr, cr * 2, cr * 2); }
+    else { ctx.fillStyle = '#0c1428'; ctx.fillRect(cx - cr, cy - cr, cr * 2, cr * 2); }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, cr, 0, 6.29); ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, cr + 7, 0, 6.29); ctx.strokeStyle = 'rgba(212,175,55,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  function drawPlanet(p, w, label){
+    const r = w.r * p.scale * (hover === w ? 1.3 : 1);
+    const g = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.4);
+    g.addColorStop(0, w.color + '55'); g.addColorStop(1, w.color + '00');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.4, 0, 6.29); ctx.fill();
+    const s = ctx.createRadialGradient(p.x - r * 0.4, p.y - r * 0.4, r * 0.1, p.x, p.y, r);
+    s.addColorStop(0, '#ffffff'); s.addColorStop(0.25, w.color); s.addColorStop(1, '#0a0f1e');
+    ctx.fillStyle = s; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.29); ctx.fill();
+    ctx.font = '600 11px Manrope, "IBM Plex Sans Arabic", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(238,241,248,' + (0.55 + p.z * 0.45) + ')';
+    ctx.fillText(label, p.x, p.y + r + 16);
+  }
+  function frame(now){
+    const t = now - start;
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(st => { const tw = 0.35 + 0.3 * Math.sin(t * 0.001 + st.p); ctx.fillStyle = 'rgba(240,217,140,' + (tw * 0.5) + ')'; ctx.fillRect(st.x * W, st.y * H, st.s, st.s); });
+    ctx.strokeStyle = 'rgba(212,175,55,0.28)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R, R * 0.36, 0, 0, 6.29); ctx.stroke();
+    ctx.strokeStyle = 'rgba(237,241,247,0.10)';
+    ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.78, R * 0.78 * 0.36, 0, 0, 6.29); ctx.stroke();
+    const d = (window.I18N && I18N[document.documentElement.lang]) || I18N.en;
+    const items = WORLDS.map((w, i) => { const p = planetPos(i, t); pos[i] = p; return {w, p}; });
+    items.sort((a, b) => a.p.z - b.p.z);
+    let coreDrawn = false;
+    items.forEach(({w, p}) => { if(p.z > 0.5 && !coreDrawn){ drawCore(); coreDrawn = true; } drawPlanet(p, w, d[w.key] || ''); });
+    if(!coreDrawn) drawCore();
+    if(!reduced) requestAnimationFrame(frame);
+  }
+  function pick(x, y){
+    let best = null, bd = 1e9;
+    WORLDS.forEach((w, i) => { const p = pos[i]; const dist = Math.hypot(x - p.x, y - p.y); if(dist < w.r * p.scale * 2 && dist < bd){ bd = dist; best = w; } });
+    return best;
+  }
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); hover = pick(e.clientX - r.left, e.clientY - r.top); cv.style.cursor = hover ? 'pointer' : 'default'; });
+  cv.addEventListener('pointerleave', () => { hover = null; });
+  cv.addEventListener('click', () => { if(hover){ const el = document.querySelector(hover.href); if(el) el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); } });
+  document.querySelectorAll('.worlds-nav a').forEach(a => {
+    a.addEventListener('pointerenter', () => { hover = WORLDS[+a.dataset.world]; });
+    a.addEventListener('pointerleave', () => { hover = null; });
+  });
+  if(fb) fb.style.display = 'none';
+  requestAnimationFrame(frame);
+})();
+
+// ---- The Travelling Post ----
+(function(){
+  const btn = document.getElementById('post-btn');
+  if(!btn) return;
+  const ICONS = {
+    air: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>',
+    sea: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M3 17h18l-2 4H5l-2-4z"/><path d="M12 17V5"/><path d="M12 5l6 6h-6"/></svg>'
+  };
+  function chipGroup(id, attr){
+    const box = document.getElementById(id);
+    let val = box.querySelector('.chip.active').dataset[attr];
+    box.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+      box.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      ch.classList.add('active'); val = ch.dataset[attr];
+    }));
+    return () => val;
+  }
+  const getCat = chipGroup('post-cats', 'cat');
+  const getWay = chipGroup('post-ways', 'way');
+  function postExtras(){
+    const d = curDict();
+    const n = document.getElementById('post-name'), e = document.getElementById('post-email'), m = document.getElementById('post-msg');
+    if(n && d.post_name) n.placeholder = d.post_name;
+    if(e && d.post_email) e.placeholder = d.post_email;
+    if(m && d.post_msg_ph) m.placeholder = d.post_msg_ph;
+  }
+  document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setTimeout(postExtras, 0)));
+  postExtras();
+  btn.addEventListener('click', () => {
+    const d = curDict();
+    const name = document.getElementById('post-name').value.trim();
+    const email = document.getElementById('post-email').value.trim();
+    const msg = document.getElementById('post-msg').value.trim();
+    if(!msg){ document.getElementById('post-msg').focus(); return; }
+    const cat = getCat(), way = getWay();
+    const hx = hashStr(msg + name + Date.now());
+    const no = 'TP-' + hx.toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+    const subject = (d['subj_' + cat] || 'Contact') + ' · ' + no;
+    const body = msg + '\n\n— ' + (name || 'A visitor') + (email ? ' (' + email + ')' : '') + '\n— Via the Travelling Post · amiramin60.github.io · Parcel ' + no + ' · ' + (way === 'air' ? 'By air' : 'By sea');
+    document.getElementById('post-deliver').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=amiramin60@gmail.com&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    document.getElementById('post-mailto').href = 'mailto:amiramin60@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    const track = document.getElementById('route-track');
+    const icon = document.getElementById('route-icon');
+    track.hidden = false;
+    icon.innerHTML = ICONS[way];
+    document.getElementById('post-done').hidden = true;
+    btn.disabled = true;
+    const anim = icon.animate([{left: '0%'}, {left: 'calc(100% - 40px)'}], {duration: way === 'air' ? 1300 : 2800, easing: 'ease-in-out', fill: 'forwards'});
+    anim.onfinish = () => {
+      btn.disabled = false;
+      const st = document.getElementById('post-status');
+      st.textContent = (d.post_sent || '').replace('{n}', no).replace('{way}', way === 'air' ? (d.way_air_word || 'by air') : (d.way_sea_word || 'by sea'));
+      document.getElementById('post-done').hidden = false;
+    };
+  });
 })();
