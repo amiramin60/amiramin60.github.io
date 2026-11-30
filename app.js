@@ -35,7 +35,7 @@ en: {
   ch5_kicker:"EPILOGUE — WHAT COMES NEXT", ch5_title:"To Be Continued",
   epilogue_text:"A second book is taking shape, the channels grow episode by episode, and the manifest always has a next shipment. This page is a living manuscript — it changes as the story does.",
   assistant_label:"MEET AMIR'S ASSISTANT",
-  assistant_text:"Welcome. I'm EYNUR, Amir's assistant on this page. Ask me about the novel, the shipments or the dogs — for anything urgent, email Amir.",
+  assistant_text:"Welcome. I'm the guide dog of this page — pick a world and I'll fetch the answer. Everything I tell you is verified; for anything else, the Travelling Post reaches Amir himself.",
   link_novel_page:"Novel Page", link_blog:"Dog Blog",
   job0_text:"The foundation. A law degree from Ain Shams University — where reading contracts closely and being exact with paperwork became a habit.",
   job_gap_title:"Between Ports", job_gap_text:"2020 – 2022. Between ports — the crossing from customer service toward property and project management.",
@@ -82,6 +82,9 @@ en: {
   guide_go:"Take me there",
   novel_h3:"Zaman al-Abeed", blog_h3:"Dalil Al-Kelab — The Dog-Care Guide",
   orbit_hint:"Tap a planet — each one is a world",
+  guide_dog_name:"THE GUIDE DOG", side_text:"LOGISTICS — LITERATURE — DOGS",
+  wtag_author:"Zaman al-Abeed — the novel", wtag_operator:"Logistics & operations",
+  wtag_creator:"Channels & children's books", wtag_companion:"Dogs, care & the 3D dog",
   ship_kicker:"INTERLUDE — AN INTERACTIVE SHIPMENT", ship_title:"Ship a Sentence",
   ship_intro:"Write one sentence — a wish, a line from your life, anything. We seal it into a container, give it a tracking number, and ship it across the worlds of this page. Journeys take real time: come back to watch it move, and when it is delivered, a small scene will be waiting for you.",
   ship_label:"YOUR SENTENCE", ship_ph:"One sentence, sealed with care…", ship_btn:"Seal & Ship It",
@@ -128,7 +131,7 @@ es: {
   ch5_kicker:"EPÍLOGO — LO QUE VIENE", ch5_title:"Continuará",
   epilogue_text:"Un segundo libro está tomando forma, los canales crecen episodio a episodio, y el manifiesto siempre tiene un próximo envío. Esta página es un manuscrito vivo: cambia a medida que cambia la historia.",
   assistant_label:"CONOCE A LA ASISTENTE DE AMIR",
-  assistant_text:"Bienvenido. Soy EYNUR, la asistente de Amir en esta página. Pregúntame por la novela, los envíos o los perros; para algo urgente, escríbele un correo.",
+  assistant_text:"Bienvenido. Soy el perro guía de esta página: elige un mundo y te traigo la respuesta. Todo lo que te cuento está verificado; para cualquier otra cosa, el Correo Viajero llega al propio Amir.",
   link_novel_page:"Página de la novela", link_blog:"Blog de perros",
   job0_text:"La base. Una licenciatura en Derecho por la Universidad Ain Shams: donde leer contratos con atención y ser exacto con el papeleo se volvió un hábito.",
   job_gap_title:"Entre Puertos", job_gap_text:"2020 – 2022. Entre puertos: la travesía del servicio al cliente hacia la gestión de propiedades y proyectos.",
@@ -175,6 +178,9 @@ es: {
   guide_go:"Llévame allí",
   novel_h3:"Zaman al-Abeed", blog_h3:"Dalil Al-Kelab — La guía de cuidado de perros",
   orbit_hint:"Toca un planeta: cada uno es un mundo",
+  guide_dog_name:"EL PERRO GUÍA", side_text:"LOGÍSTICA — LITERATURA — PERROS",
+  wtag_author:"Zaman al-Abeed: la novela", wtag_operator:"Logística y operaciones",
+  wtag_creator:"Canales y libros infantiles", wtag_companion:"Perros, cuidados y el perro 3D",
   ship_kicker:"INTERLUDIO — UN ENVÍO INTERACTIVO", ship_title:"Envía una Frase",
   ship_intro:"Escribe una frase: un deseo, una línea de tu vida, lo que sea. La sellamos en un contenedor, le damos un número de seguimiento y la enviamos a través de los mundos de esta página. El viaje toma tiempo real: vuelve para verla moverse, y cuando se entregue, una pequeña escena te estará esperando.",
   ship_label:"TU FRASE", ship_ph:"Una frase, sellada con cuidado…", ship_btn:"Sellar y Enviar",
@@ -221,7 +227,7 @@ ar: {
   ch5_kicker:"الخاتمة — ما هو قادم", ch5_title:"يُتبع",
   epilogue_text:"كتاب ثانٍ يتشكّل، والقنوات تكبر حلقة بعد حلقة، والبيان دائمًا فيه شحنة قادمة. هذه الصفحة مخطوطة حية — تتغير كلما تغيرت الحكاية.",
   assistant_label:"قابل مساعِدة أمير",
-  assistant_text:"أهلًا بيك. أنا إينور، مساعِدة أمير في الصفحة دي. اسألني عن الرواية أو الشحنات أو الكلاب — ولأي حاجة عاجلة، الإيميل أسرع.",
+  assistant_text:"أهلًا بيك. أنا كلب الإرشاد بتاع الصفحة دي — اختار عالم وهجيبلك إجابته. كل اللي بقوله موثق، وأي حاجة تانية البريد المسافر بيوصّلها لأمير نفسه.",
   link_novel_page:"صفحة الرواية", link_blog:"مدونة الكلاب",
   job0_text:"الأساس. ليسانس الحقوق من جامعة عين شمس — حيث أصبحت قراءة العقود بعناية والدقة في الأوراق عادة.",
   job_gap_title:"بين ميناءين", job_gap_text:"٢٠٢٠ – ٢٠٢٢. بين ميناءين — العبور من خدمة العملاء نحو إدارة العقارات والمشاريع.",
@@ -268,6 +274,9 @@ ar: {
   guide_go:"وديني هناك",
   novel_h3:"زمن العبيد", blog_h3:"دليل تربية الكلاب",
   orbit_hint:"دوس على كوكب — كل كوكب عالم",
+  guide_dog_name:"كلب الإرشاد", side_text:"لوجستيات — أدب — كلاب",
+  wtag_author:"زمن العبيد — الرواية", wtag_operator:"اللوجستيات والعمليات",
+  wtag_creator:"القنوات وكتب الأطفال", wtag_companion:"الكلاب والرعاية والكلب ثلاثي الأبعاد",
   ship_kicker:"استراحة — شحنة تفاعلية", ship_title:"اشحن جملة",
   ship_intro:"اكتب جملة واحدة — أمنية، أو سطرًا من حياتك، أو أي شيء. نختمها في حاوية ونعطيها رقم تتبع ونشحنها عبر عوالم هذه الصفحة. الرحلة تأخذ وقتًا حقيقيًا: ارجع لتراها تتحرك، وحين تُسلَّم ستجد مشهدًا صغيرًا في انتظارك.",
   ship_label:"جملتك", ship_ph:"جملة واحدة، مختومة بعناية…", ship_btn:"اختم واشحن",
@@ -749,44 +758,17 @@ document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener
         es:"Sí: para oportunidades profesionales y colaboraciones, su CV está en esta página, y la vía más rápida es el correo o un Paquete Viajero.",
         ar:"أيوه — للفرص المهنية والتعاون، سيرته الذاتية موجودة على الصفحة دي، وأسرع طريق هو الإيميل أو طرد مسافر."}},
     {w:'contact', go:'#post',
-     q:{en:"Who is EYNUR?", es:"¿Quién es EYNUR?", ar:"مين إينور؟"},
-     a:{en:"I am EYNUR — Amir's assistant and the guide of this page. My answers here are pre-written and verified; for anything beyond them, a Travelling Parcel reaches Amir directly.",
-        es:"Soy EYNUR, la asistente de Amir y la guía de esta página. Mis respuestas aquí están preescritas y verificadas; para cualquier cosa más allá, un Paquete Viajero llega directamente a Amir.",
-        ar:"أنا إينور — مساعدة أمير ودليل الصفحة دي. إجاباتي هنا مكتوبة مسبقًا وموثقة؛ وأي حاجة براها، الطرد المسافر بيوصله مباشرة."}}
+     q:{en:"Who are you?", es:"¿Quién eres?", ar:"انت مين؟"},
+     a:{en:"I'm the guide dog of this page — Amir's smart assistant here. My answers are pre-written and verified, and when a question is bigger than me, I point you to the Travelling Post, which reaches Amir directly. You can also meet my 3D self in the Companion chapter.",
+        es:"Soy el perro guía de esta página, el asistente inteligente de Amir aquí. Mis respuestas están preescritas y verificadas, y cuando una pregunta me supera, te señalo el Correo Viajero, que llega directamente a Amir. También puedes conocer mi versión 3D en el capítulo del Compañero.",
+        ar:"أنا كلب الإرشاد بتاع الصفحة دي — مساعد أمير الذكي هنا. إجاباتي مكتوبة مسبقًا وموثقة، ولما سؤال يكبر عليا بدلك على البريد المسافر اللي بيوصّل لأمير مباشرة. وتقدر كمان تقابل نسختي ثلاثية الأبعاد في فصل الرفيق."}}
   ];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lang = () => document.documentElement.lang || 'en';
   let activeWorld = 'author';
   let orbColor = WORLDS[0].color, orbTarget = orbColor, typing = false, typeTimer = null;
 
-  // mini orbital orb
-  const orb = document.getElementById('orbCanvas');
-  if(orb && orb.getContext){
-    const octx = orb.getContext('2d');
-    const S = 54, C = S / 2;
-    function hexRgb(hex){ return [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)]; }
-    function lerpColor(a, b, t){ const A = hexRgb(a), B = hexRgb(b); return 'rgb(' + A.map((v,i)=>Math.round(v + (B[i]-v)*t)).join(',') + ')'; }
-    let cur = orbColor;
-    function drawOrb(now){
-      cur = lerpColor(cur.startsWith('#') ? cur : '#b48ce0', orbTarget, 0.06);
-      const col = cur.startsWith('rgb') ? cur : orbTarget;
-      octx.clearRect(0, 0, S, S);
-      const pulse = typing ? 1 + 0.07 * Math.sin(now * 0.012) : 1;
-      const r = 13 * pulse;
-      const g = octx.createRadialGradient(C - 4, C - 4, 2, C, C, r);
-      g.addColorStop(0, '#ffffff'); g.addColorStop(0.3, col); g.addColorStop(1, 'rgba(6,11,24,0.9)');
-      octx.fillStyle = g; octx.beginPath(); octx.arc(C, C, r, 0, 6.29); octx.fill();
-      octx.strokeStyle = col; octx.globalAlpha = 0.75; octx.lineWidth = 1.4;
-      for(let k = 0; k < 2; k++){
-        octx.save(); octx.translate(C, C); octx.rotate(now * 0.0006 * (k ? -1 : 1) + k * 1.1);
-        octx.beginPath(); octx.ellipse(0, 0, 23, 8.5, 0, 0, 6.29); octx.stroke(); octx.restore();
-      }
-      octx.globalAlpha = 1;
-      if(!reduced) requestAnimationFrame(drawOrb);
-    }
-    requestAnimationFrame(drawOrb);
-  }
-
+  const dogFace = document.querySelector('.dog-face');
   function renderWorlds(){
     const d = curDict();
     worldsBox.innerHTML = '';
@@ -831,13 +813,14 @@ document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener
     if(typeTimer) clearInterval(typeTimer);
     if(reduced){ bot.textContent = full; addGo(bot, item); return; }
     typing = true;
+    if(dogFace) dogFace.classList.add('typing');
     let i = 0;
     typeTimer = setInterval(() => {
       i += 3;
       bot.textContent = full.slice(0, i);
-      if(i >= full.length){ clearInterval(typeTimer); typing = false; addGo(bot, item); }
+      if(i >= full.length){ clearInterval(typeTimer); typing = false; if(dogFace) dogFace.classList.remove('typing'); addGo(bot, item); }
     }, 12);
-    bot.addEventListener('click', () => { if(typing){ clearInterval(typeTimer); typing = false; bot.textContent = full; addGo(bot, item); } }, {once: true});
+    bot.addEventListener('click', () => { if(typing){ clearInterval(typeTimer); typing = false; if(dogFace) dogFace.classList.remove('typing'); bot.textContent = full; addGo(bot, item); } }, {once: true});
   }
   function addGo(bot, item){
     if(!item.go || bot.querySelector('.ggo')) return;
