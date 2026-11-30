@@ -177,6 +177,34 @@
     </div>
   </section>
 
+  <section class="chapter" id="ship">
+    <div class="chapter-head reveal">
+      <span class="chapter-no">✦</span>
+      <div>
+        <p class="chapter-kicker" data-i18n="ship_kicker">INTERLUDE — AN INTERACTIVE SHIPMENT</p>
+        <h2 data-i18n="ship_title">Ship a Sentence</h2>
+      </div>
+    </div>
+    <p class="epilogue-text reveal" data-i18n="ship_intro">Write one sentence — a wish, a line from your life, anything. We seal it into a container, give it a tracking number, and ship it across the worlds of this page. Journeys take real time: come back to watch it move, and when it is delivered, a small scene will be waiting for you.</p>
+    <div class="ship-box reveal">
+      <div id="ship-form">
+        <label class="note-label" for="ship-input" data-i18n="ship_label">YOUR SENTENCE</label>
+        <textarea id="ship-input" rows="2" maxlength="220" data-i18n-ph="ship_ph" placeholder="One sentence, sealed with care…"></textarea>
+        <button class="btn btn-gold" id="ship-btn" data-i18n="ship_btn">Seal &amp; Ship It</button>
+      </div>
+      <div id="ship-status" hidden>
+        <div class="ship-meta"><span class="ship-code" id="ship-track"></span><span class="stamp stamp-live" id="ship-stage"></span></div>
+        <p class="ship-declared" id="ship-declared"></p>
+        <div class="ship-progress" id="ship-progress"></div>
+        <div id="ship-delivered" hidden>
+          <p class="note-label" data-i18n="ship_delivered_label">DELIVERED — A SCENE FOR YOUR SENTENCE</p>
+          <p class="ship-scene" data-i18n="ship_scene">At the last port, the harbourmaster opened the container and found no cargo at all — only your sentence, folded twice, still warm. He read it aloud to the sea, and for a moment every ship in the harbour answered with its horn, as if the world itself had been waiting to hear exactly that.</p>
+        </div>
+        <button class="btn btn-ghost" id="ship-again" data-i18n="ship_again">Ship another sentence</button>
+      </div>
+    </div>
+  </section>
+
   <section class="chapter epilogue" id="next">
     <div class="chapter-head reveal">
       <span class="chapter-no">V</span>

@@ -37,6 +37,15 @@ en: {
   assistant_label:"MEET AMIR'S ASSISTANT",
   assistant_text:"Welcome. I'm the assistant on Amir's page. Ask me about his work, his novel, his projects, or how to reach him — the fastest way is email.",
   link_novel_page:"Novel Page", link_blog:"Dog Blog",
+  ship_kicker:"INTERLUDE — AN INTERACTIVE SHIPMENT", ship_title:"Ship a Sentence",
+  ship_intro:"Write one sentence — a wish, a line from your life, anything. We seal it into a container, give it a tracking number, and ship it across the worlds of this page. Journeys take real time: come back to watch it move, and when it is delivered, a small scene will be waiting for you.",
+  ship_label:"YOUR SENTENCE", ship_ph:"One sentence, sealed with care…", ship_btn:"Seal & Ship It",
+  ship_delivered_label:"DELIVERED — A SCENE FOR YOUR SENTENCE",
+  ship_scene:"At the last port, the harbourmaster opened the container and found no cargo at all — only your sentence, folded twice, still warm. He read it aloud to the sea, and for a moment every ship in the harbour answered with its horn, as if the world itself had been waiting to hear exactly that.",
+  ship_again:"Ship another sentence", ship_track:"TRACKING",
+  ship_declared:"DECLARED: “{s}” — duty paid in courage.",
+  ship_stages:"Booked|Loaded|In Transit|Customs Hold|Delivered",
+  shift_1:"MANIFEST Nº 001 — WAREHOUSE SHIFT: SCHEDULES FIRST", shift_2:"MANIFEST Nº 001 — PORT SHIFT: CARGO IN MOTION", shift_3:"MANIFEST Nº 001 — NIGHT SHIFT: AT THE WRITING DESK",
   footer:"© Amir Amin — Cairo, Egypt. Written, shipped and cared for by one person."
 },
 es: {
@@ -76,6 +85,15 @@ es: {
   assistant_label:"CONOCE A LA ASISTENTE DE AMIR",
   assistant_text:"Bienvenido. Soy la asistente en la página de Amir. Pregúntame por su trabajo, su novela, sus proyectos o cómo contactarlo: la vía más rápida es el correo.",
   link_novel_page:"Página de la novela", link_blog:"Blog de perros",
+  ship_kicker:"INTERLUDIO — UN ENVÍO INTERACTIVO", ship_title:"Envía una Frase",
+  ship_intro:"Escribe una frase: un deseo, una línea de tu vida, lo que sea. La sellamos en un contenedor, le damos un número de seguimiento y la enviamos a través de los mundos de esta página. El viaje toma tiempo real: vuelve para verla moverse, y cuando se entregue, una pequeña escena te estará esperando.",
+  ship_label:"TU FRASE", ship_ph:"Una frase, sellada con cuidado…", ship_btn:"Sellar y Enviar",
+  ship_delivered_label:"ENTREGADO — UNA ESCENA PARA TU FRASE",
+  ship_scene:"En el último puerto, el capitán abrió el contenedor y no encontró carga alguna: solo tu frase, doblada dos veces, aún tibia. La leyó en voz alta frente al mar, y por un momento cada barco del puerto respondió con su bocina, como si el mundo entero hubiera estado esperando escuchar exactamente eso.",
+  ship_again:"Enviar otra frase", ship_track:"SEGUIMIENTO",
+  ship_declared:"DECLARADO: «{s}» — derechos pagados en valentía.",
+  ship_stages:"Reservado|Cargado|En Tránsito|Retenido en Aduana|Entregado",
+  shift_1:"MANIFIESTO Nº 001 — TURNO DE ALMACÉN: PRIMERO LOS HORARIOS", shift_2:"MANIFIESTO Nº 001 — TURNO DE PUERTO: CARGA EN MOVIMIENTO", shift_3:"MANIFIESTO Nº 001 — TURNO DE NOCHE: EN EL ESCRITORIO",
   footer:"© Amir Amin — El Cairo, Egipto. Escrito, enviado y cuidado por una sola persona."
 },
 ar: {
@@ -115,6 +133,15 @@ ar: {
   assistant_label:"قابل مساعِدة أمير",
   assistant_text:"أهلًا بيك. أنا المساعِدة في صفحة أمير. اسألني عن شغله أو روايته أو مشاريعه أو كيفية الوصول إليه — وأسرع وسيلة هي الإيميل.",
   link_novel_page:"صفحة الرواية", link_blog:"مدونة الكلاب",
+  ship_kicker:"استراحة — شحنة تفاعلية", ship_title:"اشحن جملة",
+  ship_intro:"اكتب جملة واحدة — أمنية، أو سطرًا من حياتك، أو أي شيء. نختمها في حاوية ونعطيها رقم تتبع ونشحنها عبر عوالم هذه الصفحة. الرحلة تأخذ وقتًا حقيقيًا: ارجع لتراها تتحرك، وحين تُسلَّم ستجد مشهدًا صغيرًا في انتظارك.",
+  ship_label:"جملتك", ship_ph:"جملة واحدة، مختومة بعناية…", ship_btn:"اختم واشحن",
+  ship_delivered_label:"تم التسليم — مشهد من أجل جملتك",
+  ship_scene:"في آخر ميناء، فتح القبطان الحاوية فلم يجد أي بضاعة — فقط جملتك، مطوية مرتين، وما زالت دافئة. قرأها بصوت عالٍ أمام البحر، وللحظة أجابت كل سفن الميناء بأبواقها، كأن العالم كله كان ينتظر أن يسمع ذلك بالضبط.",
+  ship_again:"اشحن جملة أخرى", ship_track:"رقم التتبع",
+  ship_declared:"المُصرَّح به: «{s}» — والرسوم دُفعت شجاعةً.",
+  ship_stages:"تم الحجز|تم التحميل|في الطريق|احتجاز جمركي|تم التسليم",
+  shift_1:"بيان الشحن رقم ٠٠١ — وردية المخزن: الجداول أولًا", shift_2:"بيان الشحن رقم ٠٠١ — وردية الميناء: الحمولة تتحرك", shift_3:"بيان الشحن رقم ٠٠١ — وردية الليل: عند مكتب الكتابة",
   footer:"© أمير أمين — القاهرة، مصر. كتبها وشحنها واعتنى بها شخص واحد."
 }};
 
@@ -144,3 +171,67 @@ const io = new IntersectionObserver(entries=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+
+// ---- Ship a Sentence + Shift Clock ----
+const SHIP_STAGES_H = [0, 0.05, 2, 10, 24]; // hours from sealing to each stage
+function curDict(){ return I18N[document.documentElement.lang] || I18N.en; }
+function shipStage(t0){
+  const h = (Date.now() - t0) / 3600000;
+  let s = 0; SHIP_STAGES_H.forEach((t,i)=>{ if(h >= t) s = i; });
+  return s;
+}
+function renderShip(){
+  const d = curDict();
+  const raw = (()=>{ try{ return localStorage.getItem('amir-shipment'); }catch(e){ return null; } })();
+  const form = document.getElementById('ship-form');
+  const box = document.getElementById('ship-status');
+  if(!form || !box) return;
+  if(!raw){ form.hidden = false; box.hidden = true; return; }
+  let data; try{ data = JSON.parse(raw); }catch(e){ form.hidden = false; box.hidden = true; return; }
+  form.hidden = true; box.hidden = false;
+  const stages = (d.ship_stages || I18N.en.ship_stages).split('|');
+  const st = shipStage(data.t0);
+  document.getElementById('ship-track').textContent = (d.ship_track || 'TRACKING') + ' · ' + data.id;
+  const stageEl = document.getElementById('ship-stage');
+  stageEl.textContent = stages[st];
+  document.getElementById('ship-declared').textContent = (d.ship_declared || '').replace('{s}', data.sentence);
+  document.getElementById('ship-progress').innerHTML = stages.map((name,i)=>
+    `<span class="ship-step${i <= st ? ' done' : ''}">${name}</span>`).join('');
+  document.getElementById('ship-delivered').hidden = st < stages.length - 1;
+}
+function applyExtras(){
+  const d = curDict();
+  const ta = document.getElementById('ship-input');
+  if(ta && d.ship_ph) ta.placeholder = d.ship_ph;
+  // Shift Clock: the manifest line follows the Cairo hour
+  try{
+    const hr = parseInt(new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Africa/Cairo'}).format(new Date()), 10);
+    const key = (hr >= 5 && hr < 12) ? 'shift_1' : (hr >= 12 && hr < 18) ? 'shift_2' : 'shift_3';
+    const ml = document.querySelector('.manifest-line');
+    if(ml && d[key]) ml.textContent = d[key];
+  }catch(e){}
+  renderShip();
+}
+const shipBtn = document.getElementById('ship-btn');
+if(shipBtn){
+  shipBtn.addEventListener('click', ()=>{
+    const ta = document.getElementById('ship-input');
+    const s = (ta.value || '').trim();
+    if(!s) { ta.focus(); return; }
+    let hash = 0; for(let i = 0; i < s.length; i++){ hash = (hash * 31 + s.charCodeAt(i)) >>> 0; }
+    const id = 'ZAB-' + hash.toString(36).toUpperCase().padStart(6,'0').slice(0,6);
+    try{ localStorage.setItem('amir-shipment', JSON.stringify({sentence: s, t0: Date.now(), id})); }catch(e){}
+    renderShip();
+  });
+}
+const shipAgain = document.getElementById('ship-again');
+if(shipAgain){
+  shipAgain.addEventListener('click', ()=>{
+    try{ localStorage.removeItem('amir-shipment'); }catch(e){}
+    renderShip();
+  });
+}
+document.querySelectorAll('.lang-switch button').forEach(b=> b.addEventListener('click', ()=> setTimeout(applyExtras, 0)));
+applyExtras();
+setInterval(renderShip, 60000);

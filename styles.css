@@ -116,3 +116,14 @@ html[dir="rtl"] .shipment:before{left:auto;right:2px}
   .node-companion{left:-4%}
   .chapter{padding-top:4rem}
 }
+
+/* ship a sentence */
+.ship-box{margin-top:1.6rem;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px dashed var(--gold);border-radius:16px;padding:1.6rem}
+.ship-box textarea{width:100%;background:rgba(6,11,24,.7);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:var(--sans);font-size:1rem;padding:.8rem;margin:.4rem 0 1rem;resize:vertical}
+.ship-box textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.ship-declared{font-family:var(--mono);font-size:.85rem;color:var(--gold2);margin:.4rem 0 1rem}
+.ship-progress{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.ship-step{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ship-step.done{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.1)}
+.ship-scene{font-size:1.05rem;font-weight:300;border-left:3px solid var(--gold);padding-left:1rem;margin-bottom:1.2rem}
+html[dir="rtl"] .ship-scene{border-left:none;border-right:3px solid var(--gold);padding-left:0;padding-right:1rem}
