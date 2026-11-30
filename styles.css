@@ -131,3 +131,7 @@ html[dir="rtl"] .ship-scene{border-left:none;border-right:3px solid var(--gold);
 .cargo-line{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--gold);border:1px dashed var(--line);border-radius:8px;padding:.7rem 1rem;margin-top:1.6rem}
 .featured{margin-top:.9rem;color:var(--muted)}
 .featured a{font-weight:700}
+
+.secret-note{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--gold2);margin-top:1.6rem;padding-left:1rem;border-left:2px solid var(--gold)}
+html[dir="rtl"] .secret-note{padding-left:0;padding-right:1rem;border-left:none;border-right:2px solid var(--gold)}
+.revisions{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin-top:1.4rem;line-height:1.9}
