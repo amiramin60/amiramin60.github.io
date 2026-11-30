@@ -62,7 +62,7 @@ html[lang="ar"] .mono-label{letter-spacing:0; font-family:var(--font-b); font-we
 .mono-label.small{font-size:10px}
 .mono-cap{font-family:var(--font-m); font-size:10.5px; letter-spacing:.18em; color:var(--muted)}
 html[lang="ar"] .mono-cap{letter-spacing:0}
-.chapter{padding:clamp(72px,11vh,130px) clamp(18px,6vw,84px); border-top:1px solid var(--line); max-width:1460px; margin-inline:auto}
+.chapter{padding:clamp(60px,8.5vh,96px) clamp(18px,6vw,84px); border-top:1px solid var(--line); max-width:1460px; margin-inline:auto}
 .chapter-title{font-family:var(--font-d); font-weight:700; font-size:clamp(2rem,5.2vw,3.9rem); line-height:1.04; letter-spacing:-.02em; margin:14px 0 34px}
 html[lang="ar"] .chapter-title{letter-spacing:0; line-height:1.25}
 .lead{font-size:clamp(1.06rem,1.5vw,1.25rem); line-height:1.66; color:var(--bone); max-width:62ch}
@@ -308,4 +308,11 @@ html[lang="ar"] .gp-tag{letter-spacing:0; font-family:var(--font-b); font-weight
 }
 @media (prefers-reduced-motion: reduce){
   .g-dog, .g-shadow, .guide.speaking .g-dog{animation:none}
+}
+
+.m-jump{display:none}
+@media (max-width:900px){
+  .m-jump{display:block; font-family:var(--font-m); font-size:10.5px; letter-spacing:.14em; color:var(--muted);
+    border:1px solid var(--line); padding:5px 9px}
+  html[lang="ar"] .m-jump{letter-spacing:0; font-family:var(--font-b); font-weight:600}
 }
