@@ -76,6 +76,10 @@ en: {
   post_deliver:"Deliver it in Gmail", post_mailto:"or use your mail app instead",
   way_air_word:"by air", way_sea_word:"by sea",
   subj_products:"A product question", subj_novel:"About the novel", subj_dogs:"Dog training", subj_hello:"Contact from the page",
+  guide_badge:"GUIDE · VERIFIED ANSWERS", guide_contact:"Contact",
+  guide_worlds_label:"Which world would you like to explore?",
+  guide_note:"Pre-written, verified answers about Amir's work — no improvisation. For anything else, the Travelling Post reaches him directly.",
+  guide_go:"Take me there",
   ship_kicker:"INTERLUDE — AN INTERACTIVE SHIPMENT", ship_title:"Ship a Sentence",
   ship_intro:"Write one sentence — a wish, a line from your life, anything. We seal it into a container, give it a tracking number, and ship it across the worlds of this page. Journeys take real time: come back to watch it move, and when it is delivered, a small scene will be waiting for you.",
   ship_label:"YOUR SENTENCE", ship_ph:"One sentence, sealed with care…", ship_btn:"Seal & Ship It",
@@ -163,6 +167,10 @@ es: {
   post_deliver:"Entregarlo en Gmail", post_mailto:"o usa tu aplicación de correo",
   way_air_word:"por aire", way_sea_word:"por mar",
   subj_products:"Pregunta sobre un producto", subj_novel:"Sobre la novela", subj_dogs:"Adiestramiento de perros", subj_hello:"Contacto desde la página",
+  guide_badge:"GUÍA · RESPUESTAS VERIFICADAS", guide_contact:"Contacto",
+  guide_worlds_label:"¿Qué mundo quieres explorar?",
+  guide_note:"Respuestas preescritas y verificadas sobre el trabajo de Amir, sin improvisación. Para cualquier otra cosa, el Correo Viajero llega directamente a él.",
+  guide_go:"Llévame allí",
   ship_kicker:"INTERLUDIO — UN ENVÍO INTERACTIVO", ship_title:"Envía una Frase",
   ship_intro:"Escribe una frase: un deseo, una línea de tu vida, lo que sea. La sellamos en un contenedor, le damos un número de seguimiento y la enviamos a través de los mundos de esta página. El viaje toma tiempo real: vuelve para verla moverse, y cuando se entregue, una pequeña escena te estará esperando.",
   ship_label:"TU FRASE", ship_ph:"Una frase, sellada con cuidado…", ship_btn:"Sellar y Enviar",
@@ -250,6 +258,10 @@ ar: {
   post_deliver:"سلّمه في جيميل", post_mailto:"أو استخدم تطبيق الإيميل بتاعك",
   way_air_word:"بالطيارة", way_sea_word:"بالمركب",
   subj_products:"سؤال عن منتج", subj_novel:"عن الرواية", subj_dogs:"تدريب الكلاب", subj_hello:"تواصل من الصفحة",
+  guide_badge:"دليل · إجابات موثقة", guide_contact:"تواصل",
+  guide_worlds_label:"تحب تستكشف أنهي عالم؟",
+  guide_note:"إجابات مكتوبة مسبقًا وموثقة عن شغل أمير — من غير ارتجال. وأي حاجة تانية، البريد المسافر بيوصله مباشرة.",
+  guide_go:"وديني هناك",
   ship_kicker:"استراحة — شحنة تفاعلية", ship_title:"اشحن جملة",
   ship_intro:"اكتب جملة واحدة — أمنية، أو سطرًا من حياتك، أو أي شيء. نختمها في حاوية ونعطيها رقم تتبع ونشحنها عبر عوالم هذه الصفحة. الرحلة تأخذ وقتًا حقيقيًا: ارجع لتراها تتحرك، وحين تُسلَّم ستجد مشهدًا صغيرًا في انتظارك.",
   ship_label:"جملتك", ship_ph:"جملة واحدة، مختومة بعناية…", ship_btn:"اختم واشحن",
@@ -585,4 +597,204 @@ document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener
       document.getElementById('post-done').hidden = false;
     };
   });
+})();
+
+// ---- EYNUR, The Living Guide (verified answers only) ----
+(function(){
+  const log = document.getElementById('guideLog');
+  if(!log) return;
+  const worldsBox = document.getElementById('guideWorlds');
+  const chipsBox = document.getElementById('guideChips');
+  const WORLDS = [
+    {id:'author', color:'#b48ce0', key:'w_author'},
+    {id:'operator', color:'#d4af37', key:'w_operator'},
+    {id:'creator', color:'#e07a5f', key:'w_creator'},
+    {id:'companion', color:'#7bc47f', key:'w_companion'},
+    {id:'contact', color:'#f0d98c', key:'guide_contact'}
+  ];
+  const QA = [
+    {w:'author', go:'#author',
+     q:{en:"What is Zaman al-Abeed?", es:"¿Qué es Zaman al-Abeed?", ar:"إيه هي رواية «زمن العبيد»؟"},
+     a:{en:"Zaman al-Abeed («The Age of Slaves») is Amir's Arabic dark-fantasy novel, published by Dar El-Reda in 2025 — about 200 pages, and the heart of the Author chapter.",
+        es:"Zaman al-Abeed («La Era de los Esclavos») es la novela árabe de fantasía oscura de Amir, publicada por Dar El-Reda en 2025: unas 200 páginas y el corazón del capítulo del Autor.",
+        ar:"«زمن العبيد» هي رواية أمير العربية في الفانتازيا المظلمة، نشرتها دار الرضا سنة ٢٠٢٥ — حوالي ٢٠٠ صفحة، وهي قلب فصل المؤلف."}},
+    {w:'author', go:'https://facebook.com/61583413870864',
+     q:{en:"Where can I get or follow the novel?", es:"¿Dónde puedo conseguir o seguir la novela?", ar:"أجيب الرواية منين أو أتابعها إزاي؟"},
+     a:{en:"Follow the novel's Facebook page for news and availability — and for a direct question, send a Travelling Parcel from this page; it lands in Amir's Gmail.",
+        es:"Sigue la página de Facebook de la novela para novedades y disponibilidad; y para una pregunta directa, envía un Paquete Viajero desde esta página: llega a su Gmail.",
+        ar:"تابع صفحة الرواية على فيسبوك للأخبار والتوفر — ولو عندك سؤال مباشر، ابعت طردًا مسافرًا من الصفحة دي وهيوصل على جيميل أمير."}},
+    {w:'author', go:'https://youtube.com/@MR.L1993',
+     q:{en:"Is there a manga or Spanish version?", es:"¿Hay versión en manga o en español?", ar:"فيه نسخة مانجا أو إسباني؟"},
+     a:{en:"Both are in motion: MR. L retells the novel in Spanish, episode by episode (Episode 3, «La Espada Azul», is out), and a manga adaptation is in development.",
+        es:"Ambas están en marcha: MR. L narra la novela en español, episodio a episodio (el Episodio 3, «La Espada Azul», ya salió), y una adaptación al manga está en desarrollo.",
+        ar:"الاتنين شغالين: قناة MR. L بتحكي الرواية بالإسباني حلقة بحلقة (الحلقة ٣ «السيف الأزرق» نزلت)، وفيه نسخة مانجا قيد التطوير."}},
+    {w:'operator', go:'#operator',
+     q:{en:"What does Amir do at Unival?", es:"¿Qué hace Amir en Unival?", ar:"أمير بيعمل إيه في Unival؟"},
+     a:{en:"He is a Logistics Operations Coordinator: he tracks shipments from port to warehouse, coordinates the warehouse, suppliers and the finance team, keeps Odoo records and reports in order, and negotiates to cut demurrage and detention fees.",
+        es:"Es Coordinador de Operaciones Logísticas: sigue los envíos del puerto al almacén, coordina el almacén, los proveedores y el equipo de finanzas, mantiene en orden los registros e informes en Odoo, y negocia para reducir los gastos de demora y detención.",
+        ar:"هو منسق عمليات لوجستية: بيتابع الشحنات من الميناء للمخزن، وينسق بين المخزن والموردين وفريق المالية، ويحافظ على سجلات وتقارير Odoo مرتبة، ويتفاوض على تقليل غرامات التأخير واحتجاز الحاويات."}},
+    {w:'operator', go:'#operator',
+     q:{en:"What is his career path?", es:"¿Cuál es su trayectoria profesional?", ar:"إيه مسار أمير المهني؟"},
+     a:{en:"Customer service at Vodafone (2017–2020), property and project management at Edara/SODIC (2022–2024), then Unival — operations and delivery coordination in 2024, logistics from 2025. Underneath it all, a law degree from Ain Shams University.",
+        es:"Atención al cliente en Vodafone (2017–2020), gestión de propiedades y proyectos en Edara/SODIC (2022–2024), y luego Unival: coordinación de operaciones y entregas en 2024, logística desde 2025. Y debajo de todo, una licenciatura en Derecho por la Universidad Ain Shams.",
+        ar:"خدمة عملاء في فودافون (٢٠١٧–٢٠٢٠)، ثم إدارة عقارات ومشاريع في إدارا/سوديك (٢٠٢٢–٢٠٢٤)، ثم Unival — تنسيق عمليات وتسليمات في ٢٠٢٤، ولوجستيات من ٢٠٢٥. وتحت كل ده، ليسانس حقوق من جامعة عين شمس."}},
+    {w:'operator', go:'cv.pdf',
+     q:{en:"Which tools does he work with?", es:"¿Qué herramientas utiliza?", ar:"بيشتغل بأدوات إيه؟"},
+     a:{en:"Odoo ERP, Salesforce CRM, advanced Excel, and the Nafeza customs system — the daily toolkit of his logistics work. His full CV is one tap away.",
+        es:"Odoo ERP, Salesforce CRM, Excel avanzado y el sistema aduanero Nafeza: las herramientas diarias de su trabajo logístico. Su CV completo está a un toque.",
+        ar:"Odoo ERP وSalesforce CRM وإكسل متقدم ومنظومة نافذة الجمركية — أدوات شغله اليومية في اللوجستيات. والسيرة الذاتية الكاملة على بعد ضغطة."}},
+    {w:'creator', go:'https://youtube.com/@lucero6832',
+     q:{en:"What is LuCeRo?", es:"¿Qué es LuCeRo?", ar:"إيه قناة LuCeRo؟"},
+     a:{en:"LuCeRo is Amir's YouTube channel about countries and the curiosities of the world — always real moving footage, never still slideshows. Start with the newest story: the Iberian lynx's return from the edge of extinction.",
+        es:"LuCeRo es el canal de YouTube de Amir sobre países y curiosidades del mundo, siempre con imágenes reales en movimiento, nunca presentaciones de fotos. Empieza por la historia más reciente: el regreso del lince ibérico desde el borde de la extinción.",
+        ar:"LuCeRo هي قناة أمير على يوتيوب عن دول العالم وغرائبه — دائمًا لقطات متحركة حقيقية، مش صور ثابتة. ابدأ بأحدث حكاية: عودة الوشق الإيبيري من حافة الانقراض."}},
+    {w:'creator', go:'https://youtube.com/@MR.L1993',
+     q:{en:"What is MR. L?", es:"¿Qué es MR. L?", ar:"إيه قناة MR. L؟"},
+     a:{en:"MR. L tells Amir's novel in Spanish, one episode at a time — «La Era de los Esclavos». Episode 3, «La Espada Azul», is already out.",
+        es:"MR. L narra la novela de Amir en español, un episodio cada vez: «La Era de los Esclavos». El Episodio 3, «La Espada Azul», ya está publicado.",
+        ar:"MR. L بتحكي رواية أمير بالإسباني، حلقة بحلقة — «La Era de los Esclavos». والحلقة ٣ «La Espada Azul» نزلت بالفعل."}},
+    {w:'creator', go:'#creator',
+     q:{en:"What about the children's books?", es:"¿Y los libros infantiles?", ar:"وكتب الأطفال أخبارها إيه؟"},
+     a:{en:"Illustrated children's books are in production for Amazon KDP, with a fixed little cast of characters being built across the series. Releases will be announced on this page first.",
+        es:"Los libros infantiles ilustrados están en producción para Amazon KDP, con un pequeño elenco fijo de personajes que se construye a lo largo de la serie. Los lanzamientos se anunciarán primero en esta página.",
+        ar:"كتب الأطفال المصورة قيد الإنتاج لأمازون KDP، وفيه مجموعة شخصيات ثابتة صغيرة بتتبني عبر السلسلة. والإصدارات هتتعلن على الصفحة دي أولًا."}},
+    {w:'companion', go:'https://dalil-kelab.blogspot.com/',
+     q:{en:"What is the dog-care blog?", es:"¿Qué es el blog de cuidado de perros?", ar:"إيه مدونة تربية الكلاب؟"},
+     a:{en:"«Dalil Al-Kelab» is Amir's Arabic dog-care guide: practical, source-based articles — house-training, care, everyday life with dogs — drawn from veterinary and welfare sources and his own years of raising dogs.",
+        es:"«Dalil Al-Kelab» es la guía árabe de Amir sobre el cuidado de perros: artículos prácticos y basados en fuentes — educación en casa, cuidados, la vida diaria con perros — de fuentes veterinarias y de bienestar animal y de sus propios años criando perros.",
+        ar:"«دليل تربية الكلاب» هو دليل أمير العربي للعناية بالكلاب: مقالات عملية مبنية على مصادر — التدريب على البيت، والرعاية، والحياة اليومية مع الكلاب — من مصادر بيطرية ومنظمات رعاية الحيوان ومن سنين خبرته هو في تربية الكلاب."}},
+    {w:'companion', go:'#post',
+     q:{en:"Can Amir help me train my dog?", es:"¿Puede Amir ayudarme a adiestrar a mi perro?", ar:"ممكن أمير يساعدني أدرب كلبي؟"},
+     a:{en:"Start with the blog's step-by-step guides — they answer most training questions. For your specific case, send a Travelling Parcel (choose «Dog training») and Amir will read it himself. One honest note: the blog is guidance, not a vet — health problems belong to a veterinarian.",
+        es:"Empieza por las guías paso a paso del blog: responden la mayoría de las dudas de adiestramiento. Para tu caso concreto, envía un Paquete Viajero (elige «Adiestramiento de perros») y Amir lo leerá personalmente. Una nota honesta: el blog es orientación, no un veterinario; los problemas de salud son para un veterinario.",
+        ar:"ابدأ بأدلة المدونة خطوة بخطوة — بتجاوب على أغلب أسئلة التدريب. ولو حالتك خاصة، ابعت طردًا مسافرًا (اختار «تدريب الكلاب») وأمير هيقراه بنفسه. وملحوظة بأمانة: المدونة إرشاد مش طبيب بيطري — المشاكل الصحية مكانها عند الدكتور البيطري."}},
+    {w:'companion', go:'https://amiramin60.github.io/dog3d/',
+     q:{en:"What is the Dog in 3D?", es:"¿Qué es el Perro en 3D?", ar:"إيه «الكلب ثلاثي الأبعاد»؟"},
+     a:{en:"An interactive 3D experience that grew out of the dog-care project — step in, look around, and meet the dog. It opens full-screen and is best enjoyed on a larger screen.",
+        es:"Una experiencia interactiva en 3D que nació del proyecto de cuidado de perros: entra, mira a tu alrededor y conoce al perro. Se abre a pantalla completa y se disfruta mejor en una pantalla grande.",
+        ar:"تجربة تفاعلية ثلاثية الأبعاد طلعت من مشروع العناية بالكلاب — ادخل، بص حواليك، وقابل الكلب. بتفتح بملء الشاشة وأحلى على شاشة كبيرة."}},
+    {w:'contact', go:'#post',
+     q:{en:"How do I reach Amir?", es:"¿Cómo puedo contactar a Amir?", ar:"أوصل لأمير إزاي؟"},
+     a:{en:"The Travelling Post on this page is the nicest way: pick a topic, choose air or sea, and your parcel lands in his Gmail. Or simply email amiramin60@gmail.com.",
+        es:"El Correo Viajero de esta página es la forma más bonita: elige un tema, elige aire o mar, y tu paquete llega a su Gmail. O escríbele directamente a amiramin60@gmail.com.",
+        ar:"البريد المسافر في الصفحة دي هو أحلى طريقة: اختار الموضوع، واختار طيارة ولا مركب، وطردك هيوصل على جيميله. أو ابعتله مباشرة على amiramin60@gmail.com."}},
+    {w:'contact', go:'cv.pdf',
+     q:{en:"Is Amir open to work or collaborations?", es:"¿Amir está abierto a trabajo o colaboraciones?", ar:"أمير متاح لشغل أو تعاون؟"},
+     a:{en:"Yes — for professional opportunities and collaborations, his CV is on this page, and the fastest route is email or a Travelling Parcel.",
+        es:"Sí: para oportunidades profesionales y colaboraciones, su CV está en esta página, y la vía más rápida es el correo o un Paquete Viajero.",
+        ar:"أيوه — للفرص المهنية والتعاون، سيرته الذاتية موجودة على الصفحة دي، وأسرع طريق هو الإيميل أو طرد مسافر."}},
+    {w:'contact', go:'#post',
+     q:{en:"Who is EYNUR?", es:"¿Quién es EYNUR?", ar:"مين إينور؟"},
+     a:{en:"I am EYNUR — Amir's assistant and the guide of this page. My answers here are pre-written and verified; for anything beyond them, a Travelling Parcel reaches Amir directly.",
+        es:"Soy EYNUR, la asistente de Amir y la guía de esta página. Mis respuestas aquí están preescritas y verificadas; para cualquier cosa más allá, un Paquete Viajero llega directamente a Amir.",
+        ar:"أنا إينور — مساعدة أمير ودليل الصفحة دي. إجاباتي هنا مكتوبة مسبقًا وموثقة؛ وأي حاجة براها، الطرد المسافر بيوصله مباشرة."}}
+  ];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lang = () => document.documentElement.lang || 'en';
+  let activeWorld = 'author';
+  let orbColor = WORLDS[0].color, orbTarget = orbColor, typing = false, typeTimer = null;
+
+  // mini orbital orb
+  const orb = document.getElementById('orbCanvas');
+  if(orb && orb.getContext){
+    const octx = orb.getContext('2d');
+    const S = 54, C = S / 2;
+    function hexRgb(hex){ return [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)]; }
+    function lerpColor(a, b, t){ const A = hexRgb(a), B = hexRgb(b); return 'rgb(' + A.map((v,i)=>Math.round(v + (B[i]-v)*t)).join(',') + ')'; }
+    let cur = orbColor;
+    function drawOrb(now){
+      cur = lerpColor(cur.startsWith('#') ? cur : '#b48ce0', orbTarget, 0.06);
+      const col = cur.startsWith('rgb') ? cur : orbTarget;
+      octx.clearRect(0, 0, S, S);
+      const pulse = typing ? 1 + 0.07 * Math.sin(now * 0.012) : 1;
+      const r = 13 * pulse;
+      const g = octx.createRadialGradient(C - 4, C - 4, 2, C, C, r);
+      g.addColorStop(0, '#ffffff'); g.addColorStop(0.3, col); g.addColorStop(1, 'rgba(6,11,24,0.9)');
+      octx.fillStyle = g; octx.beginPath(); octx.arc(C, C, r, 0, 6.29); octx.fill();
+      octx.strokeStyle = col; octx.globalAlpha = 0.75; octx.lineWidth = 1.4;
+      for(let k = 0; k < 2; k++){
+        octx.save(); octx.translate(C, C); octx.rotate(now * 0.0006 * (k ? -1 : 1) + k * 1.1);
+        octx.beginPath(); octx.ellipse(0, 0, 23, 8.5, 0, 0, 6.29); octx.stroke(); octx.restore();
+      }
+      octx.globalAlpha = 1;
+      if(!reduced) requestAnimationFrame(drawOrb);
+    }
+    requestAnimationFrame(drawOrb);
+  }
+
+  function renderWorlds(){
+    const d = curDict();
+    worldsBox.innerHTML = '';
+    WORLDS.forEach(w => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gworld' + (w.id === activeWorld ? ' active' : '');
+      b.innerHTML = '<i style="--pc:' + w.color + '"></i>' + (d[w.key] || w.id);
+      b.addEventListener('click', () => selectWorld(w.id));
+      worldsBox.appendChild(b);
+    });
+  }
+  function renderChips(){
+    chipsBox.innerHTML = '';
+    QA.filter(x => x.w === activeWorld).forEach(item => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip gchip';
+      b.textContent = item.q[lang()] || item.q.en;
+      b.addEventListener('click', () => ask(item));
+      chipsBox.appendChild(b);
+    });
+  }
+  function selectWorld(id){
+    activeWorld = id;
+    const w = WORLDS.find(x => x.id === id);
+    if(w) orbTarget = w.color;
+    renderWorlds(); renderChips();
+  }
+  function bubble(cls, text){
+    const div = document.createElement('div');
+    div.className = 'gmsg ' + cls;
+    div.textContent = text;
+    log.appendChild(div);
+    return div;
+  }
+  function ask(item){
+    const L = lang();
+    bubble('gmsg-user', item.q[L] || item.q.en);
+    const bot = bubble('gmsg-bot', '');
+    const full = item.a[L] || item.a.en;
+    if(typeTimer) clearInterval(typeTimer);
+    if(reduced){ bot.textContent = full; addGo(bot, item); return; }
+    typing = true;
+    let i = 0;
+    typeTimer = setInterval(() => {
+      i += 3;
+      bot.textContent = full.slice(0, i);
+      if(i >= full.length){ clearInterval(typeTimer); typing = false; addGo(bot, item); }
+    }, 12);
+    bot.addEventListener('click', () => { if(typing){ clearInterval(typeTimer); typing = false; bot.textContent = full; addGo(bot, item); } }, {once: true});
+  }
+  function addGo(bot, item){
+    if(!item.go || bot.querySelector('.ggo')) return;
+    const d = curDict();
+    const a = document.createElement('a');
+    a.className = 'ggo';
+    a.textContent = d.guide_go || 'Take me there';
+    if(item.go.startsWith('#')){ a.href = item.go; a.addEventListener('click', e => { e.preventDefault(); const el = document.querySelector(item.go); if(el) el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }); }
+    else { a.href = item.go; a.target = '_blank'; a.rel = 'noopener'; }
+    bot.appendChild(document.createElement('br'));
+    bot.appendChild(a);
+  }
+  // context awareness: pre-select the chapter the visitor is reading
+  let lastWorld = null;
+  if('IntersectionObserver' in window){
+    const map = {author:'author', operator:'operator', creator:'creator', companion:'companion', post:'contact'};
+    const cio = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting && map[e.target.id]) lastWorld = map[e.target.id]; }); }, {threshold: 0.4});
+    Object.keys(map).forEach(id => { const el = document.getElementById(id); if(el) cio.observe(el); });
+  }
+  let touched = false;
+  worldsBox.addEventListener('pointerdown', () => { touched = true; }, {once: true});
+  setTimeout(() => { if(!touched && lastWorld) selectWorld(lastWorld); }, 2500);
+  document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setTimeout(() => { renderWorlds(); renderChips(); }, 0)));
+  selectWorld('author');
 })();

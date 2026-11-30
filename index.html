@@ -252,9 +252,20 @@
     <p class="epilogue-text reveal" data-i18n="epilogue_text">A second book is taking shape, the channels grow episode by episode, and the manifest always has a next shipment. This page is a living manuscript — it changes as the story does.</p>
 
     <p class="revisions reveal" data-i18n="revisions_text">MANIFEST REVISIONS — 30 NOV 2026: rebuilt as Four Worlds · custody chain completed · field notes added. This page keeps moving.</p>
-    <div class="assistant-card reveal">
-      <p class="note-label" data-i18n="assistant_label">MEET AMIR'S ASSISTANT</p>
-      <p data-i18n="assistant_text">Welcome. I'm the assistant on Amir's page. Ask me about his work, his novel, his projects, or how to reach him — the fastest way is email.</p>
+    <div class="assistant-card reveal" id="guide">
+      <div class="guide-head">
+        <canvas id="orbCanvas" width="54" height="54" aria-hidden="true"></canvas>
+        <div>
+          <p class="note-label" data-i18n="assistant_label">MEET AMIR'S ASSISTANT</p>
+          <p class="guide-name">EYNUR <span class="guide-badge" data-i18n="guide_badge">GUIDE · VERIFIED ANSWERS</span></p>
+        </div>
+      </div>
+      <p data-i18n="assistant_text">Welcome. I'm EYNUR, Amir's assistant on this page. Ask me about the novel, the shipments or the dogs — for anything urgent, email Amir.</p>
+      <p class="guide-worlds-label" data-i18n="guide_worlds_label">Which world would you like to explore?</p>
+      <div class="guide-worlds" id="guideWorlds"></div>
+      <div class="guide-log" id="guideLog" aria-live="polite"></div>
+      <div class="guide-chips" id="guideChips"></div>
+      <p class="guide-note" data-i18n="guide_note">Pre-written, verified answers about Amir's work — no improvisation. For anything else, the Travelling Post reaches him directly.</p>
       <a class="btn btn-gold" href="mailto:amiramin60@gmail.com">amiramin60@gmail.com</a>
     </div>
 
