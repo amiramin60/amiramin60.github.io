@@ -380,3 +380,18 @@ section.chapter.open .ch-body{grid-template-rows:1fr}
 section.chapter.open .ch-toggle{transform:rotate(180deg)}
 section.paper .ch-toggle{color:#8a6d14;border-color:#8a6d14}
 @media (max-width:640px){ .ch-toggle{top:18px;width:42px;height:42px} }
+
+/* ===== v10.9: three worlds, clearly filed ===== */
+.channels.one{grid-template-columns:1fr;max-width:880px}
+.mrl-wrap{margin-top:36px;border-top:1px solid rgba(20,16,8,.2);padding-top:26px}
+.mrl-head{font-family:var(--font-m);font-size:12px;letter-spacing:.14em;color:#8a6d14;margin:0 0 16px}
+.paper .chan-handle{color:#8a6d14}
+.paper .eps-list{border-top-color:rgba(20,16,8,.2)}
+.paper .eps-list li{border-bottom-color:rgba(20,16,8,.16)}
+.paper .eps-list a{color:#14100a}
+.paper .eps-list .fil-d{color:#8a6d14}
+.paper .eps .mono-label{color:#8a6d14}
+.products{margin-top:26px;border:1px solid var(--line);border-radius:3px;padding:20px;background:rgba(255,255,255,.02)}
+.prod-d{max-width:660px;color:var(--muted);line-height:1.65;margin:10px 0 0}
+.prod-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.prod-chip{font-family:var(--font-m);font-size:11px;letter-spacing:.06em;border:1px solid var(--line);border-radius:20px;padding:5px 11px;color:var(--bone)}

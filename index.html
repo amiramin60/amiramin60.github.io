@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amir Amin — The Manifest</title>
 <meta name="description" content="Amir Amin — author of Zaman al-Abeed, logistics operations coordinator, creator of LuCeRo and MR. L. One man, four cargoes.">
-<meta name="build" content="v10.8.2">
+<meta name="build" content="v10.9">
 <meta property="og:title" content="Amir Amin — The Manifest">
 <meta property="og:description" content="One man, four cargoes: Author · Operator · Creator · Companion.">
 <meta property="og:type" content="website">
@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Alexandria:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets.css?v=1082">
-<link rel="stylesheet" href="styles.css?v=1082">
+<link rel="stylesheet" href="assets.css?v=109">
+<link rel="stylesheet" href="styles.css?v=109">
 </head>
 <body>
 
@@ -139,6 +139,23 @@
             <li data-i18n="led4">IN DEVELOPMENT — A manga adaptation of the novel.</li>
           </ul>
         </div>
+        <div class="mrl-wrap reveal">
+          <h3 class="mrl-head" data-i18n="mrl_block_t">THE NOVEL IN SPANISH — MR. L</h3>
+          <article class="channel reveal">
+          <h3 class="chan-name">MR. L <span class="chan-handle">@MR.L1993</span></h3>
+          <p data-i18n="mrl_d">Zaman al-Abeed in Spanish — the novel retold as video episodes, for the Spanish-speaking world.</p>
+          <div class="video-facade" data-video="IBsDVRSCCn0" role="button" tabindex="0" aria-label="Play video">
+            <img src="https://i.ytimg.com/vi/IBsDVRSCCn0/hqdefault.jpg" alt="" loading="lazy">
+            <span class="play-btn" aria-hidden="true">▶</span>
+            <span class="video-title" id="mrlTitle">La Era de los Esclavos — Episodio 3: La Espada Azul</span>
+          </div>
+          <a class="cta-link dark" href="https://youtube.com/@MR.L1993" target="_blank" rel="noopener"><span data-i18n="visit_channel">Visit the channel</span> →</a>
+          <div class="eps">
+            <p class="mono-label small" data-i18n="eps_label">THE EPISODES — IN ORDER</p>
+            <ul id="epsList" class="eps-list"></ul>
+          </div>
+      </article>
+        </div>
         <div class="link-row reveal">
           <a class="cta-link dark" href="https://facebook.com/61583413870864" target="_blank" rel="noopener"><span data-i18n="author_fb">Follow the novel on Facebook</span> →</a>
           <a class="cta-link dark" href="https://youtube.com/@MR.L1993" target="_blank" rel="noopener"><span data-i18n="author_mrl">Watch MR. L on YouTube</span> →</a>
@@ -222,7 +239,7 @@
     <p class="mono-label reveal" data-i18n="creator_label">CARGO 03 — CREATOR</p>
     <h2 class="chapter-title reveal" data-i18n="creator_title">Two channels. Two audiences.</h2>
     <figure class="plate wide reveal"><div class="plate-img plate-creator" role="img" aria-label="A creator's desk at night"></div></figure>
-    <div class="channels">
+    <div class="channels one">
       <article class="channel reveal">
         <h3 class="chan-name">LuCeRo <span class="chan-handle">@lucero6832</span></h3>
         <p data-i18n="lucero_d">Countries and curiosities of the world — researched, narrated and edited, in Arabic. New videos are filed here as they land.</p>
@@ -237,20 +254,7 @@
           <div id="atlasList"></div>
         </div>
       </article>
-      <article class="channel reveal">
-        <h3 class="chan-name">MR. L <span class="chan-handle">@MR.L1993</span></h3>
-        <p data-i18n="mrl_d">Zaman al-Abeed in Spanish — the novel retold as video episodes, for the Spanish-speaking world.</p>
-        <div class="video-facade" data-video="IBsDVRSCCn0" role="button" tabindex="0" aria-label="Play video">
-          <img src="https://i.ytimg.com/vi/IBsDVRSCCn0/hqdefault.jpg" alt="" loading="lazy">
-          <span class="play-btn" aria-hidden="true">▶</span>
-          <span class="video-title" id="mrlTitle">La Era de los Esclavos — Episodio 3: La Espada Azul</span>
-        </div>
-        <a class="cta-link" href="https://youtube.com/@MR.L1993" target="_blank" rel="noopener"><span data-i18n="visit_channel">Visit the channel</span> →</a>
-        <div class="eps">
-          <p class="mono-label small" data-i18n="eps_label">THE EPISODES — IN ORDER</p>
-          <ul id="epsList" class="eps-list"></ul>
-        </div>
-      </article>
+
     </div>
   </section>
 
@@ -274,6 +278,12 @@
           <p class="mono-label small" data-i18n="pup_label">THE PUPPY CHECKLIST — FROM ENTRY 001</p>
           <div id="pupList" class="pup-list"></div>
           <p class="pup-vet" data-i18n="pup_vet"></p>
+        </div>
+        <div class="products reveal">
+          <p class="mono-label small" data-i18n="prod_label">THE PRODUCTS — VANTEC, PRESENTED BY THE DOG</p>
+          <p class="prod-d" data-i18n="prod_d">Step into the 3D warehouse: Amir's Assistant presents the full VANTEC industrial range — 105 products — and answers questions about every single one, specs included.</p>
+          <div class="prod-chips"><span class="prod-chip">General Valves</span><span class="prod-chip">Grooved Fittings</span><span class="prod-chip">Gate Valves</span><span class="prod-chip">Check Valves</span><span class="prod-chip">Butterfly Valves</span><span class="prod-chip">Ball Valves</span><span class="prod-chip">Expansion Joints</span><span class="prod-chip">Strainers &amp; Air Valves</span></div>
+          <a class="cta-link" href="https://amiramin60.github.io/dog3d/" target="_blank" rel="noopener"><span data-i18n="prod_cta">Enter the 3D warehouse</span> →</a>
         </div>
         <div class="link-row reveal">
           <a class="cta-link" href="https://dalil-kelab.blogspot.com/2026/11/blog-post.html" target="_blank" rel="noopener"><span data-i18n="log_blog">Read the Dog Care Guide (Arabic)</span> →</a>
@@ -375,7 +385,7 @@
   </button>
 </div>
 
-<script src="content.js?v=1082"></script>
-<script src="app.js?v=1082"></script>
+<script src="content.js?v=109"></script>
+<script src="app.js?v=109"></script>
 </body>
 </html>
