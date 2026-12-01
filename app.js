@@ -156,7 +156,7 @@ if ("speechSynthesis" in window) {
   speechSynthesis.onvoiceschanged = warmVoices;
 }
 /* ---------- recorded voice (v10.7): one real male voice, all three languages ---------- */
-const AUDIO_PACKS = {};
+const AUDIO_PACKS = (window.AUDIO_PACKS = window.AUDIO_PACKS || {});
 const packLoads = {};
 let clipAudio = null;
 function stopClip(){ if (clipAudio) { try { clipAudio.pause(); } catch (e) {} clipAudio = null; } }
@@ -165,7 +165,7 @@ function loadPack(l){
   if (packLoads[l]) return packLoads[l];
   packLoads[l] = new Promise(res => {
     const s = document.createElement("script");
-    s.src = "audio-" + l + ".js?v=107";
+    s.src = "audio-" + l + ".js?v=1081";
     s.onload = () => res(!!AUDIO_PACKS[l]);
     s.onerror = () => res(false);
     document.head.appendChild(s);
