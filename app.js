@@ -232,6 +232,15 @@ $("#tpForm").addEventListener("submit", e => {
     $("#tpEmail").focus();
     return;
   }
+  const btn = $("#tpForm").querySelector("button");
+  if (btn) btn.disabled = true;
+  const payload = { name: name, category: catLabel, message: msg, _subject: "Travelling Post — " + catLabel + " — from " + name, _template: "table" };
+  if (replyTo) { payload.email = replyTo; payload._replyto = replyTo; }
+  const sendPromise = fetch("https://formsubmit.co/ajax/" + EMAIL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(r => r.json()).then(j => !!(j && (j.success === "true" || j.success === true))).catch(() => false);
   const svg = $("#tpRoute"), path = $("#tpPath"), dot = $("#tpDot");
   svg.classList.add("show");
   const len = path.getTotalLength(); const t0 = performance.now();
@@ -240,12 +249,11 @@ $("#tpForm").addEventListener("submit", e => {
     const pt = path.getPointAtLength(p * len);
     dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
     if (p < 1) requestAnimationFrame(step);
-    else {
-      const subject = encodeURIComponent("Travelling Post — " + catLabel + " — from " + name);
-      const body = encodeURIComponent(msg + "\n\n— " + name + (replyTo ? "\nReply to: " + replyTo : "") + " (via amiramin60.github.io)");
-      const w = window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + subject + "&body=" + body, "_blank");
-      $("#tpStatus").textContent = w ? I18N[lang].tp_sent : I18N[lang].tp_blocked;
-    }
+    else sendPromise.then(ok => {
+      $("#tpStatus").textContent = ok ? I18N[lang].tp_sent : I18N[lang].tp_blocked;
+      if (btn) btn.disabled = false;
+      if (ok) $("#tpForm").reset();
+    });
   })(t0);
 });
 
