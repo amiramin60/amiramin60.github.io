@@ -50,11 +50,13 @@ img{max-width:100%}
 .mainnav a{font-size:13px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; color:var(--muted); transition:color .25s}
 .mainnav a:hover{color:var(--bone)}
 .mainnav a.nav-cta{color:var(--brass2)}
-.lang-switch{display:flex; border:1px solid var(--line)}
+.lang-switch{display:flex; border:1px solid var(--line); flex:none}
+.brand{flex:none}
 .lang-switch button{background:none; border:0; color:var(--muted); font-family:var(--font-m); font-size:11px;
   padding:6px 10px; cursor:pointer; letter-spacing:.08em}
 .lang-switch button.on{background:var(--brass); color:var(--ink); font-weight:500}
-@media (max-width:900px){ .mainnav{display:flex; overflow-x:auto; white-space:nowrap; scrollbar-width:none; max-width:52vw} .mainnav::-webkit-scrollbar{display:none} }
+@media (max-width:900px){ .mainnav{display:flex; flex:1 1 auto; min-width:0; overflow-x:auto; white-space:nowrap; scrollbar-width:none} .mainnav::-webkit-scrollbar{display:none} }
+@media (max-width:640px){ .brand-no{display:none} .lang-switch button{padding:6px 7px} }
 
 /* ---------- shared ---------- */
 .mono-label{font-family:var(--font-m); font-size:11px; letter-spacing:.3em; color:var(--brass); text-transform:uppercase}
