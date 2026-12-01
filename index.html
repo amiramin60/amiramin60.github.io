@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amir Amin — The Manifest</title>
 <meta name="description" content="Amir Amin — author of Zaman al-Abeed, logistics operations coordinator, creator of LuCeRo and MR. L. One man, four cargoes.">
-<meta name="build" content="v10.5.1">
+<meta name="build" content="v10.6">
 <meta property="og:title" content="Amir Amin — The Manifest">
 <meta property="og:description" content="One man, four cargoes: Author · Operator · Creator · Companion.">
 <meta property="og:type" content="website">
@@ -120,6 +120,11 @@
       <div class="author-body">
         <p class="lead reveal" data-i18n="author_syn">Som and his family flee the king's soldiers after a confrontation in the market — and in the boy's eyes a small light burns that no one can explain, and no one knows where it will lead him. An Arabic dark-fantasy novel about flight, family, and a destiny that refuses to stay buried.</p>
         <div class="excerpt reveal">
+          <p class="mono-label small" data-i18n="teaser_label">FROM THE FIRST PAGE — A GLIMPSE, NOTHING MORE</p>
+          <blockquote id="teaserText"></blockquote>
+          <p class="excerpt-note" data-i18n="teaser_note">The opening lines of the printed novel. The rest is in the book — order it through the novel's Facebook Page.</p>
+        </div>
+        <div class="excerpt reveal">
           <p class="mono-label small" data-i18n="excerpt_label">FROM THE SPANISH EDITION — MR. L, EPISODIO 3</p>
           <blockquote id="excerptText">Se sentaron bajo un árbol enorme, de raíces colgantes como los brazos de una madre que protege a sus hijos. La noche era oscura, pero en los ojos de Som brillaba una luz pequeña que nadie supo de dónde venía ni adónde lo llevaría.</blockquote>
           <p class="excerpt-note" data-i18n="excerpt_note">Original Spanish, as published. English and Arabic are translations of the same passage.</p>
@@ -128,6 +133,7 @@
           <p class="mono-label small" data-i18n="ledger_label">THE RECORD — DATED, AS FILED</p>
           <ul>
             <li data-i18n="led1">2025 — The novel is published by Dar El-Reda, Cairo.</li>
+            <li class="led-isbn">ISBN 978-633-8404-06-2 · LEGAL DEPOSIT 20756/2025</li>
             <li data-i18n="led2">30 NOV 2026 — MR. L, Episodio 3 «La Espada Azul», is published: the novel in Spanish, episode by episode.</li>
             <li data-i18n="led3">IN PRODUCTION — Illustrated children's books, prepared for Amazon KDP.</li>
             <li data-i18n="led4">IN DEVELOPMENT — A manga adaptation of the novel.</li>
@@ -199,6 +205,14 @@
             <p class="tool-note" data-i18n="cb_note">Air-freight estimate — 6000 is the IATA standard divisor; couriers often use 5000.</p>
           </div>
         </div>
+        <p class="mono-label small reveal" data-i18n="wlk_label">PORT TO WAREHOUSE — FIVE STAMPS</p>
+        <div class="stamps reveal">
+          <div class="stamp"><span class="stamp-n">01</span><h3 data-i18n="s1t">File before arrival</h3><p data-i18n="s1d">The ACID number is requested on Nafeza and the documents are prepared before the vessel berths.</p></div>
+          <div class="stamp"><span class="stamp-n">02</span><h3 data-i18n="s2t">Check every document</h3><p data-i18n="s2d">Bill of lading, commercial invoice, packing list and certificate of origin — verified line by line.</p></div>
+          <div class="stamp"><span class="stamp-n">03</span><h3 data-i18n="s3t">Clear customs</h3><p data-i18n="s3d">The declaration is filed, inspection attended if ordered, and duties settled.</p></div>
+          <div class="stamp"><span class="stamp-n">04</span><h3 data-i18n="s4t">Watch the free days</h3><p data-i18n="s4d">Demurrage and detention clocks start at discharge — negotiate before the free time runs out.</p></div>
+          <div class="stamp"><span class="stamp-n">05</span><h3 data-i18n="s5t">Release and deliver</h3><p data-i18n="s5d">Gate release, transport to the warehouse, and the goods checked against the packing list on arrival.</p></div>
+        </div>
       </div>
       <figure class="plate reveal"><div class="plate-img plate-operator" role="img" aria-label="A container port at night"></div></figure>
     </div>
@@ -218,6 +232,10 @@
           <span class="video-title" id="luceroTitle">The Iberian Lynx — Back from the Edge of Extinction</span>
         </div>
         <a class="cta-link" href="https://youtube.com/@lucero6832" target="_blank" rel="noopener"><span data-i18n="visit_channel">Visit the channel</span> →</a>
+        <div class="atlas">
+          <p class="mono-label small" data-i18n="atlas_label">THE ATLAS — WHERE LUCERO HAS BEEN</p>
+          <div id="atlasList"></div>
+        </div>
       </article>
       <article class="channel reveal">
         <h3 class="chan-name">MR. L <span class="chan-handle">@MR.L1993</span></h3>
@@ -228,6 +246,10 @@
           <span class="video-title" id="mrlTitle">La Era de los Esclavos — Episodio 3: La Espada Azul</span>
         </div>
         <a class="cta-link" href="https://youtube.com/@MR.L1993" target="_blank" rel="noopener"><span data-i18n="visit_channel">Visit the channel</span> →</a>
+        <div class="eps">
+          <p class="mono-label small" data-i18n="eps_label">THE EPISODES — IN ORDER</p>
+          <ul id="epsList" class="eps-list"></ul>
+        </div>
       </article>
     </div>
   </section>
@@ -247,6 +269,11 @@
         <div class="kennel reveal" id="kennelNote" hidden>
           <p class="mono-cap" data-i18n="kennel_label">AFTER-HOURS — THE KENNEL NOTE</p>
           <p class="kennel-text" id="kennelText"></p>
+        </div>
+        <div class="pup reveal">
+          <p class="mono-label small" data-i18n="pup_label">THE PUPPY CHECKLIST — FROM ENTRY 001</p>
+          <div id="pupList" class="pup-list"></div>
+          <p class="pup-vet" data-i18n="pup_vet"></p>
         </div>
         <div class="link-row reveal">
           <a class="cta-link" href="https://dalil-kelab.blogspot.com/2026/11/blog-post.html" target="_blank" rel="noopener"><span data-i18n="log_blog">Read the Dog Care Guide (Arabic)</span> →</a>

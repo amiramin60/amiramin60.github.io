@@ -32,6 +32,7 @@ function setLang(l, push){
   });
   // excerpt follows the UI language (note in the section explains the original)
   const exEl = $("#excerptText"); if (exEl) exEl.textContent = d.excerpt[l];
+  const tsEl = $("#teaserText"); if (tsEl) tsEl.textContent = d.teaser[l];
   const ltEl = $("#luceroTitle"); if (ltEl) ltEl.textContent = VIDEOS.lucero.featured.title[l];
   const mtEl = $("#mrlTitle"); if (mtEl) mtEl.textContent = VIDEOS.mrl.featured.title[l];
   $$(".video-facade").forEach(f => {
@@ -57,7 +58,7 @@ function setLang(l, push){
   const gp = $("#guidePanel"); if (gp) { gp.hidden = true; const gb2 = $("#guideBtn"); if (gb2) gb2.setAttribute("aria-expanded", "false"); }
   buildDesk(currentWorld);
   buildGuide();
-  buildFilings(); applyTrack(); calcDm(); calcCb(); paintKennel();
+  buildFilings(); applyTrack(); calcDm(); calcCb(); paintKennel(); buildEps(); buildAtlas(); buildPup();
   paintVoiceBtn();
   localStorage.setItem("manifest-lang", l);
   if (push) {
@@ -369,6 +370,45 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion: no-preference)").matc
   document.addEventListener("mouseleave", () => { tilt.style.transform = ""; });
 }
 
+
+
+/* ---------- v10.6: episode hub, atlas, puppy checklist ---------- */
+function buildEps(){
+  const ul = $("#epsList"); if (!ul) return;
+  ul.innerHTML = EPISODES.map(e =>
+    '<li><span class="fil-d">' + e.d + '</span><a href="https://youtu.be/' + e.id + '" target="_blank" rel="noopener">' + e.t + '</a></li>'
+  ).join("");
+}
+function buildAtlas(){
+  const box = $("#atlasList"); if (!box) return;
+  box.innerHTML = ATLAS.map(p =>
+    '<div class="atlas-place"><p class="atlas-name">' + p.place[lang] + ' <span class="atlas-count">' + p.items.length + '</span></p>' +
+    p.items.map(v => '<a class="atlas-vid" href="https://youtu.be/' + v.id + '" target="_blank" rel="noopener">' + v.t + '</a>').join("") +
+    '</div>'
+  ).join("");
+}
+function buildPup(){
+  const box = $("#pupList"); if (!box) return;
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem("manifest-pup") || "[]"); } catch (e) { saved = []; }
+  box.innerHTML = "";
+  I18N[lang].pup_items.forEach((item, i) => {
+    const lab = document.createElement("label");
+    lab.className = "pup-item";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = !!saved[i];
+    cb.addEventListener("change", () => {
+      const cur = [];
+      box.querySelectorAll("input[type=checkbox]").forEach(x => cur.push(x.checked));
+      try { localStorage.setItem("manifest-pup", JSON.stringify(cur)); } catch (e) {}
+      lab.classList.toggle("done", cb.checked);
+    });
+    if (cb.checked) lab.classList.add("done");
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(item));
+    box.appendChild(lab);
+  });
+}
 
 /* ---------- v10.5: filings, career tracker, desk tools, kennel note ---------- */
 function buildFilings(){
