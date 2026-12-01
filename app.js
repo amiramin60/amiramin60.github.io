@@ -58,7 +58,7 @@ function setLang(l, push){
   const gp = $("#guidePanel"); if (gp) { gp.hidden = true; const gb2 = $("#guideBtn"); if (gb2) gb2.setAttribute("aria-expanded", "false"); }
   buildDesk(currentWorld);
   buildGuide();
-  buildFilings(); applyTrack(); calcDm(); calcCb(); paintKennel(); buildEps(); buildAtlas(); buildPup(); initChapters();
+  buildFilings(); applyTrack(); calcDm(); calcCb(); paintKennel(); buildEps(); buildAtlas(); buildPup(); initChapters(); loadPack(l);
   paintVoiceBtn();
   localStorage.setItem("manifest-lang", l);
   if (push) {
