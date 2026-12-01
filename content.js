@@ -79,9 +79,9 @@ const QA = [
         ar:"أيوه — للفرص المهنية والتعاون، سيرته الذاتية موجودة على الصفحة دي، وأسرع طريق هو طرد مسافر."}},
     {w:'contact', go:'#contact',
      q:{en:"Who are you?", es:"¿Quién eres?", ar:"انت مين؟"},
-     a:{en:"I'm the page guide — Amir's warehouse dog. I only talk about what's on this page: the novel, the logistics record, the two channels and the dog-care guide. Pick a question and I'll answer it out loud.",
-        es:"Soy el guía de esta página — el perro de almacén de Amir. Solo hablo de lo que hay en esta página: la novela, el registro logístico, los dos canales y la guía de perros. Elige una pregunta y te la respondo en voz alta.",
-        ar:"أنا مرشد الصفحة دي — كلب أمير بتاع المخزن. بتكلم بس عن اللي موجود في الصفحة دي: الرواية، والسجل اللوجستي، والقناتين، ودليل تربية الكلاب. اختار سؤال وهجاوبك بصوت عالٍ."}}
+     a:{en:"I'm Amir's Assistant — the guide of this page, and his warehouse dog. I only talk about what's on this page: the novel, the logistics record, the two channels and the dog-care guide. Pick a question and I'll answer it out loud.",
+        es:"Soy el Asistente de Amir — el guía de esta página y su perro de almacén. Solo hablo de lo que hay en esta página: la novela, el registro logístico, los dos canales y la guía de perros. Elige una pregunta y te la respondo en voz alta.",
+        ar:"أنا مساعد أمير — مرشد الصفحة دي وكلب أمير بتاع المخزن. بتكلم بس عن اللي موجود في الصفحة دي: الرواية، والسجل اللوجستي، والقناتين، ودليل تربية الكلاب. اختار سؤال وهجاوبك بصوت عالٍ."}}
   ,
 { w:'operator',
   q:{ en:'Which languages does Amir speak?', es:'¿Qué idiomas habla Amir?', ar:'أمير بيتكلم لغات إيه؟' },
@@ -145,9 +145,9 @@ en: {
   teaser_label:"FROM THE FIRST PAGE — A GLIMPSE, NOTHING MORE", teaser_note:"The opening lines of the printed novel. The rest is in the book — order it through the novel's Facebook Page.", wlk_label:"PORT TO WAREHOUSE — FIVE STAMPS", s1t:"File before arrival", s1d:"The ACID number is requested on Nafeza and the documents are prepared before the vessel berths.", s2t:"Check every document", s2d:"Bill of lading, commercial invoice, packing list and certificate of origin — verified line by line.", s3t:"Clear customs", s3d:"The declaration is filed, inspection attended if ordered, and duties settled.", s4t:"Watch the free days", s4d:"Demurrage and detention clocks start at discharge — negotiate before the free time runs out.", s5t:"Release and deliver", s5d:"Gate release, transport to the warehouse, and the goods checked against the packing list on arrival.", eps_label:"THE EPISODES — IN ORDER", atlas_label:"THE ATLAS — WHERE LUCERO HAS BEEN", pup_label:"THE PUPPY CHECKLIST — FROM ENTRY 001", pup_items:["First thing in the morning: straight out","After every meal: out","After every nap: out","After play or excitement: out","Same spot, same word, every time","A reward the moment he finishes","Watch for the signs: sniffing, circling, restlessness","An accident? No punishment — clean with an enzymatic cleaner","Last outing before bed: quiet, a small treat, no play"], pup_vet:"Red flags — blood in urine or stool, repeated straining with nothing coming out, sudden relapse, severe lethargy, repeated vomiting or diarrhea, loss of appetite: see a vet at once. General guidance only, not veterinary advice (sources: Merck Veterinary Manual, RSPCA, Dogs Trust).",
   foot_colo:"30.0444° N, 31.2357° E — CAIRO · SET IN SPACE GROTESK, INTER, ALEXANDRIA & PLEX · © MMXXVI AMIR AMIN",
   foot_top:"Back to the top",
-  guide_tag:"THE GUIDE", guide_title:"Ask the guide",
+  guide_tag:"THE GUIDE", guide_title:"Ask Amir's Assistant",
   guide_hint:"I talk only about what's on this page — and I answer out loud.",
-  guide_hello:"Hello — I'm Amir's guide dog. Ask me about the novel, the work, the channels, or the dogs.",
+  guide_hello:"Hello — I'm Amir's Assistant. Ask me about the novel, the work, the channels, or the dogs.",
   guide_ask_ph:"ask me…", guide_ask_btn:"Ask",
   guide_fallback:"That's beyond my page. I only know the novel, the logistics record, the two channels and the dog-care guide — pick a question from the list, or send Amir a Travelling Post."
 },
@@ -205,9 +205,9 @@ es: {
   teaser_label:"DE LA PRIMERA PÁGINA — SOLO UN VISTAZO", teaser_note:"Las líneas iniciales de la novela impresa. El resto está en el libro — pídelo en la página de Facebook de la novela.", wlk_label:"DEL PUERTO AL ALMACÉN — CINCO SELLOS", s1t:"Registra antes de la llegada", s1d:"El número ACID se solicita en Nafeza y los documentos se preparan antes de que atraque el buque.", s2t:"Revisa cada documento", s2d:"Conocimiento de embarque, factura comercial, lista de empaque y certificado de origen — verificados línea por línea.", s3t:"Despacha la aduana", s3d:"Se presenta la declaración, se atiende la inspección si se ordena y se liquidan los derechos.", s4t:"Vigila los días libres", s4d:"Los relojes de demurrage y detención empiezan en la descarga — negocia antes de que se acabe el tiempo libre.", s5t:"Libera y entrega", s5d:"Salida por la puerta, transporte al almacén y mercancía comprobada contra la lista de empaque al llegar.", eps_label:"LOS EPISODIOS — EN ORDEN", atlas_label:"EL ATLAS — POR DÓNDE HA PASADO LUCERO", pup_label:"LA LISTA DEL CACHORRO — DE LA ENTRADA 001", pup_items:["A primera hora de la mañana: directo afuera","Después de cada comida: afuera","Después de cada siesta: afuera","Después del juego o la excitación: afuera","El mismo sitio y la misma palabra, siempre","Premio en el momento en que termina","Atento a las señales: olfatear, dar vueltas, inquietud","¿Un accidente? Sin castigo — limpia con un limpiador enzimático","Última salida antes de dormir: calma, un premio pequeño, sin juego"], pup_vet:"Señales de alarma — sangre en la orina o las heces, esfuerzos repetidos sin resultado, recaída repentina, letargo grave, vómitos o diarrea repetidos, pérdida de apetito: acude al veterinario de inmediato. Solo orientación general, no consejo veterinario (fuentes: Manual Veterinario Merck, RSPCA, Dogs Trust).",
   foot_colo:"30.0444° N, 31.2357° E — EL CAIRO · COMPUESTO EN SPACE GROTESK, INTER, ALEXANDRIA Y PLEX · © MMXXVI AMIR AMIN",
   foot_top:"Volver arriba",
-  guide_tag:"EL GUÍA", guide_title:"Pregúntale al guía",
+  guide_tag:"EL GUÍA", guide_title:"Pregúntale al Asistente de Amir",
   guide_hint:"Solo hablo de lo que hay en esta página — y respondo en voz alta.",
-  guide_hello:"Hola — soy el perro guía de Amir. Pregúntame por la novela, el trabajo, los canales o los perros.",
+  guide_hello:"Hola — soy el Asistente de Amir. Pregúntame por la novela, el trabajo, los canales o los perros.",
   guide_ask_ph:"pregúntame…", guide_ask_btn:"Preguntar",
   guide_fallback:"Eso queda fuera de mi página. Solo conozco la novela, el registro logístico, los dos canales y la guía de perros — elige una pregunta de la lista, o envía a Amir un Correo Viajero."
 },
@@ -265,9 +265,9 @@ ar: {
   teaser_label:"من الصفحة الأولى — لمحة، لا أكثر", teaser_note:"السطور الأولى من الرواية المطبوعة. الباقي في الكتاب — اطلبه من صفحة الرواية على فيسبوك.", wlk_label:"من الميناء إلى المخزن — خمس خطوات", s1t:"سجّل قبل الوصول", s1d:"رقم ACID بيُطلب على نافذة، والمستندات بتتجهز قبل ما المركب ترسي.", s2t:"راجع كل مستند", s2d:"بوليصة الشحن والفاتورة التجارية وقائمة التعبئة وشهادة المنشأ — مراجعة سطر بسطر.", s3t:"خلّص الجمرك", s3d:"الإقرار بيتقدم، والمعاينة بتتحضر لو اتطلبت، والرسوم بتتسدد.", s4t:"راقب الأيام المجانية", s4d:"عدادات الديموراج والاحتجاز بتبدأ من التفريغ — اتفاوض قبل ما الفترة المجانية تخلص.", s5t:"الإفراج والتسليم", s5d:"خروج من البوابة، نقل للمخزن، والبضاعة بتتطابق مع قائمة التعبئة عند الوصول.", eps_label:"الحلقات — بالترتيب", atlas_label:"الأطلس — لوسيرو راح فين", pup_label:"قائمة الجرو اليومية — من الإدخال ٠٠١", pup_items:["أول حاجة الصبح: خروج على طول","بعد كل وجبة: خروج","بعد كل نومة: خروج","بعد اللعب أو الإثارة: خروج","نفس المكان ونفس الكلمة كل مرة","مكافأة فورية أول ما يخلص","خليك صاحي للعلامات: شم في الأرض، لف، تململ","حادث؟ من غير عقاب — نضف بمنظف إنزيمي","آخر خروج قبل النوم: هدوء ومكافأة صغيرة، من غير لعب"], pup_vet:"علامات خطر — دم في البول أو البراز، محاولات متكررة من غير نتيجة، تراجع مفاجئ، خمول شديد، قيء أو إسهال متكرر، فقدان شهية: روح للطبيب البيطري فورًا. إرشاد عام فقط، مش نصيحة بيطرية (المصادر: دليل ميرك البيطري، RSPCA، Dogs Trust).",
   foot_colo:"30.0444° شمالًا، 31.2357° شرقًا — القاهرة · مضبوط بخطوط Space Grotesk وInter وAlexandria وPlex · © ٢٠٢٦ أمير أمين",
   foot_top:"ارجع لفوق",
-  guide_tag:"المرشد", guide_title:"اسأل المرشد",
+  guide_tag:"المرشد", guide_title:"اسأل مساعد أمير",
   guide_hint:"بتكلم بس عن اللي موجود في الصفحة دي — وبجاوب بصوت عالٍ.",
-  guide_hello:"أهلاً — أنا كلب أمير المرشد. اسألني عن الرواية، أو الشغل، أو القنوات، أو الكلاب.",
+  guide_hello:"أهلاً — أنا مساعد أمير. اسألني عن الرواية، أو الشغل، أو القنوات، أو الكلاب.",
   guide_ask_ph:"اسألني…", guide_ask_btn:"اسأل",
   guide_fallback:"دا برّه صفحتي. أنا أعرف بس الرواية، والسجل اللوجستي، والقناتين، ودليل تربية الكلاب — اختار سؤال من القايمة، أو ابعت لأمير طرد مسافر."
 }

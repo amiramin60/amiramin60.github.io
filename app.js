@@ -145,7 +145,7 @@ function setSpeaking(on){
   if (!on) g.classList.remove("pose-hold");
 }
 let speakToken = 0;
-function stopSpeak(){ speakToken++; if ("speechSynthesis" in window) speechSynthesis.cancel(); setSpeaking(false); }
+function stopSpeak(){ speakToken++; stopClip(); if ("speechSynthesis" in window) speechSynthesis.cancel(); setSpeaking(false); }
 let voiceCache = [];
 function warmVoices(){
   if (!("speechSynthesis" in window)) return;
@@ -155,6 +155,40 @@ if ("speechSynthesis" in window) {
   warmVoices();
   speechSynthesis.onvoiceschanged = warmVoices;
 }
+/* ---------- recorded voice (v10.7): one real male voice, all three languages ---------- */
+const AUDIO_PACKS = {};
+const packLoads = {};
+let clipAudio = null;
+function stopClip(){ if (clipAudio) { try { clipAudio.pause(); } catch (e) {} clipAudio = null; } }
+function loadPack(l){
+  if (AUDIO_PACKS[l]) return Promise.resolve(true);
+  if (packLoads[l]) return packLoads[l];
+  packLoads[l] = new Promise(res => {
+    const s = document.createElement("script");
+    s.src = "audio-" + l + ".js?v=107";
+    s.onload = () => res(!!AUDIO_PACKS[l]);
+    s.onerror = () => res(false);
+    document.head.appendChild(s);
+  });
+  return packLoads[l];
+}
+function speakKey(key, fallbackText){
+  if (!voiceOn) return;
+  stopSpeak();
+  const token = ++speakToken;
+  loadPack(lang).then(ok => {
+    if (token !== speakToken || !voiceOn) return;
+    const src = ok && AUDIO_PACKS[lang] ? AUDIO_PACKS[lang][key] : null;
+    if (!src) { speak(fallbackText); return; }
+    clipAudio = new Audio(src);
+    clipAudio.onplaying = () => { if (token === speakToken) setSpeaking(true); };
+    clipAudio.onended = () => { if (token === speakToken) setSpeaking(false); };
+    clipAudio.onerror = () => { if (token === speakToken) { setSpeaking(false); speak(fallbackText); } };
+    const p = clipAudio.play();
+    if (p && p.catch) p.catch(() => { if (token === speakToken) speak(fallbackText); });
+  });
+}
+
 function speak(text){
   if (!voiceOn || !("speechSynthesis" in window)) return;
   stopSpeak();
@@ -200,7 +234,7 @@ function openAnswer(item, btn, aloud){
     if (/^https?:/.test(item.go)) { a.target = "_blank"; a.rel = "noopener"; }
     ans.appendChild(a);
   }
-  if (aloud) speak(item.a[lang]);
+  if (aloud) speakKey("q" + QA.indexOf(item), item.a[lang]);
 }
 let deskBuilt = false;
 function buildDesk(world){
@@ -260,17 +294,18 @@ $("#tpForm").addEventListener("submit", e => {
 
 /* ---------- the guide (dog assistant) ---------- */
 let guideGreeted = false;
-function guideSay(text, aloud){
+function guideSay(text, aloud, key){
   const b = $("#guideBubble"); if (b) b.textContent = text;
-  if (aloud !== false) speak(text);
+  if (aloud === false) return;
+  if (key) speakKey(key, text); else speak(text);
 }
 function buildGuide(){
   const box = $("#guideQuestions"); if (!box) return;
   box.innerHTML = "";
-  QA.forEach(item => {
+  QA.forEach((item, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "gp-q"; b.textContent = item.q[lang];
-    b.addEventListener("click", () => guideSay(item.a[lang]));
+    b.addEventListener("click", () => guideSay(item.a[lang], true, "q" + i));
     box.appendChild(b);
   });
   const bub = $("#guideBubble");
@@ -293,7 +328,7 @@ const GUIDE_KEYS = [
   "dog perro كلب warehouse مخزن vantec products منتجات صمامات valves assistant مساعد",
   "contact reach email correo تواصل اتصال ايميل إيميل mensaje رسالة parcel طرد اوصل اكلمه اتواصل اوصله",
   "open work collaborations jobs hire توظيف تعاون شغل عمل oportunidades freelance",
-  "who you guide dog من انت مين eres quién كلب مرشد",
+  "who you guide dog assistant asistente من انت مين eres quién كلب مرشد مساعد",
   "languages language idiomas لغات لغة لغه english inglés ingles عربي arabic spanish español اسباني يتكلم habla speaks speak"
 ];
 function matchQuestion(text){
@@ -339,7 +374,7 @@ guideBtn.addEventListener("click", () => {
   setGuideOpen(opening);
   if (opening) {
     guideEl.classList.add("pose-hold");
-    if (!guideGreeted) { guideGreeted = true; guideSay(I18N[lang].guide_hello); }
+    if (!guideGreeted) { guideGreeted = true; guideSay(I18N[lang].guide_hello, true, "greet"); }
     setTimeout(() => guideEl.classList.remove("pose-hold"), 2400);
     $("#guideClose").focus();
   }
@@ -353,7 +388,7 @@ $("#guideForm").addEventListener("submit", e => {
   const v = $("#guideInput").value.trim(); if (!v) return;
   $("#guideInput").value = "";
   const m = matchQuestion(v);
-  guideSay(m ? m.a[lang] : I18N[lang].guide_fallback);
+  if (m) guideSay(m.a[lang], true, "q" + QA.indexOf(m)); else guideSay(I18N[lang].guide_fallback, true, "fallback");
 });
 if (matchMedia("(hover:hover) and (prefers-reduced-motion: no-preference)").matches) {
   const tilt = $(".g-tilt", guideEl); let raf = null;
