@@ -58,7 +58,7 @@ function setLang(l, push){
   const gp = $("#guidePanel"); if (gp) { gp.hidden = true; const gb2 = $("#guideBtn"); if (gb2) gb2.setAttribute("aria-expanded", "false"); }
   buildDesk(currentWorld);
   buildGuide();
-  buildFilings(); applyTrack(); calcDm(); calcCb(); paintKennel(); buildEps(); buildAtlas(); buildPup();
+  buildFilings(); applyTrack(); calcDm(); calcCb(); paintKennel(); buildEps(); buildAtlas(); buildPup(); initChapters();
   paintVoiceBtn();
   localStorage.setItem("manifest-lang", l);
   if (push) {
@@ -406,6 +406,47 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion: no-preference)").matc
 }
 
 
+
+
+/* ---------- v10.8: chapter accordions (Amir's dropdown arrows) ---------- */
+function setChapter(sec, open){
+  sec.classList.toggle("open", open);
+  const b = sec.querySelector(".ch-toggle");
+  if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+}
+function initChapters(){
+  $$("section.chapter").forEach(sec => {
+    const existing = sec.querySelector(".ch-toggle");
+    if (existing) { existing.setAttribute("aria-label", I18N[lang].sec_toggle); return; }
+    const kids = Array.from(sec.children);
+    let cut = 0;
+    while (cut < kids.length && cut < 3 && /^(P|H2)$/.test(kids[cut].tagName) && (kids[cut].classList.contains("mono-label") || kids[cut].classList.contains("chapter-title") || kids[cut].classList.contains("mono-meta") || kids[cut].classList.contains("lead"))) cut++;
+    const body = document.createElement("div"); body.className = "ch-body";
+    const inner = document.createElement("div"); inner.className = "ch-inner";
+    kids.slice(cut).forEach(k => inner.appendChild(k));
+    body.appendChild(inner); sec.appendChild(body);
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "ch-toggle"; btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", I18N[lang].sec_toggle);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    btn.addEventListener("click", () => setChapter(sec, !sec.classList.contains("open")));
+    sec.appendChild(btn);
+    const title = sec.querySelector(".chapter-title");
+    if (title) { title.style.cursor = "pointer"; title.addEventListener("click", () => setChapter(sec, !sec.classList.contains("open"))); }
+    setChapter(sec, sec.id === "author");
+  });
+  const hash = (location.hash || "").slice(1);
+  if (hash) { const t = document.getElementById(hash); if (t && t.classList.contains("chapter")) setChapter(t, true); }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const t = document.getElementById(a.getAttribute("href").slice(1));
+    if (t && t.classList.contains("chapter") && !t.classList.contains("open")) {
+      setChapter(t, true);
+      setTimeout(() => t.scrollIntoView({ block: "start" }), 380);
+    }
+  });
+}
 
 /* ---------- v10.6: episode hub, atlas, puppy checklist ---------- */
 function buildEps(){

@@ -369,3 +369,14 @@ html[lang="ar"] .gp-tag{letter-spacing:0; font-family:var(--font-b); font-weight
 .pup-item input{margin-top:3px;accent-color:var(--brass)}
 .pup-item.done{color:var(--muted);text-decoration:line-through}
 .pup-vet{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);border-inline-start:2px solid var(--brass);padding-inline-start:12px}
+
+/* ===== v10.8: chapter accordions ===== */
+section.chapter{position:relative}
+.ch-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.4,0,.2,1)}
+section.chapter.open .ch-body{grid-template-rows:1fr}
+.ch-inner{overflow:hidden;min-height:0}
+.ch-toggle{position:absolute;top:26px;inset-inline-end:clamp(16px,4vw,44px);width:46px;height:46px;border-radius:50%;border:1px solid var(--brass);background:transparent;color:var(--brass);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:transform .45s cubic-bezier(.4,0,.2,1),background .25s}
+.ch-toggle:hover{background:rgba(201,162,39,.12)}
+section.chapter.open .ch-toggle{transform:rotate(180deg)}
+section.paper .ch-toggle{color:#8a6d14;border-color:#8a6d14}
+@media (max-width:640px){ .ch-toggle{top:18px;width:42px;height:42px} }
