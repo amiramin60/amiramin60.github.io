@@ -395,3 +395,9 @@ section.paper .ch-toggle{color:#8a6d14;border-color:#8a6d14}
 .prod-d{max-width:660px;color:var(--muted);line-height:1.65;margin:10px 0 0}
 .prod-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
 .prod-chip{font-family:var(--font-m);font-size:11px;letter-spacing:.06em;border:1px solid var(--line);border-radius:20px;padding:5px 11px;color:var(--bone)}
+
+/* ===== v10.9.1: nav strip fade — hints the header nav swipes on phones (Instinct test finding, discoverability only) ===== */
+@media (max-width:900px){
+  .mainnav{mask-image:linear-gradient(to right,#000 90%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 90%,transparent 100%)}
+  [dir="rtl"] .mainnav{mask-image:linear-gradient(to left,#000 90%,transparent 100%);-webkit-mask-image:linear-gradient(to left,#000 90%,transparent 100%)}
+}
