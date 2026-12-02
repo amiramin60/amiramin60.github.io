@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amiramin60.github.io/sitemap.xml
