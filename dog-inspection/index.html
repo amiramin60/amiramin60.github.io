@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كلب المستودع — مهمة الفحص | Warehouse Dog — The Inspection Mission</title>
+<style>
+  :root{
+    --ink:#20242b; --ink2:#2c313a; --steel:#3a4150; --paper:#f6f1e5; --paper2:#efe7d3;
+    --hat:#f5b301; --hat2:#ffcf3d; --line:#c9bfa5; --card:#fffdf6;
+    --ok:#1e7d46; --warn:#b97e10; --bad:#9a3b32; --na:#6d6a5f;
+    --shadow:0 10px 24px rgba(20,18,8,.18);
+  }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; font-family:"Segoe UI", Tahoma, Arial, sans-serif; background:var(--paper);
+    color:var(--ink); -webkit-text-size-adjust:100%; }
+  h1,h2,h3{ margin:0; }
+  button{ font:inherit; cursor:pointer; }
+  input, select{ font:inherit; }
+  :focus-visible{ outline:3px solid var(--hat); outline-offset:2px; }
+
+  /* ---------- top bar ---------- */
+  .topbar{ background:var(--ink); color:var(--paper); padding:14px 18px 12px;
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+    border-bottom:6px solid var(--hat); }
+  .brand h1{ font-size:clamp(20px,3.4vw,30px); letter-spacing:.2px; }
+  .slogan{ color:var(--hat2); font-weight:700; font-size:clamp(13px,2vw,16px); margin-top:3px; }
+  .topbtns{ display:flex; gap:8px; }
+  .tbtn{ background:var(--ink2); color:var(--paper); border:1px solid var(--steel);
+    border-radius:10px; padding:9px 14px; min-height:44px; }
+  .tbtn[aria-pressed="true"]{ background:var(--hat); color:var(--ink); border-color:var(--hat); font-weight:700; }
+
+  /* ---------- mission stepper (ChatGPT: the Inspection Mission) ---------- */
+  .mission{ display:flex; flex-wrap:wrap; gap:6px; padding:10px 14px; background:var(--ink2);
+    position:sticky; top:0; z-index:40; }
+  .step{ flex:1 1 120px; display:flex; align-items:center; gap:8px; justify-content:center;
+    background:transparent; color:#b9bec9; border:1px dashed var(--steel); border-radius:999px;
+    padding:8px 10px; min-height:44px; font-weight:700; }
+  .step .num{ width:24px; height:24px; border-radius:50%; background:var(--steel); color:#fff;
+    display:inline-flex; align-items:center; justify-content:center; font-size:13px; flex:0 0 auto; }
+  .step.done{ color:var(--paper); border-style:solid; border-color:var(--hat); }
+  .step.done .num{ background:var(--ok); }
+  .step.now{ color:var(--ink); background:var(--hat); border-color:var(--hat); }
+  .step.now .num{ background:var(--ink); color:var(--hat2); }
+
+  main{ max-width:1240px; margin:0 auto; padding:0 12px 30px; }
+  .panel{ background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px; margin-top:16px; box-shadow:var(--shadow); }
+  .panel > h2{ font-size:19px; margin-bottom:4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .panel .sub{ color:var(--na); font-size:13.5px; margin:0 0 10px; }
+  .count{ color:var(--na); font-size:13.5px; margin:8px 0; }
+  .err{ color:var(--bad); font-weight:700; min-height:1.2em; margin:6px 0; }
+  .out{ background:var(--paper2); border:1px solid var(--line); border-radius:10px;
+    padding:10px 12px; margin-top:8px; font-weight:700; }
+  .formula{ color:var(--na); font-size:12.5px; margin-top:6px; direction:ltr; text-align:end; unicode-bidi:embed; }
+
+  /* ---------- the warehouse stage (DeepSeek: the dog checks the shelf) ---------- */
+  .stage{ margin-top:16px; border-radius:18px; overflow:hidden; border:1px solid var(--line);
+    box-shadow:var(--shadow); background:#26221a; }
+  .scene{ position:relative; min-height:520px; overflow:hidden;
+    background:linear-gradient(180deg,#3b3f47 0 46%, #54482e 46% 47.5%, #6d5c39 47.5% 100%); }
+  #sceneBg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.5; }
+  .sceneInner{ position:relative; z-index:2; display:flex; flex-direction:column; min-height:520px; }
+  .stageT{ color:var(--paper); padding:12px 16px 4px; font-size:17px; text-shadow:0 1px 3px rgba(0,0,0,.6); }
+  .shelves{ display:grid; grid-template-columns:repeat(5,1fr); gap:8px; padding:10px 12px 0; }
+  .shelf{ position:relative; background:linear-gradient(180deg,#7a6742,#5d4e30);
+    border:2px solid #42371f; border-bottom:10px solid #42371f; border-radius:8px 8px 4px 4px;
+    color:#fdf6dd; padding:22px 6px 8px; min-height:64px; text-align:center; font-weight:700;
+    font-size:13.5px; line-height:1.35; }
+  .shelf::before{ content:""; position:absolute; top:6px; inset-inline-start:50%; transform:translateX(50%);
+    width:10px; height:10px; border-radius:50%; background:#57503e; box-shadow:0 0 0 3px rgba(0,0,0,.25); }
+  html[dir="ltr"] .shelf::before{ transform:translateX(-50%); }
+  .shelf .n{ display:inline-block; background:var(--ink); color:var(--hat2); border-radius:999px;
+    padding:1px 9px; font-size:12.5px; margin-top:4px; }
+  .shelf[aria-pressed="true"]{ border-color:var(--hat); box-shadow:0 0 0 3px var(--hat), 0 8px 18px rgba(0,0,0,.45); }
+  .shelf[aria-pressed="true"]::before{ background:var(--hat2); box-shadow:0 0 12px 4px rgba(255,207,61,.85); }
+  .floor{ position:relative; flex:1 1 auto; min-height:190px; }
+  #dogStage{ position:absolute; bottom:8px; inset-inline-start:26px; width:170px; height:190px; }
+  #dogTrack{ position:absolute; inset:0; transition:transform .85s cubic-bezier(.45,.05,.35,1); will-change:transform; }
+  .dogbox{ position:absolute; inset:0; cursor:pointer; }
+  .dogbox img.pose{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+    opacity:0; transition:opacity .18s; filter:drop-shadow(0 10px 8px rgba(0,0,0,.4)); }
+  .dogbox img.pose.on{ opacity:1; }
+  /* dog state machine — transforms only, keyed off one data-state */
+  #dogStage[data-state="idle"] .dogbox{ animation:breathe 3.6s ease-in-out infinite; }
+  #dogStage[data-state="listen"] .dogbox{ transform:rotate(-5deg) translateY(-2px); }
+  #dogStage[data-state="fetch"] .dogbox{ animation:bob .34s ease-in-out infinite; }
+  #dogStage[data-state="nod"] .dogbox{ animation:nod .62s ease-in-out 2; }
+  #dogStage[data-state="shake"] .dogbox{ animation:shake .6s ease-in-out 1; }
+  #dogStage[data-state="shrug"] .dogbox{ animation:shrug .8s ease-in-out 1; }
+  #dogStage[data-state="clipboard"] .dogbox{ animation:plop .55s cubic-bezier(.3,1.6,.5,1) 1; }
+  #dogStage[data-state="speaking"] .dogbox{ animation:bob .5s ease-in-out infinite; }
+  @keyframes breathe{ 0%,100%{ transform:scaleY(1);} 50%{ transform:scaleY(1.018) translateY(-1px);} }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-6px);} }
+  @keyframes nod{ 0%,100%{ transform:rotate(0);} 35%{ transform:rotate(4.5deg) translateY(3px);} 70%{ transform:rotate(-1deg);} }
+  @keyframes shake{ 0%,100%{ transform:rotate(0);} 20%{ transform:rotate(-6deg);} 45%{ transform:rotate(5deg);} 70%{ transform:rotate(-4deg);} }
+  @keyframes shrug{ 0%,100%{ transform:translateY(0);} 40%{ transform:translateY(-8px) rotate(-2deg);} }
+  @keyframes plop{ 0%{ transform:translateY(-16px) scale(.94);} 60%{ transform:translateY(2px) scale(1.03);} 100%{ transform:translateY(0) scale(1);} }
+  .bubble{ position:absolute; bottom:118px; inset-inline-start:190px; max-width:min(480px,58%);
+    background:var(--paper); color:var(--ink); border:2px solid var(--ink); border-radius:12px;
+    padding:10px 13px; font-size:14.5px; line-height:1.55; box-shadow:var(--shadow); }
+  .bubble::before{ content:"INSPECTOR'S REPORT · تقرير المفتش"; display:block; font-size:10.5px;
+    letter-spacing:.6px; color:var(--na); border-bottom:1px dashed var(--line);
+    padding-bottom:4px; margin-bottom:6px; direction:ltr; text-align:start; }
+  /* the counter where fetched cards land */
+  .counter{ position:relative; z-index:3; background:linear-gradient(180deg,#8a6f3e,#6d5730);
+    border-top:8px solid #42371f; padding:14px 14px 16px; }
+  .counter > h2{ color:#fdf6dd; font-size:17px; margin-bottom:10px; text-shadow:0 1px 2px rgba(0,0,0,.5); }
+
+  /* ---------- inspection cards ---------- */
+  .icard{ background:var(--card); border:1.5px solid var(--ink); border-radius:12px; padding:14px;
+    position:relative; box-shadow:0 4px 0 rgba(32,36,43,.85); }
+  .icard.plop{ animation:cardplop .55s cubic-bezier(.3,1.5,.5,1) 1; }
+  @keyframes cardplop{ 0%{ transform:translateY(-22px) scale(.96); opacity:.4;} 60%{ transform:translateY(3px) scale(1.01); opacity:1;} 100%{ transform:none;} }
+  .icard h3{ font-size:17px; padding-inline-end:104px; line-height:1.4; }
+  .icard .code{ color:var(--na); font-weight:700; font-size:13px; letter-spacing:.6px; direction:ltr;
+    text-align:end; unicode-bidi:embed; }
+  .icard .pimg{ width:100%; max-height:190px; object-fit:contain; background:#fff;
+    border:1px solid var(--line); border-radius:8px; margin-bottom:8px; }
+  .stamp{ position:absolute; top:10px; inset-inline-end:10px; transform:rotate(-8deg);
+    border:3px solid; border-radius:8px; padding:3px 10px; font-weight:800; font-size:13px;
+    letter-spacing:.4px; background:rgba(255,253,246,.88); text-transform:uppercase; }
+  html[dir="ltr"] .stamp{ transform:rotate(8deg); }
+  .stamp.verified{ color:var(--ok); border-color:var(--ok); }
+  .stamp.partial{ color:var(--warn); border-color:var(--warn); }
+  .stamp.unspec{ color:var(--bad); border-color:var(--bad); }
+  .specs{ white-space:pre-wrap; line-height:1.65; font-size:14.5px; margin:8px 0; }
+  .supp{ background:var(--paper2); border-inline-start:4px solid var(--hat); border-radius:6px;
+    padding:8px 10px; font-size:13.5px; line-height:1.6; white-space:pre-wrap; margin:8px 0; }
+  .fields{ border:1px solid var(--line); border-radius:10px; margin:10px 0; overflow:hidden; }
+  .fields .fh{ background:var(--paper2); padding:6px 10px; font-weight:800; font-size:13px;
+    border-bottom:1px solid var(--line); }
+  .frow{ display:flex; gap:8px; padding:7px 10px; border-bottom:1px dashed var(--line);
+    font-size:14px; align-items:baseline; flex-wrap:wrap; }
+  .frow:last-child{ border-bottom:0; }
+  .frow .fl{ font-weight:800; min-width:86px; }
+  .frow .fv{ flex:1 1 180px; }
+  .frow .fv.miss{ color:var(--bad); font-weight:700; }
+  .prov{ color:var(--na); font-size:12.5px; }
+  .evidence{ margin-top:10px; border-top:2px solid var(--ink); padding-top:8px; font-size:13.5px; }
+  .evidence .eh{ font-weight:800; letter-spacing:.3px; }
+  .evidence a{ color:#0b5cad; font-weight:700; }
+  .evidence .none{ color:var(--bad); font-weight:700; }
+  .fams{ display:flex; gap:5px; flex-wrap:wrap; margin:6px 0 0; }
+  .fam{ background:var(--paper2); border:1px solid var(--line); border-radius:999px;
+    padding:2px 9px; font-size:12px; font-weight:700; }
+  .ledmark{ font-weight:800; font-size:13px; border-radius:8px; padding:2px 9px; display:inline-block; }
+  .ledmark.match{ background:#e2f2e7; color:var(--ok); border:1px solid var(--ok); }
+  .ledmark.no{ background:#f9e6e3; color:var(--bad); border:1px solid var(--bad); }
+  .ledmark.na{ background:#efeee8; color:var(--na); border:1px solid var(--na); }
+  .acts{ display:flex; flex-wrap:wrap; gap:7px; margin-top:11px; }
+  .btn{ background:var(--ink); color:var(--paper); border:1px solid var(--ink); border-radius:10px;
+    padding:8px 13px; min-height:44px; font-weight:700; text-decoration:none; display:inline-flex;
+    align-items:center; gap:6px; font-size:14px; }
+  .btn.ghost{ background:transparent; color:var(--ink); }
+  .btn.hat{ background:var(--hat); border-color:var(--hat); color:var(--ink); }
+  .btn.small{ min-height:40px; padding:6px 11px; font-size:13.5px; }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+
+  /* ---------- find ---------- */
+  .searchrow{ display:flex; gap:8px; flex-wrap:wrap; }
+  .searchrow input[type="search"], .searchrow input[type="text"]{ flex:1 1 260px; padding:11px 13px;
+    border:1.5px solid var(--ink); border-radius:10px; min-height:44px; background:#fff; }
+  .chips{ display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 2px; }
+  .chip{ background:var(--paper2); border:1.5px solid var(--ink); border-radius:999px;
+    padding:7px 14px; min-height:40px; font-weight:700; }
+  .chip.q{ border-style:dashed; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; margin-top:12px; }
+  .grid .icard h3{ font-size:15.5px; }
+  .grid .icard .pimg{ max-height:130px; }
+  .grid .specs{ display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+  .empty{ text-align:center; padding:22px 10px; }
+  .empty .big{ font-size:17px; font-weight:800; }
+
+  /* ---------- forms / tables ---------- */
+  .formgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:10px 0; }
+  .fld label{ display:block; font-weight:700; font-size:13.5px; margin-bottom:4px; }
+  .fld input, .fld select{ width:100%; box-sizing:border-box; padding:9px 10px; min-height:44px;
+    border:1.5px solid var(--ink); border-radius:9px; background:#fff; }
+  table{ border-collapse:collapse; width:100%; margin-top:10px; font-size:14px; }
+  th, td{ border:1px solid var(--line); padding:8px 9px; text-align:start; vertical-align:top; }
+  th{ background:var(--paper2); }
+  td.miss, td .miss{ color:var(--bad); font-weight:700; background:#fdf0ee; }
+  tr.diff td{ background:#fff6da; }
+  tr.diff td.miss{ background:#f9e6e3; }
+  .qtyin{ width:74px; padding:6px 8px; border:1.5px solid var(--ink); border-radius:8px; min-height:38px; }
+  .qbtn{ width:38px; height:38px; border-radius:9px; border:1.5px solid var(--ink);
+    background:var(--paper2); font-weight:800; }
+  .totals{ background:var(--paper2); border:1px solid var(--line); border-radius:10px;
+    padding:10px 12px; margin-top:12px; line-height:1.7; font-size:14.5px; }
+  .totals .miss{ color:var(--bad); font-weight:700; }
+  .badge-n{ background:var(--bad); color:#fff; border-radius:999px; padding:1px 9px; font-size:13px; }
+
+  /* ---------- shipment drawer (Gemini: Shipment & Yard) ---------- */
+  .drawer{ border:2px solid var(--ink); border-radius:14px; margin-top:12px; overflow:hidden; }
+  .drawer .dhead{ background:var(--ink); color:var(--paper); width:100%; text-align:start;
+    padding:12px 14px; font-weight:800; font-size:16px; border:0; display:flex;
+    justify-content:space-between; align-items:center; min-height:48px; }
+  .drawer .dbody{ padding:14px; background:var(--card); }
+  .calcgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .calcbox{ border:1px solid var(--line); border-radius:12px; padding:12px; background:#fffef9; }
+  .calcbox h3{ font-size:15.5px; margin-bottom:6px; }
+
+  #toast{ position:fixed; bottom:18px; inset-inline-start:50%; transform:translateX(50%);
+    background:var(--ink); color:var(--paper); padding:11px 18px; border-radius:999px;
+    font-weight:700; opacity:0; pointer-events:none; transition:opacity .25s; z-index:99;
+    max-width:88vw; text-align:center; box-shadow:var(--shadow); }
+  html[dir="ltr"] #toast{ transform:translateX(-50%); }
+  #toast.on{ opacity:1; }
+  #selftest{ display:none; white-space:pre-wrap; background:#111; color:#7dff8a; padding:14px;
+    margin:16px; border-radius:10px; font-size:13px; direction:ltr; text-align:left; }
+  #selftest.on{ display:block; }
+  footer{ max-width:1240px; margin:0 auto; padding:6px 16px 26px; color:var(--na); font-size:13px; line-height:1.7; }
+  #printSheet{ display:none; }
+
+  @media (max-width:760px){
+    .shelves{ grid-template-columns:repeat(3,1fr); }
+    .scene{ min-height:600px; } .sceneInner{ min-height:600px; }
+    #dogStage{ width:118px; height:134px; inset-inline-start:10px; }
+    .bubble{ inset-inline-start:120px; bottom:100px; max-width:62%; font-size:13.5px; }
+    .icard h3{ padding-inline-end:88px; }
+  }
+  @media (max-width:400px){
+    .shelves{ grid-template-columns:repeat(2,1fr); }
+    .grid{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    #dogStage .dogbox, .icard.plop{ animation:none !important; }
+    #dogTrack{ transition:opacity .15s; }
+    .dogbox img.pose{ transition:opacity .15s; }
+  }
+  @media print{
+    body{ background:#fff; }
+    body *{ visibility:hidden; }
+    #printSheet, #printSheet *{ visibility:visible; }
+    #printSheet{ display:block; position:absolute; inset:0; padding:20px; color:#000; }
+    #printSheet pre{ white-space:pre-wrap; font-family:inherit; font-size:14px; line-height:1.7; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1 id="hTitle">كلب المستودع — مهمة الفحص</h1>
+    <div class="slogan" id="hSlogan">مش مجرد إجابة. إجابة مُفتَّشة.</div>
+  </div>
+  <div class="topbtns">
+    <button class="tbtn" data-action="mute" id="muteBtn" aria-pressed="false">🔊</button>
+    <button class="tbtn" data-action="lang" id="langBtn">EN</button>
+  </div>
+</header>
+
+<nav class="mission" id="missionBar" aria-label="Inspection Mission">
+  <button class="step" data-action="goto" data-to="secFind"><span class="num">1</span><span data-i18n="stFind">دوّر</span></button>
+  <button class="step" data-action="goto" data-to="stageSec"><span class="num">2</span><span data-i18n="stInspect">افحص</span></button>
+  <button class="step" data-action="goto" data-to="secVerify"><span class="num">3</span><span data-i18n="stVerify">اتأكد</span></button>
+  <button class="step" data-action="goto" data-to="secCompare"><span class="num">4</span><span data-i18n="stCompare">قارن</span></button>
+  <button class="step" data-action="goto" data-to="secShip"><span class="num">5</span><span data-i18n="stCalc">احسب</span></button>
+</nav>
+
+<main>
+  <!-- ======= THE WAREHOUSE STAGE ======= -->
+  <section class="stage" id="stageSec">
+    <div class="scene" id="scene">
+      <img id="sceneBg" alt="">
+      <div class="sceneInner">
+        <h2 class="stageT" data-i18n="stageT">المخزن — رفوف الفئات: اختر رفاً وسيذهب الكلب ليُحضر البطاقة</h2>
+        <div class="shelves" id="shelves"></div>
+        <div class="floor">
+          <div id="dogStage" data-state="idle">
+            <div id="dogTrack">
+              <div class="dogbox" id="dogbox" data-action="dog" role="button" tabindex="0" aria-label="Warehouse Dog">
+                <img class="pose on" data-pose="rest" alt="">
+                <img class="pose" data-pose="clap" alt="">
+                <img class="pose" data-pose="like" alt="">
+                <img class="pose" data-pose="point" alt="">
+                <img class="pose" data-pose="hold" alt="">
+                <img class="pose" data-pose="walk1" alt="">
+                <img class="pose" data-pose="walk2" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="bubble" id="bubble"></div>
+        </div>
+        <div class="counter">
+          <h2 data-i18n="counterT">طاولة الفحص — البطاقة التي أحضرها الكلب</h2>
+          <div id="counterCard"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= 1 · FIND ======= -->
+  <section class="panel" id="secFind">
+    <h2>١ · <span data-i18n="findT">دوّر وافحص</span></h2>
+    <p class="sub" data-i18n="findSub">ابحث بالاسم أو الكود أو كلمة من الداتاشيت — أو اختر رفاً من المخزن بالأعلى. كل إجابة بطاقة فحص موثّقة المصدر.</p>
+    <div class="searchrow">
+      <input type="search" id="q" autocomplete="off">
+      <button class="btn hat" data-action="ask" id="askBtn">اسأل</button>
+      <button class="btn ghost" data-action="reset-search" id="resetBtn">إعادة تعيين</button>
+    </div>
+    <div class="chips" id="qChips"></div>
+    <div class="count" id="countLine"></div>
+    <div class="grid" id="results"></div>
+    <div class="empty" id="emptyState" hidden>
+      <div class="big" id="emptyTxt"></div>
+      <div class="chips" id="suggChips" style="justify-content:center"></div>
+    </div>
+  </section>
+
+  <!-- ======= 3 · VERIFY — Inspection Ledger ======= -->
+  <section class="panel" id="secVerify">
+    <h2>٣ · <span data-i18n="ledgerT">دفتر الفحص — مطابقة المتطلبات</span></h2>
+    <p class="sub" data-i18n="ledgerSub">اكتب متطلبات مشروعك، وسيُعلّم الدفتر كل منتج: مطابق / لا يطابق / غير مذكور في الداتاشيت. الحالة الثالثة هي وعدنا: ما لا يطبعه الداتاشيت لا نخترعه.</p>
+    <div class="formgrid">
+      <div class="fld"><label for="mDN" data-i18n="ledDn">القطر DN</label><input id="mDN" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div class="fld"><label for="mPN" data-i18n="ledPn">الضغط PN</label><input id="mPN" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div class="fld"><label for="mMed" data-i18n="ledMed">الوسيط</label><select id="mMed"></select></div>
+      <div class="fld"><label for="mConn" data-i18n="ledConn">التوصيل</label><select id="mConn"></select></div>
+    </div>
+    <div class="acts">
+      <button class="btn hat" data-action="match-run" data-i18n="ledRun">شغّل دفتر الفحص</button>
+      <button class="btn ghost" data-action="led-clear" data-i18n="ledClear">امسح الدفتر</button>
+    </div>
+    <div class="err" id="matchErr"></div>
+    <div id="matchOut"></div>
+  </section>
+
+  <!-- ======= Job Sheet — the clipboard is the product ======= -->
+  <section class="panel" id="secJob">
+    <h2>📋 <span data-i18n="jobT">ورقة الشغل — الحافظة</span> <span class="badge-n" id="jobCount" hidden>0</span></h2>
+    <p class="sub" data-i18n="jobSub">الحافظة هي المنتج: أضف منتجات بكمياتها، وستحسب الورقة الحجوم من أبعاد الداتاشيت المطبوعة فقط — وما لا يُطبع يبقى «غير مذكور» ولا يُخترع. الورقة تُغذّي الحاسبات تلقائياً.</p>
+    <div id="loadBody"></div>
+    <div class="totals" id="jobTotals"></div>
+    <div class="acts">
+      <button class="btn" data-action="export-csv" data-i18n="csv">تصدير CSV</button>
+      <button class="btn ghost" data-action="copy-summary" data-i18n="copySum">نسخ الملخص (واتساب / إيميل)</button>
+      <button class="btn ghost" data-action="print-sheet" data-i18n="print">طباعة ورقة الشغل</button>
+      <button class="btn ghost" data-action="clear-load" data-i18n="clear">مسح الكل</button>
+    </div>
+  </section>
+
+  <!-- ======= 4 · COMPARE — Datasheet Diff ======= -->
+  <section class="panel" id="secCompare">
+    <h2>٤ · <span data-i18n="diffT">مقارنة الداتاشيت — Datasheet Diff</span></h2>
+    <p class="sub" data-i18n="diffSub">منتجات ورقة الشغل (حتى ٣) جنباً إلى جنب على حقول الداتاشيت الحقيقية فقط: الصفوف المختلفة مظلّلة، والحقول الناقصة معلّمة قبل أن تطلب أو تعرض سعراً.</p>
+    <div id="diffBody"></div>
+  </section>
+
+  <!-- ======= 5 · CALCULATE — Shipment & Yard ======= -->
+  <section class="panel" id="secShip">
+    <h2>٥ · <span data-i18n="shipT">الشحنة والفناء — Shipment &amp; Yard</span></h2>
+    <div class="drawer">
+      <button class="dhead" data-action="toggle-ship" aria-expanded="true">
+        <span data-i18n="shipDrawer">حاسبات الشحنة: الحجم CBM وغرامات التأخير — تُغذّى من ورقة الشغل</span><span id="shipArrow">▾</span>
+      </button>
+      <div class="dbody" id="shipBody">
+        <div class="totals" id="shipFeed" style="margin-top:0"></div>
+        <div class="calcgrid">
+          <div class="calcbox">
+            <h3 data-i18n="cbmT">حاسبة الحجم CBM والوزن الحجمي</h3>
+            <div class="formgrid">
+              <div class="fld"><label for="cbmL" data-i18n="len">الطول</label><input id="cbmL" type="number" min="0" step="any" inputmode="decimal"></div>
+              <div class="fld"><label for="cbmW" data-i18n="wid">العرض</label><input id="cbmW" type="number" min="0" step="any" inputmode="decimal"></div>
+              <div class="fld"><label for="cbmH" data-i18n="hei">الارتفاع</label><input id="cbmH" type="number" min="0" step="any" inputmode="decimal"></div>
+              <div class="fld"><label for="cbmQ" data-i18n="qty">العدد</label><input id="cbmQ" type="number" min="0" step="1" value="1" inputmode="numeric"></div>
+              <div class="fld"><label for="cbmUnit" data-i18n="unit">الوحدة</label>
+                <select id="cbmUnit"><option value="cm">cm</option><option value="m">m</option></select></div>
+            </div>
+            <button class="btn hat" data-action="cbm-calc" data-i18n="calc">احسب</button>
+            <div class="err" id="cbmErr"></div>
+            <div class="out" id="cbmOut" hidden></div>
+            <div class="formula">CBM = L × W × H × Qty ÷ 1,000,000 (cm) · Volumetric kg = L × W × H × Qty ÷ 6000</div>
+          </div>
+          <div class="calcbox">
+            <h3 data-i18n="demT">حاسبة غرامات التأخير Demurrage</h3>
+            <div class="formgrid">
+              <div class="fld"><label for="demFree" data-i18n="freeD">أيام السماح</label><input id="demFree" type="number" min="0" step="1" inputmode="numeric"></div>
+              <div class="fld"><label for="demPort" data-i18n="portD">الأيام في الميناء</label><input id="demPort" type="number" min="0" step="1" inputmode="numeric"></div>
+              <div class="fld"><label for="demRate" data-i18n="rate">سعر اليوم</label><input id="demRate" type="number" min="0" step="any" inputmode="decimal"></div>
+              <div class="fld"><label for="demCont" data-i18n="conts">عدد الحاويات</label><input id="demCont" type="number" min="0" step="1" inputmode="numeric"></div>
+            </div>
+            <button class="btn hat" data-action="dem-calc" data-i18n="calc">احسب</button>
+            <div class="err" id="demErr"></div>
+            <div class="out" id="demOut" hidden></div>
+            <div class="formula">Chargeable days = max(0, days at port − free days) · Total = days × rate × containers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footNote"></footer>
+<div id="toast" role="status"></div>
+<pre id="selftest"></pre>
+<div id="printSheet"></div>
+<script>
+'use strict';
+const V = '?v=1';
+/* Voice clips arrive later (Instinct's Arabic narrator). Map phrase keys / product ids
+   to relative paths under audio/. Empty string = not delivered yet → honest "being prepared" state. */
+const AUDIO_MANIFEST = {
+  phrases: { greeting:'', found:'', notfound:'', notspecified:'', compare:'', calc:'' },
+  products: {}
+};
+const FAMILIES = [
+  ['all','الكل','All',105], ['general','محابس عامة','General Valves',48],
+  ['grooved','وصلات مخددة','Grooved Fittings',22], ['gate','محابس بوابة','Gate Valves',14],
+  ['check','محابس عدم رجوع','Check Valves',9], ['butterfly','محابس فراشة','Butterfly Valves',6],
+  ['ball','محابس كرة','Ball Valves',5], ['expansion','وصلات تمدد','Expansion Joints',4],
+  ['strainers','مصافي','Strainers',4], ['air','محابس هواء','Air Valves',4]
+];
+const STR = {
+ar:{ title:'كلب المستودع — مهمة الفحص', slogan:'مش مجرد إجابة. إجابة مُفتَّشة.',
+  ph:'اسألني عن منتج… (مثال: VA1120 أو محبس بوابة)', ask:'اسأل', reset:'إعادة تعيين',
+  stFind:'دوّر', stInspect:'افحص', stVerify:'اتأكد', stCompare:'قارن', stCalc:'احسب',
+  stageT:'المخزن — رفوف الفئات: اختر رفاً وسيذهب الكلب ليُحضر البطاقة',
+  counterT:'طاولة الفحص — البطاقة التي أحضرها الكلب',
+  findT:'دوّر وافحص', findSub:'ابحث بالاسم أو الكود أو كلمة من الداتاشيت — أو اختر رفاً من المخزن بالأعلى. كل إجابة بطاقة فحص موثّقة المصدر.',
+  welcome:'أهلاً بك في المخزن! أنا كلب المستودع، مفتش منتجات فانتك. اختر رفاً وسأذهب لأُحضر بطاقة الفحص بنفسي: المواصفات كما هي في الداتاشيت بالضبط، ولو مش مذكورة سأهز رأسي وأقولك بصراحة.',
+  showing:(a,b)=>'ظاهر '+a+' من '+b+' منتج', verified:'موثّق', partial:'جزئي', unspec:'غير مذكور',
+  unspecTxt:'غير مذكور في الداتاشيت', suppT:'من ملحق الداتاشيت', srcDs:'المصدر: داتاشيت فانتك الرسمي', srcPage:'المصدر: صفحة المنتج على موقع فانتك',
+  listen:'استمع', voicePrep:'الصوت بيُجهَّز — كليبات المعلق العربي في الطريق', voicePrepBtn:'الصوت بيُجهَّز',
+  addLoad:'أضف لورقة الشغل', copySpecs:'نسخ المواصفات', dsBtn:'الداتاشيت', pageBtn:'صفحة المنتج',
+  inspectBtn:'افحص على الطاولة', useCbm:'استخدم في CBM',
+  evidence:'دليل الفحص — Evidence Trail', evNone:'لا يوجد داتاشيت منشور لهذا المنتج على موقع فانتك',
+  fieldsT:'حقول الداتاشيت المستخرجة كما هي مطبوعة', fldPressure:'الضغط', fldSize:'المقاسات', fldMat:'الخامة', fldConn:'التوصيل',
+  qPressure:'الضغط؟', qSize:'المقاسات؟', qMat:'الخامة؟', qConn:'التوصيل؟',
+  ansFor:(f,v)=>f+': '+v, notInDs:'مش مذكور في الداتاشيت لهذا المنتج',
+  noRes:'ملقيتش منتجات مطابقة. جرّب كود تاني أو اسم أعم، أو اختار من الاقتراحات:',
+  found:(n)=>'لقيت '+n+' منتج. البطاقات في ساحة الفحص تحت، وأول بطاقة على الطاولة.',
+  notSpecNod:'فيه منتجات مواصفاتها مش مذكورة كاملة في الداتاشيت — هتلاقيها متعلمة بصراحة، وهزّة رأسي علامة الثقة.',
+  kbMiss:'المعلومة دي مش موجودة في معرفتي الموثقة. اسألني عن منتج بالاسم أو الكود.',
+  copied:'اتنسخ', fetched:(n)=>'رحت الرف وجبت لك: '+n+' — بطاقة الفحص على الطاولة دلوقتي.',
+  selFirst:'لسه مفيش بطاقة على الطاولة. اختر منتجاً وسأذهب لإحضار بطاقته من الرف.',
+  catFound:(n,c)=>'رف «'+c+'» فيه '+n+' منتج ظاهر دلوقتي في ساحة الفحص.',
+  jobT:'ورقة الشغل — الحافظة', jobSub:'الحافظة هي المنتج: أضف منتجات بكمياتها، وستحسب الورقة الحجوم من أبعاد الداتاشيت المطبوعة فقط — وما لا يُطبع يبقى «غير مذكور» ولا يُخترع. الورقة تُغذّي الحاسبات تلقائياً.',
+  jobEmpty:'ورقة الشغل فاضية — أضف منتجات من بطاقات الفحص (حتى ٣ منتجات).', prod:'المنتج', specLbl:'المواصفات', qty:'العدد', remove:'إزالة',
+  loadFull:'ورقة الشغل كاملة (٣ منتجات) — شيل منتج الأول', added:'اتضاف لورقة الشغل', removed:'اتشال',
+  clear:'مسح الكل', csv:'تصدير CSV', copySum:'نسخ الملخص (واتساب / إيميل)', print:'طباعة ورقة الشغل', sumTitle:'ورقة الشغل — فانتك',
+  qtyTot:'إجمالي العدد', cbmTot:'إجمالي الحجم CBM (من أبعاد الداتاشيت المطبوعة فقط)', volTot:'إجمالي الوزن الحجمي',
+  totMiss:(n)=>'غير محسوب — لا توجد أبعاد مطبوعة في الداتاشيت لـ: '+n+' (يظهر «غير مذكور» ولا يُخترع)',
+  totNone:'غير مذكور — لا توجد أبعاد مطبوعة في الداتاشيت لأي منتج في الورقة، فلا يُحسب حجم. ادخل الأبعاد يدوياً في حاسبة CBM.',
+  diffT:'مقارنة الداتاشيت — Datasheet Diff', diffSub:'منتجات ورقة الشغل (حتى ٣) جنباً إلى جنب على حقول الداتاشيت الحقيقية فقط: الصفوف المختلفة مظلّلة، والحقول الناقصة معلّمة قبل أن تطلب أو تعرض سعراً.',
+  diffEmpty:'لا توجد منتجات للمقارنة بعد — أضف منتجين أو ثلاثة إلى ورقة الشغل وستظهر المقارنة هنا على حقول الداتاشيت الحقيقية فقط.',
+  fStatus:'حالة الفحص', fDs:'الداتاشيت', fSpecs:'النص الكامل للمواصفات',
+  ledgerT:'دفتر الفحص — مطابقة المتطلبات', ledgerSub:'اكتب متطلبات مشروعك، وسيُعلّم الدفتر كل منتج: مطابق / لا يطابق / غير مذكور في الداتاشيت. الحالة الثالثة هي وعدنا: ما لا يطبعه الداتاشيت لا نخترعه.',
+  ledDn:'القطر DN', ledPn:'الضغط PN', ledMed:'الوسيط', ledConn:'التوصيل', ledRun:'شغّل دفتر الفحص', ledClear:'امسح الدفتر',
+  mMatch:'✅ مطابق', mNo:'❌ لا يطابق', mNa:'⚪ غير مذكور',
+  matchCount:(a,b,c)=>'مطابق: '+a+' · لا يطابق: '+b+' · غير مذكور: '+c,
+  matchNeed:'ادخل DN أو PN أو اختر وسيطاً أو توصيلاً على الأقل.',
+  ledHead:'سجل دفتر الفحص — المنتجات المطابقة وغير المذكورة (غير المطابقة محسوبة في العدد بالأعلى ولا تُدرج):',
+  medAny:'أي وسيط', connAny:'أي توصيل', medWater:'مياه', medAir:'هواء', medSteam:'بخار', medOil:'زيت', medGas:'غاز',
+  connFlanged:'فلنجات', connThreaded:'ملولب', connGrooved:'مخدد (جروف)', connWafer:'ويفر', connLug:'لَج (Lug)',
+  shipT:'الشحنة والفناء — Shipment & Yard', shipDrawer:'حاسبات الشحنة: الحجم CBM وغرامات التأخير — تُغذّى من ورقة الشغل',
+  feedT:'من ورقة الشغل تلقائياً', feedEmpty:'ورقة الشغل فاضية — إجماليات الشحنة ستظهر هنا فور إضافة منتجات.',
+  cbmT:'حاسبة الحجم CBM والوزن الحجمي', demT:'حاسبة غرامات التأخير Demurrage',
+  len:'الطول', wid:'العرض', hei:'الارتفاع', unit:'الوحدة', calc:'احسب',
+  freeD:'أيام السماح', portD:'الأيام في الميناء', rate:'سعر اليوم', conts:'عدد الحاويات',
+  cbmRes:(a,b,c)=>'حجم القطعة: '+a+' م³ · الحجم الكلي: '+b+' م³ · الوزن الحجمي الكلي: '+c+' كجم',
+  demRes:(a,b)=>'الأيام المحسوبة: '+a+' · إجمالي الغرامة: '+b, badNum:'من فضلك ادخل أرقام صحيحة (صفر أو أكبر).',
+  foot:'المواصفات من داتاشيتات فانتك الرسمية كما هي منشورة — ما لا يرد فيها يظهر كـ«غير مذكور» ولا يُستنتج أبداً. ١٠٥ منتج · ١١٦ عضوية فئات (منتج واحد قد ينتمي لأكثر من رف).',
+  muteOn:'الصوت شغال', muteOff:'الصوت مكتوم', stop:'إيقاف' },
+en:{ title:'Warehouse Dog — The Inspection Mission', slogan:'Not just an answer. An inspected answer.',
+  ph:'Ask about a product… (e.g. VA1120 or gate valve)', ask:'Ask', reset:'Reset',
+  stFind:'Find', stInspect:'Inspect', stVerify:'Verify', stCompare:'Compare', stCalc:'Calculate',
+  stageT:'The Warehouse — Category Shelves: pick a shelf and the dog fetches the card himself',
+  counterT:'The Inspection Counter — the card the dog fetched',
+  findT:'Find & Inspect', findSub:'Search by name, code or a datasheet word — or pick a shelf in the warehouse above. Every answer is an inspection card with its evidence.',
+  welcome:"Welcome to the warehouse! I'm the Warehouse Dog, VANTEC's product inspector. Pick a shelf and I will fetch the inspection card myself: specs exactly as printed in the datasheet — and when something isn't specified, I'll shake my head and tell you honestly.",
+  showing:(a,b)=>'Showing '+a+' of '+b+' products', verified:'Verified', partial:'Partial', unspec:'Not specified',
+  unspecTxt:'Not specified in the datasheet', suppT:'From the datasheet supplement', srcDs:'Source: official VANTEC datasheet', srcPage:'Source: product page on vantecindust.co.uk',
+  listen:'Listen', voicePrep:'Voice is being prepared — the Arabic narrator clips are on their way', voicePrepBtn:'Voice being prepared',
+  addLoad:'Add to Job Sheet', copySpecs:'Copy specs', dsBtn:'Datasheet', pageBtn:'Product page',
+  inspectBtn:'Inspect on the counter', useCbm:'Use in CBM',
+  evidence:'Evidence Trail', evNone:'No datasheet published for this product on the VANTEC site',
+  fieldsT:'Datasheet fields, extracted exactly as printed', fldPressure:'Pressure', fldSize:'Size range', fldMat:'Material', fldConn:'Connection',
+  qPressure:'Pressure?', qSize:'Size range?', qMat:'Material?', qConn:'Connection?',
+  ansFor:(f,v)=>f+': '+v, notInDs:'Not specified in the datasheet for this product',
+  noRes:'No matching products. Try another code or a broader name, or pick a suggestion:',
+  found:(n)=>'Found '+n+' product(s). Cards are in the inspection yard below; the first card is on the counter.',
+  notSpecNod:"Some products' specs are not fully specified in the datasheet — they are honestly flagged, and my head-shake is the trust signal.",
+  kbMiss:"That isn't in my verified knowledge. Ask me about a product by name or code.",
+  copied:'Copied', fetched:(n)=>'Fetched from the shelf: '+n+' — its inspection card is on the counter now.',
+  selFirst:'No card on the counter yet. Pick a product and I will fetch its card from the shelf.',
+  catFound:(n,c)=>'The "'+c+'" shelf: '+n+' product(s) now showing in the inspection yard.',
+  jobT:'Job Sheet — The Clipboard', jobSub:'The clipboard is the product: add items with quantities and the sheet totals volumes from printed datasheet dimensions only — anything not printed stays "Not specified" and is never invented. The sheet feeds the calculators automatically.',
+  jobEmpty:'Job Sheet is empty — add products from the inspection cards (up to 3).', prod:'Product', specLbl:'Specifications', qty:'Qty', remove:'Remove',
+  loadFull:'Job Sheet is full (3 products) — remove one first', added:'Added to Job Sheet', removed:'Removed',
+  clear:'Clear all', csv:'Export CSV', copySum:'Copy summary (WhatsApp / email)', print:'Print Job Sheet', sumTitle:'Job Sheet — VANTEC',
+  qtyTot:'Total quantity', cbmTot:'Total CBM (from printed datasheet dimensions only)', volTot:'Total volumetric weight',
+  totMiss:(n)=>'Not computed — no printed datasheet dimensions for: '+n+' (shown as "Not specified", never invented)',
+  totNone:'Not specified — no product on the sheet has printed datasheet dimensions, so no volume is computed. Enter dimensions manually in the CBM calculator.',
+  diffT:'Datasheet Diff — Compare', diffSub:'Job Sheet products (up to 3) side by side on real datasheet fields only: differing rows are highlighted and missing fields flagged before you quote or order.',
+  diffEmpty:'Nothing to compare yet — add two or three products to the Job Sheet and the diff appears here, on real datasheet fields only.',
+  fStatus:'Inspection status', fDs:'Datasheet', fSpecs:'Full specification text',
+  ledgerT:'Inspection Ledger — Requirements Match', ledgerSub:'Enter your project requirements and the ledger marks every product: Match / No match / Not specified in the datasheet. The third state is the promise: what the datasheet does not print, we never invent.',
+  ledDn:'Diameter DN', ledPn:'Pressure PN', ledMed:'Medium', ledConn:'Connection', ledRun:'Run the Ledger', ledClear:'Clear ledger',
+  mMatch:'✅ Match', mNo:'❌ No match', mNa:'⚪ Not specified',
+  matchCount:(a,b,c)=>'Match: '+a+' · No match: '+b+' · Not specified: '+c,
+  matchNeed:'Enter at least DN or PN, or choose a medium or a connection.',
+  ledHead:'Ledger register — matching and not-specified products (no-match products are counted above, not listed):',
+  medAny:'Any medium', connAny:'Any connection', medWater:'Water', medAir:'Air', medSteam:'Steam', medOil:'Oil', medGas:'Gas',
+  connFlanged:'Flanged', connThreaded:'Threaded', connGrooved:'Grooved', connWafer:'Wafer', connLug:'Lug',
+  shipT:'Shipment & Yard', shipDrawer:'Shipment calculators: CBM volume & demurrage — fed by the Job Sheet',
+  feedT:'Auto-fed from the Job Sheet', feedEmpty:'Job Sheet is empty — shipment totals appear here as soon as you add products.',
+  cbmT:'CBM & Volumetric Weight Calculator', demT:'Demurrage Calculator',
+  len:'Length', wid:'Width', hei:'Height', unit:'Unit', calc:'Calculate',
+  freeD:'Free days', portD:'Days at port', rate:'Daily rate', conts:'Containers',
+  cbmRes:(a,b,c)=>'Per piece: '+a+' m³ · Total volume: '+b+' m³ · Total volumetric weight: '+c+' kg',
+  demRes:(a,b)=>'Chargeable days: '+a+' · Total demurrage: '+b, badNum:'Please enter valid numbers (zero or more).',
+  foot:'Specs come from the official VANTEC datasheets as published — anything absent appears as "Not specified" and is never inferred. 105 products · 116 category memberships (one product may sit on more than one shelf).',
+  muteOn:'Sound on', muteOff:'Muted', stop:'Stop' }
+};
+const state = { lang:'ar', query:'', category:'all', products:[], index:[], supp:{}, kbText:'',
+  selectedId:null, load:[], muted:false, audio:null, audioKey:null, ledger:null, calcUsed:false, shipOpen:true };
+try { if (localStorage.getItem('doginsp-muted')==='1') state.muted = true;
+      const lg = localStorage.getItem('doginsp-lang'); if (lg==='ar'||lg==='en') state.lang = lg; } catch(e){}
+const $ = s => document.querySelector(s);
+const S = () => STR[state.lang];
+/* ---------- normalization (spec-exact, reused from the verified build) ---------- */
+function norm(s){
+  s = String(s == null ? '' : s);
+  s = s.replace(/[ً-ْٰ]/g,'')           // tashkeel
+       .replace(/ـ/g,'')                            // tatweel
+       .replace(/[آأإٱ]/g,'ا')  // آ أ إ ٱ -> ا
+       .replace(/ة/g,'ه')                      // ة -> ه
+       .replace(/ى/g,'ي')                      // ى -> ي
+       .replace(/[٠-٩]/g, d => String(d.charCodeAt(0)-0x660))
+       .replace(/[۰-۹]/g, d => String(d.charCodeAt(0)-0x6F0));
+  return s.toLowerCase();
+}
+const squash = s => norm(s).replace(/[-\s]+/g,'');
+function toks(s){ return norm(s).split(/[^a-z0-9\u0600-\u06FF]+/).filter(Boolean); }
+let toastT = null;
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('on'), 3200); }
+function fmt(n){ return Math.round(n*1000)/1000; }
+const MEMBERSHIPS = {"p01":[],"p02":[],"p03":[],"p04":[],"p05":[],"p06":["general"],"p07":["general"],"p08":[],"p09":["general"],"p10":[],"p11":["general"],"x01":[],"x02":[],"x03":["check","general"],"x04":["general","strainers"],"x05":["gate","general"],"x06":[],"x07":[],"x08":[],"x09":[],"x10":[],"x11":[],"x12":[],"x13":[],"x14":[],"x15":[],"x16":[],"x17":[],"x18":["gate","general"],"x19":["expansion"],"x20":["expansion"],"x21":["check","general"],"x22":["ball","general"],"x23":["ball","general"],"x24":["ball","general"],"x25":["ball","general"],"x26":["gate","general"],"x27":[],"x28":[],"x29":[],"x30":[],"x31":["air"],"x32":[],"x33":["air"],"x34":["air"],"x35":["air"],"x36":["gate","general"],"x37":["grooved"],"x38":["grooved"],"x39":["grooved"],"x40":["grooved"],"x41":["grooved"],"x42":["grooved"],"x43":["grooved"],"x44":["grooved"],"x45":["grooved"],"x46":["grooved"],"x47":["grooved"],"x48":["grooved"],"x49":["grooved"],"x50":["grooved"],"x51":["grooved"],"x52":["grooved"],"x53":["grooved"],"x54":["grooved"],"x55":["grooved"],"x56":["grooved"],"x57":["grooved"],"x58":["grooved"],"x59":["general"],"x60":["general"],"x61":["butterfly","general"],"x62":["butterfly","general"],"x63":["general"],"x64":["general"],"x65":["check","general"],"x66":["general","strainers"],"x67":["general","strainers"],"x68":["general","strainers"],"x69":["gate","general"],"x70":["gate","general"],"x71":["gate","general"],"x72":["gate","general"],"x73":["gate","general"],"x74":["gate","general"],"x75":["gate","general"],"x76":["gate","general"],"x77":["gate","general"],"x78":["gate","general"],"x79":["check","general"],"x80":["check","general"],"x81":["check","general"],"x82":["check","general"],"x83":["check","general"],"x84":["check","general"],"x85":["butterfly","general"],"x86":["butterfly","general"],"x87":["butterfly","general"],"x88":["butterfly","general"],"x89":["ball","general"],"x90":["general"],"x91":["general"],"x92":[],"x93":["expansion"],"x94":["expansion"]};
+const LINKS = {"p01":{"page":"https://vantecindust.co.uk/product/foot-valve-pn16-va1120/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/11/Foot-Valve-.pdf"},"p02":{"page":"https://vantecindust.co.uk/product/glass-industrial-thermometer-fig-tbg1/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/Glass-Industrial-Thermometer-TBG1.pdf"},"p03":{"page":"https://vantecindust.co.uk/product/stainless-steel-pressure-gauge-fig-nsb/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/Stainless-Steel-Case-Pressure-Gauge-NSB.pdf"},"p04":{"page":"https://vantecindust.co.uk/product/test-point-va6300/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/Test-Point-VA6300.pdf"},"p05":{"page":"https://vantecindust.co.uk/product/chrome-plated-brass-angle-isolation-valve-va202/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA202_compressed.pdf"},"p06":{"page":"https://vantecindust.co.uk/product/flap-valve-va5218/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-24.pdf"},"p07":{"page":"https://vantecindust.co.uk/product/electric-actuator-va2700/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/06/actuator-gate3.pdf"},"p08":{"page":"https://vantecindust.co.uk/product/dzr-brass-hose-bib-cock-with-hose-union-va502d/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA502D-DZR-Brass-Hose-Bib-Cock-with-Hose-Union.pdf"},"p09":{"page":"https://vantecindust.co.uk/product/ddj10-dismantling-joint/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/11/DDJI10-.pdf"},"p10":{"page":"https://vantecindust.co.uk/product/water-hammer-arrestor-vawh1/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAWH1-Water-Hammer-Arrestor.pdf"},"p11":{"page":"https://vantecindust.co.uk/product/extension-spindle-fixed-length-va08/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/ilovepdf_merged.pdf"},"x01":{"page":"https://vantecindust.co.uk/product/float-ball-valve-brass-dzr-brass-va098/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA098-2.pdf"},"x02":{"page":"https://vantecindust.co.uk/product/vam85/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAM85-1.pdf"},"x03":{"page":"https://vantecindust.co.uk/product/brass-swing-c-heck-valve-pn16-vac830/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAC830-Compressed.pdf"},"x04":{"page":"https://vantecindust.co.uk/product/brass-y-strainer-pn20-vas608/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA5608.pdf"},"x05":{"page":"https://vantecindust.co.uk/product/brass-gate-valve-pn16-non-rising-stem-vag402b/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/NEW-product-2B-.pdf"},"x06":{"page":"https://vantecindust.co.uk/product/gba05-series-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/GBA05-SERIES-ACTUATOR.pdf"},"x07":{"page":"https://vantecindust.co.uk/product/aug09a-series-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/AUG09A-SERIES-ACTUATOR.pdf"},"x08":{"page":"https://vantecindust.co.uk/product/vaug09-flanged-pressure-independent-control-valve-picv/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAUG09-.pdf"},"x09":{"page":"https://vantecindust.co.uk/product/va93-series-pressure-independent-control-valve-picv/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA93.pdf"},"x10":{"page":"https://vantecindust.co.uk/product/va813-series-complete-fcu-hook-up-kit-with-picv/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA813VL-VA813L-VA813H.pdf"},"x11":{"page":"https://vantecindust.co.uk/product/va813c-fcu-hook-up-kit-dzr-pn25/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA813C-Compressed.pdf"},"x12":{"page":"https://vantecindust.co.uk/product/vaof5-thermoelectric-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAOF5.pdf"},"x13":{"page":"https://vantecindust.co.uk/product/vaof6-thermoelectric-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAOF6-.pdf"},"x14":{"page":"https://vantecindust.co.uk/product/va194p4-proportional-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA194P4.pdf"},"x15":{"page":"https://vantecindust.co.uk/product/va194dt5-smart-delta-t-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA194DT5.pdf"},"x16":{"page":"https://vantecindust.co.uk/product/va192o3-floating-on-off-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA192O3.pdf"},"x17":{"page":"https://vantecindust.co.uk/product/va194p4fs-proportional-fail-safe-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA194P4FS.pdf"},"x18":{"page":"https://vantecindust.co.uk/product/brass-gate-valve-pn16-non-rising-stem-vag403b/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAG403B.pdf"},"x19":{"page":"https://vantecindust.co.uk/product/double-sphere-union-type-rubber-expansion-joint-va8701/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Expansion-Joints-2.0-2.pdf"},"x20":{"page":"https://vantecindust.co.uk/product/single-sphere-rubber-expansion-joint-va8101/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA8101_Single_Sphere_Rubber_Expansion_Joint.pdf"},"x21":{"page":"https://vantecindust.co.uk/product/wafer-double-door-check-valve-va6584/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/FIG.-VA6584.pdf"},"x22":{"page":"https://vantecindust.co.uk/product/dzr-brass-ball-valve-pn25-vab-516/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/DZR-Brass-Ball-Valve-PN25-Fig-VAB516.pdf"},"x23":{"page":"https://vantecindust.co.uk/product/bronze-long-neck-ball-valve-pn40-va229f/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Long-Neck-Ball-Valve-PN40-Fig-VA229F.pdf"},"x24":{"page":"https://vantecindust.co.uk/product/brass-ball-valve-pn25-vab-509/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Brass-Ball-Valve-PN25-Fig-VAB509.pdf"},"x25":{"page":"https://vantecindust.co.uk/product/bronze-two-piece-full-port-ball-valve-pn40-vab-501/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Two-Piece-Full-Port-Ball-Valve-PN40-Fig-VAB501.pdf"},"x26":{"page":"https://vantecindust.co.uk/product/metal-seated-gate-valve-pn16-outside-screw-yoke-rising-stem-va3195/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA3195-Metal-Seated-Gate-Valve-PN16-OSY-Rising-Stem.pdf"},"x27":{"page":"https://vantecindust.co.uk/product/dzr-pressure-reducing-valve-pn25-va1072/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA1072_DZR_Pressure_Reducing_Valve_PN25.pdf"},"x28":{"page":"https://vantecindust.co.uk/product/remote-float-control-valve-va100x/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA100X_Remote_Float_Control_Valve.pdf"},"x29":{"page":"https://vantecindust.co.uk/product/soft-sealing-ball-float-valve-va610/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-23.pdf"},"x30":{"page":"https://vantecindust.co.uk/product/triple-duty-valve-pn16-va1118/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-22-2.pdf"},"x31":{"page":"https://vantecindust.co.uk/product/suction-diffuser-pn16-va7103/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-18.pdf"},"x32":{"page":"https://vantecindust.co.uk/product/pressure-reducing-valve-va720/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.pdf"},"x33":{"page":"https://vantecindust.co.uk/product/double-orifice-air-relief-valve-va910/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-20.pdf"},"x34":{"page":"https://vantecindust.co.uk/product/single-orifice-air-relief-valve-va909/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-19.pdf"},"x35":{"page":"https://vantecindust.co.uk/product/dzr-air-vent-pn16-va705/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/DZR-Air-Vent-PN16-VA705.pdf"},"x36":{"page":"https://vantecindust.co.uk/product/nrs-resilient-seated-gate-valve-pn16-electric-actuator-va3243e/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA3243E-NRS-Resilient-Seated-Gate-Valve-PN16-Electric-Actuator.pdf"},"x37":{"page":"https://vantecindust.co.uk/product/u-bolt-mechanical-tee-vat09u/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_20.pdf"},"x38":{"page":"https://vantecindust.co.uk/product/threaded-reducing-tee-vat07s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_34-2.pdf"},"x39":{"page":"https://vantecindust.co.uk/product/threaded-eccentric-reducer-vat18s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_43.pdf"},"x40":{"page":"https://vantecindust.co.uk/product/threaded-concentric-reducer-vat11s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_39-1.pdf"},"x41":{"page":"https://vantecindust.co.uk/product/split-flange-vat13/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_44.pdf"},"x42":{"page":"https://vantecindust.co.uk/product/rigid-coupling-vat01/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_15.pdf"},"x43":{"page":"https://vantecindust.co.uk/product/mechanical-tee-threaded-vat09s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_22.pdf"},"x44":{"page":"https://vantecindust.co.uk/product/mechanical-tee-grooved-vat09/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_24.pdf"},"x45":{"page":"https://vantecindust.co.uk/product/grooved-tee-vat05/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_32.pdf"},"x46":{"page":"https://vantecindust.co.uk/product/grooved-reducing-tee-vat07/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_35.pdf"},"x47":{"page":"https://vantecindust.co.uk/product/grooved-elbow-90-vat03/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_28.pdf"},"x48":{"page":"https://vantecindust.co.uk/product/grooved-elbow-45-vat04/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_31.pdf"},"x49":{"page":"https://vantecindust.co.uk/product/grooved-elbow-22-5-vat15/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/09/VA-catalog_31.pdf"},"x50":{"page":"https://vantecindust.co.uk/product/grooved-elbow-11-25-vat16/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_30-2.pdf"},"x51":{"page":"https://vantecindust.co.uk/product/grooved-eccentric-reducer-vat18s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_43.pdf"},"x52":{"page":"https://vantecindust.co.uk/product/grooved-concentric-reducer-vat11/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_37.pdf"},"x53":{"page":"https://vantecindust.co.uk/product/flexible-coupling-vat02/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_14.pdf"},"x54":{"page":"https://vantecindust.co.uk/product/equal-cross-vat10/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/09/VA-catalog_29.pdf"},"x55":{"page":"https://vantecindust.co.uk/product/cap-with-eccentric-hole-vat21/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_46.pdf"},"x56":{"page":"https://vantecindust.co.uk/product/cap-with-concentric-hole-vat20/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_47.pdf"},"x57":{"page":"https://vantecindust.co.uk/product/cap-vat06/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/09/VA-catalog_30.pdf"},"x58":{"page":"https://vantecindust.co.uk/product/adaptor-flange-vat08/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_45.pdf"},"x59":{"page":"https://vantecindust.co.uk/product/stainless-steel-mete-ring-station-va2000/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Acessories-2.0-5.pdf"},"x60":{"page":"https://vantecindust.co.uk/product/butterfly-double-regulating-valve-pn16-va260/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA260-Butterfly-Double-Regulating-Valve-PN16.pdf"},"x61":{"page":"https://vantecindust.co.uk/product/double-eccentric-butterfly-valve-pn16-va2109/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2109.pdf"},"x62":{"page":"https://vantecindust.co.uk/product/lug-type-butterfly-valve-pn16-gear-operated-va2504g/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-9.pdf"},"x63":{"page":"https://vantecindust.co.uk/product/ductile-iron-globe-valve-pn16-val412/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-29.pdf"},"x64":{"page":"https://vantecindust.co.uk/product/bronze-globe-valve-pn20-val-609/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAL609-Bronze-Globe-Valve-PN20.pdf"},"x65":{"page":"https://vantecindust.co.uk/product/silent-check-valve-pn16-va5106/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-15.pdf"},"x66":{"page":"https://vantecindust.co.uk/product/bronze-y-type-strainer-pn20-vas602/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Y-Type-Strainer-PN20-Fig-VAS602.pdf"},"x67":{"page":"https://vantecindust.co.uk/product/dzr-brass-y-type-strainer-pn20-vas-609/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Copper-Alloy-2.0-21.pdf"},"x68":{"page":"https://vantecindust.co.uk/product/ductile-iron-y-typ-e-strainer-pn16-varv4/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-17.pdf"},"x69":{"page":"https://vantecindust.co.uk/product/resilient-seated-gate-valve-pn25-non-rising-stem-nrs-va3353/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Iron-2.0-4-Compressed.pdf"},"x70":{"page":"https://vantecindust.co.uk/product/metal-seated-gate-valve-pn16-non-rising-stem-va3552/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA3552-Metal-Seated-Gate-Valve-PN16.pdf"},"x71":{"page":"https://vantecindust.co.uk/product/resilient-gate-valve-pn16-outside-screw-yoke-va3194/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Iron-2.0-6-Compressed.pdf"},"x72":{"page":"https://vantecindust.co.uk/product/resilient-seated-gate-valve-pn16-non-rising-stem-va3243/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Iron-2.0-2-Compressed.pdf"},"x73":{"page":"https://vantecindust.co.uk/product/bronze-lockshield-gate-valve-pn20-non-rising-stem-vag402l/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/ALL-Copper-Alloy-2.0-7-compressed.pdf"},"x74":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-rising-stem-pn20-var-403/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAR403.pdf"},"x75":{"page":"https://vantecindust.co.uk/product/dzr-brass-gate-valve-pn20-non-rising-stem-vag402d/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAG402D_DZR_Brass_Gate_Valve_PN20.pdf"},"x76":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-pn25-non-rising-stem-vag404/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAG404_Bronze_Gate_Valve_PN25_Copy.pdf"},"x77":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-pn16-non-rising-stem-vag402/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAG402-Bronze-Gate-Valve-PN16.pdf"},"x78":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-pn20-non-rising-stem-vag403/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Gate-Valve-PN20-VAG403.pdf"},"x79":{"page":"https://vantecindust.co.uk/product/ductile-iron-swing-check-valve-pn16-va5108/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA51-10-1.pdf"},"x80":{"page":"https://vantecindust.co.uk/product/ductile-iron-swing-check-valve-pn16-fig-vah4x/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/01/WRAS-Vantec-Industria-CHECK-VALVE-1.pdf"},"x81":{"page":"https://vantecindust.co.uk/product/bronze-swing-check-valve-pn20-vac703/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/ALL-Copper-Alloy-2.0-9.pdf"},"x82":{"page":"https://vantecindust.co.uk/product/brass-check-valve-pn20-vac715/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/NEW-product-10B.pdf"},"x83":{"page":"https://vantecindust.co.uk/product/bronze-y-type-check-valve-pn20-vac708/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Copper-Alloy-2.0-14.pdf"},"x84":{"page":"https://vantecindust.co.uk/product/dzr-brass-swing-check-valve-pn20-vac717/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAC717-DZR-Brass-Swing-Check-Valve-PN20.pdf"},"x85":{"page":"https://vantecindust.co.uk/product/center-line-butter-y-valve-va2107/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2107-Center-Line-Butterfly-Valve.pdf"},"x86":{"page":"https://vantecindust.co.uk/product/double-eccentric-butterfly-valve-pn16-va210/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-11.pdf"},"x87":{"page":"https://vantecindust.co.uk/product/wafer-butter-y-valve-pn16-va2302-va2302g/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2302-VA2302G-Wafer-Butterfly-Valve-PN16-1.pdf"},"x88":{"page":"https://vantecindust.co.uk/product/lug-type-butterfly-valve-pn16-va2504/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2504-LUG-Type-Butterfly-Valve-PN16.pdf"},"x89":{"page":"https://vantecindust.co.uk/product/ductile-iron-flanged-ball-valve-pn16-va-4102/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-16.pdf"},"x90":{"page":"https://vantecindust.co.uk/product/va0108-fixed-orofice-double-regulating-valve-pn25/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Double-Regulating-Valve-PN25-Fixed-Orifice-VA0108.pdf"},"x91":{"page":"https://vantecindust.co.uk/product/variable-orifice-double-regulating-valve-va1209/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-21.pdf"},"x92":{"page":"https://vantecindust.co.uk/product/fan-coil-hoses-dielectric-va352/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Hoses_Optimized.pdf"},"x93":{"page":"https://vantecindust.co.uk/product/stainless-steel-expansion-joints/","ds":""},"x94":{"page":"https://vantecindust.co.uk/product/double-sphere-rubber-expansion-joint-va8102/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Expansion-Joints-2.0-3.pdf"}};
+/* ---------- data loading ---------- */
+async function getJSON(f){ try { const r = await fetch(f+V); return r.ok ? await r.json() : null; } catch(e){ return null; } }
+async function loadData(){
+  const [kb, kbx, imgs, a1, a2, a3, bg] = await Promise.all([
+    getJSON('kb.json'), getJSON('kb-ext.json'), getJSON('kb-products-1.json'),
+    getJSON('art1.json'), getJSON('art2.json'), getJSON('art3.json'), getJSON('bg.json')]);
+  const prods = [];
+  if (kb && kb.products) prods.push(...kb.products);
+  if (kbx && kbx.products) prods.push(...kbx.products);
+  state.products = prods;
+  state.kbText = ((kb && kb.text) || '') + '\n' + ((kbx && kbx.text) || '');
+  parseSupp(state.kbText);
+  if (imgs) for (const p of prods) if (imgs[p.id]) p._img = imgs[p.id];
+  buildIndex();
+  const ART = Object.assign({}, a1, a2, a3);
+  document.querySelectorAll('.dogbox img.pose').forEach(im => {
+    const k = im.dataset.pose; if (ART[k]) im.src = 'data:image/webp;base64,' + ART[k]; });
+  if (bg && bg.bg) $('#sceneBg').src = 'data:image/webp;base64,' + bg.bg;
+}
+function parseSupp(text){ /* per-product datasheet supplement lines: "...(x12): specs..." */
+  state.supp = {};
+  for (const line of String(text).split('\n')){
+    const m = line.match(/\((p\d+|x\d+)\)\s*[:：]\s*(.+)$/);
+    if (m) state.supp[m[1]] = (state.supp[m[1]] ? state.supp[m[1]] + '\n' : '') + m[2].trim();
+  }
+}
+function buildIndex(){
+  state.index = state.products.map(p => {
+    const intro = (p.intro || '') + ' ' + (p.intro_en || '');
+    const supp = state.supp[p.id] || '';
+    return { p, nName: norm(p.name), nKw: norm((p.keywords || []).join(' ')),
+      nIntro: norm(intro), nSupp: norm(supp), sq: squash(p.name) + ' ' + squash((p.keywords || []).join(' ')),
+      text: intro + '\n' + supp };
+  });
+}
+/* ---------- spec status: 3-state from field completeness ---------- */
+const SPEC_RE = /(DN\s*\d|PN\s*\d|\d+(?:\.\d+)?\s*(?:bar|بار|°C|درجة|mm|مم|inch|بوصة|متر|kg|كجم))/gi;
+function specSignals(txt){ const m = String(txt || '').match(SPEC_RE); return m ? m.length : 0; }
+function statusOf(p){
+  const txt = (p.intro || '') + ' ' + (state.supp[p.id] || '');
+  const sig = specSignals(txt);
+  if (sig >= 3 && txt.trim().length >= 150) return 'verified';
+  if (sig >= 1 || txt.trim().length >= 120) return 'partial';
+  return 'unspec';
+}
+/* ---------- search ---------- */
+function searchProducts(q, cat){
+  const nq = norm(q).trim(), sq = squash(q);
+  const qt = toks(q).filter(t => t.length >= 2);
+  const out = [];
+  for (const e of state.index){
+    if (cat !== 'all' && !(MEMBERSHIPS[e.p.id] || []).includes(cat)) continue;
+    if (!nq){ out.push({ p: e.p, score: 1 }); continue; }
+    let score = 0;
+    if (sq && e.sq.includes(sq)) score += 50;                     // partial code/name match
+    for (const t of qt){
+      if (e.nName.includes(t)) score += 8;
+      if (e.nKw.includes(t)) score += 6;
+      if (e.nIntro.includes(t)) score += 2;
+      if (e.nSupp.includes(t)) score += 2;
+    }
+    if (score > 0) out.push({ p: e.p, score });
+  }
+  out.sort((a,b) => b.score - a.score);
+  return out.map(x => x.p);
+}
+/* ---------- voice ---------- */
+function stopAudio(){ if (state.audio){ try { state.audio.pause(); } catch(e){} state.audio = null; }
+  state.audioKey = null; if ($('#dogStage').dataset.state === 'speaking') setDog('idle'); }
+function playClip(path, key){
+  stopAudio();
+  if (state.muted){ toast(S().muteOff); return; }
+  const a = new Audio(path); state.audio = a; state.audioKey = key || path;
+  a.addEventListener('playing', () => setDog('speaking'));
+  a.addEventListener('ended', () => { if (state.audio === a){ state.audio = null; setDog('idle'); } });
+  a.addEventListener('error', () => { if (state.audio === a){ state.audio = null; setDog('idle'); toast(S().voicePrep); } });
+  a.play().catch(() => { toast(S().voicePrep); });
+}
+function listenProduct(p){
+  const path = AUDIO_MANIFEST.products[p.id];
+  if (path){ playClip(path, p.id); }
+  else { dogReact('shake'); toast(S().voicePrep); }
+}
+/* ---------- dog stage: state machine + shelf fetch (DeepSeek) ---------- */
+function setDog(stateName, pose){
+  $('#dogStage').dataset.state = stateName;
+  if (pose) poseDog(pose);
+}
+function poseDog(pose){
+  document.querySelectorAll('.dogbox img.pose').forEach(im =>
+    im.classList.toggle('on', im.dataset.pose === pose));
+}
+function say(t){ $('#bubble').textContent = t; }
+let reactT = null;
+function dogReact(name, ms){
+  setDog(name);
+  clearTimeout(reactT);
+  reactT = setTimeout(() => { if ($('#dogStage').dataset.state === name) setDog('idle', 'rest'); }, ms || 900);
+}
+let fetchToken = 0;
+function plopCounter(){
+  const c = $('#counterCard .icard');
+  if (c){ c.classList.remove('plop'); void c.offsetWidth; c.classList.add('plop'); }
+}
+/* The dog walks to the shelf of the given family, "carries" the card back, and plops it on the counter. */
+function dogFetch(famKey, after){
+  const tk = ++fetchToken;
+  const track = $('#dogTrack');
+  const shelf = famKey ? document.querySelector('.shelf[data-cat="' + famKey + '"]') : null;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!shelf || reduced){
+    setDog('clipboard', 'hold'); plopCounter();
+    setTimeout(() => { if (tk === fetchToken){ setDog('idle', 'rest'); if (after) after(); } }, reduced ? 80 : 420);
+    return;
+  }
+  const sr = shelf.getBoundingClientRect(), dr = track.getBoundingClientRect();
+  const dx = Math.round((sr.left + sr.width / 2) - (dr.left + dr.width / 2));
+  setDog('fetch', 'walk1');
+  let alt = false;
+  const iv = setInterval(() => { alt = !alt; poseDog(alt ? 'walk2' : 'walk1'); }, 170);
+  track.style.transform = 'translateX(' + dx + 'px)';
+  setTimeout(() => {
+    if (tk !== fetchToken){ clearInterval(iv); return; }
+    clearInterval(iv); poseDog('hold'); plopCounter();
+    setTimeout(() => {
+      if (tk !== fetchToken) return;
+      track.style.transform = '';
+      const iv2 = setInterval(() => { alt = !alt; poseDog(alt ? 'walk2' : 'walk1'); }, 170);
+      setTimeout(() => {
+        if (tk !== fetchToken){ clearInterval(iv2); return; }
+        clearInterval(iv2); setDog('idle', 'rest'); if (after) after();
+      }, 860);
+    }, 430);
+  }, 880);
+}
+function famName(key){
+  const f = FAMILIES.find(x => x[0] === key);
+  return f ? (state.lang === 'ar' ? f[1] : f[2]) : key;
+}
+function firstFam(p){ const m = MEMBERSHIPS[p.id] || []; return m.length ? m[0] : 'all'; }
+/* ---------- small DOM helpers ---------- */
+function el(tag, cls, text){ const d = document.createElement(tag); if (cls) d.className = cls;
+  if (text != null) d.textContent = text; return d; }
+function btn(action, label, cls, extra){
+  const b = el('button', cls || 'btn ghost small', label); b.dataset.action = action;
+  if (extra) for (const k in extra) b.dataset[k] = extra[k]; return b; }
+function specsText(p){ return state.lang === 'ar' ? (p.intro || p.intro_en || '') : (p.intro_en || p.intro || ''); }
+function statusLabel(st){ const s = S(); return st === 'verified' ? s.verified : st === 'partial' ? s.partial : s.unspec; }
+function ledMark(p){
+  if (!state.ledger) return null;
+  const f = state.ledger.flags[p.id] || 'na';
+  return el('span', 'ledmark ' + f, S()[f === 'match' ? 'mMatch' : f === 'no' ? 'mNo' : 'mNa']);
+}
+/* ---------- question fields: targeted extraction from the data text ---------- */
+const QFIELDS = {
+  pressure: { re: /(PN\s*\d+(?:\s*\/\s*\d+)?|\d+(?:\.\d+)?\s*(?:bar|بار)|ضغط[^.؛\n]{0,60})/i, lbl: () => S().qPressure, fl: () => S().fldPressure },
+  size: { re: /(DN\s*\d+(?:\s*[-–—]\s*(?:DN\s*)?\d+)?|\d+(?:\.\d+)?\s*(?:mm|مم|inch|بوصة))/i, lbl: () => S().qSize, fl: () => S().fldSize },
+  mat: { re: /(ستانلس|نحاس|زهر|حديد|برونز|stainless|brass|cast iron|bronze|EPDM|NBR|PTFE|carbon steel|كربون)/i, lbl: () => S().qMat, fl: () => S().fldMat },
+  conn: { re: /(فلنج|ملولب|جروف|grooved|flang|thread|EN1092|ANSI|BS\s?EN)[^.؛\n]{0,50}/i, lbl: () => S().qConn, fl: () => S().fldConn }
+};
+function fieldRaw(p, field){
+  const f = QFIELDS[field]; if (!f) return null;
+  const txt = ((p.intro || '') + ' ' + (p.intro_en || '') + ' ' + (state.supp[p.id] || ''));
+  const m = txt.match(f.re);
+  return m ? m[0].trim() : null;
+}
+function fieldAnswer(p, field){
+  const f = QFIELDS[field]; if (!f) return null;
+  const v = fieldRaw(p, field);
+  return S().ansFor(f.lbl(), v || S().notInDs);
+}
+function dimsOf(p){ /* only real L×W×H dimensions found in the data — never invented */
+  const m = ((p.intro || '') + ' ' + (state.supp[p.id] || '')).match(/(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)/);
+  return m ? { L: +m[1], W: +m[2], H: +m[3] } : null;
+}
+/* ---------- inspection cards ---------- */
+function evidenceBlock(p, compact){
+  const s = S(), L = LINKS[p.id] || {};
+  const wrap = el('div', 'evidence');
+  wrap.appendChild(el('span', 'eh', '🔎 ' + s.evidence + ': '));
+  if (L.ds){
+    const a = el('a', null, s.dsBtn); a.href = L.ds; a.target = '_blank'; a.rel = 'noopener';
+    wrap.appendChild(a);
+    wrap.appendChild(document.createTextNode(' · '));
+  } else if (!compact){
+    wrap.appendChild(el('span', 'none', s.evNone + ' · '));
+  }
+  if (L.page){
+    const a = el('a', null, s.pageBtn); a.href = L.page; a.target = '_blank'; a.rel = 'noopener';
+    wrap.appendChild(a);
+  }
+  if (!compact) wrap.appendChild(el('div', 'prov', L.ds ? s.srcDs : s.srcPage));
+  return wrap;
+}
+function fieldsBlock(p){
+  const s = S(), box = el('div', 'fields');
+  box.appendChild(el('div', 'fh', s.fieldsT));
+  for (const f of ['pressure', 'size', 'mat', 'conn']){
+    const row = el('div', 'frow');
+    row.appendChild(el('span', 'fl', QFIELDS[f].fl()));
+    const v = fieldRaw(p, f);
+    const fv = el('span', 'fv' + (v ? '' : ' miss'), v || s.unspecTxt);
+    row.appendChild(fv);
+    row.appendChild(el('span', 'prov', (LINKS[p.id] || {}).ds ? s.srcDs : s.srcPage));
+    box.appendChild(row);
+  }
+  return box;
+}
+function buildCard(p, full){
+  const s = S(), card = el('div', 'icard');
+  const st = statusOf(p);
+  const stamp = el('div', 'stamp ' + st, statusLabel(st)); card.appendChild(stamp);
+  if (p._img){ const im = el('img', 'pimg'); im.src = p._img.startsWith('data:') ? p._img : 'data:image/webp;base64,' + p._img;
+    im.alt = p.name || ''; card.appendChild(im); }
+  card.appendChild(el('h3', null, p.name || p.id));
+  const codeRow = el('div'); codeRow.appendChild(el('span', 'code', p.id.toUpperCase()));
+  const lm = ledMark(p); if (lm){ codeRow.appendChild(document.createTextNode(' ')); codeRow.appendChild(lm); }
+  card.appendChild(codeRow);
+  const fams = MEMBERSHIPS[p.id] || [];
+  if (fams.length){
+    const fw = el('div', 'fams');
+    for (const f of fams) fw.appendChild(el('span', 'fam', famName(f)));
+    card.appendChild(fw);
+  }
+  card.appendChild(el('div', 'specs', specsText(p) || s.unspecTxt));
+  if (full){
+    const supp = state.supp[p.id];
+    if (supp){ const d = el('div', 'supp'); d.appendChild(el('strong', null, s.suppT + ': '));
+      d.appendChild(document.createTextNode(supp)); card.appendChild(d); }
+    card.appendChild(fieldsBlock(p));
+  }
+  card.appendChild(evidenceBlock(p, !full));
+  const acts = el('div', 'acts');
+  if (!full) acts.appendChild(btn('inspect', '🔍 ' + s.inspectBtn, 'btn hat small', { id: p.id }));
+  const hasClip = !!AUDIO_MANIFEST.products[p.id];
+  acts.appendChild(btn('listen', '🔊 ' + (hasClip ? s.listen : s.voicePrepBtn), 'btn small', { id: p.id }));
+  acts.appendChild(btn('add-load', '📋 ' + s.addLoad, 'btn ghost small', { id: p.id }));
+  acts.appendChild(btn('copy-specs', '⧉ ' + s.copySpecs, 'btn ghost small', { id: p.id }));
+  const L = LINKS[p.id] || {};
+  if (L.ds){ const a = el('a', 'btn ghost small', s.dsBtn); a.href = L.ds; a.target = '_blank'; a.rel = 'noopener'; acts.appendChild(a); }
+  if (L.page){ const a = el('a', 'btn ghost small', s.pageBtn); a.href = L.page; a.target = '_blank'; a.rel = 'noopener'; acts.appendChild(a); }
+  if (full && dimsOf(p)) acts.appendChild(btn('use-cbm', '📐 ' + s.useCbm, 'btn ghost small', { id: p.id }));
+  card.appendChild(acts);
+  return card;
+}
+function renderCounter(plop){
+  const wrap = $('#counterCard'); wrap.innerHTML = '';
+  const p = state.products.find(x => x.id === state.selectedId);
+  if (!p){ wrap.appendChild(el('div', 'icard', S().selFirst)); return; }
+  const card = buildCard(p, true);
+  wrap.appendChild(card);
+  if (plop) plopCounter();
+}
+function renderResults(){
+  const s = S(), grid = $('#results'); grid.innerHTML = '';
+  const list = searchProducts(state.query, state.category);
+  state.lastList = list;
+  for (const p of list) grid.appendChild(buildCard(p, false));
+  $('#countLine').textContent = s.showing(list.length, state.products.length);
+  const empty = $('#emptyState');
+  if (!list.length){
+    empty.hidden = false; $('#emptyTxt').textContent = s.noRes;
+    const sg = $('#suggChips'); sg.innerHTML = '';
+    for (const t of ['VA1120','VA8102','gate','butterfly']) sg.appendChild(btn('suggest', t, 'chip q', { q: t }));
+    dogReact('shrug', 1100); say(s.noRes);
+  } else {
+    empty.hidden = true;
+    if (state.query || state.category !== 'all'){
+      const anyUnspec = list.some(p => statusOf(p) === 'unspec');
+      say(s.found(list.length) + (anyUnspec ? ' ' + s.notSpecNod : ''));
+    }
+  }
+  document.querySelectorAll('#shelves .shelf').forEach(c =>
+    c.setAttribute('aria-pressed', String(c.dataset.cat === state.category)));
+  renderMission();
+}
+function renderShelves(){
+  const cc = $('#shelves'); cc.innerHTML = '';
+  for (const [key, ar, en, n] of FAMILIES){
+    const c = btn('chip-cat', null, 'shelf', { cat: key });
+    c.appendChild(document.createTextNode(state.lang === 'ar' ? ar : en));
+    c.appendChild(el('span', 'n', String(n)));
+    c.setAttribute('aria-pressed', String(key === state.category));
+    cc.appendChild(c);
+  }
+}
+function renderQChips(){
+  const qc = $('#qChips'); qc.innerHTML = '';
+  const qs = [['pressure', S().qPressure], ['size', S().qSize], ['mat', S().qMat], ['conn', S().qConn]];
+  for (const [f, label] of qs) qc.appendChild(btn('chip-q', label, 'chip q', { field: f }));
+}
+function renderMission(){
+  const steps = document.querySelectorAll('#missionBar .step');
+  const done = [ !!(state.query || state.category !== 'all' || state.lastList),
+    !!state.selectedId, !!state.ledger, state.load.length > 0, state.calcUsed ];
+  steps.forEach((st, i) => {
+    st.classList.toggle('done', !!done[i]);
+    st.classList.toggle('now', !done[i] && (i === 0 || !!done[i - 1]));
+  });
+}
+/* ---------- free-text Q&A: deterministic, local knowledge only ---------- */
+const QSTOP = new Set(toks('the a an of for and or in on to me about what is are do does you your have has i my want need please tell show any how who when where why can could this that with from get give it its be was were will would should am hi hello hey thanks thank ok yes no not من عن في علي الي عندك ايه محتاج عايز ممكن لو سمحت هل موجود منتج منتجات محبس محابس صمام ازاي كيف مين فين امتي ليه هو هي انت انا ده دي اللي تمام شكرا اه لا نعم مش بس كمان جدا عند مع معلومات كل'));
+function askQuestion(q){
+  const s = S();
+  const matches = searchProducts(q, 'all');
+  if (matches.length){
+    state.query = q; state.category = 'all'; $('#q').value = q;
+    selectProduct(matches[0].id, false);
+    renderResults();
+    say(s.found(matches.length));
+    return;
+  }
+  const qt = toks(q).filter(t => t.length >= 3 && !QSTOP.has(t));
+  let best = null, bestScore = 0;
+  for (const block of state.kbText.split(/\n\s*\n/)){
+    const nb = norm(block); let sc = 0;
+    for (const t of qt) if (nb.includes(t)) sc++;
+    if (sc > bestScore){ bestScore = sc; best = block; }
+  }
+  if (best && bestScore >= Math.min(2, qt.length) && qt.length){
+    dogReact('nod'); say(best.trim().slice(0, 600));
+  } else { dogReact('shrug', 1100); say(s.kbMiss); }
+}
+function selectProduct(id, fetchIt){
+  const p = state.products.find(x => x.id === id); if (!p) return;
+  state.selectedId = id;
+  renderCounter(false);
+  renderMission();
+  const react = statusOf(p) === 'unspec' ? () => dogReact('shake', 1000) : () => dogReact('nod', 800);
+  if (fetchIt === false){ plopCounter(); react(); }
+  else dogFetch(firstFam(p), react);
+  say(S().fetched(p.name || p.id));
+}
+/* ---------- Job Sheet — the clipboard is the product (Claude) ---------- */
+function jobTotals(){
+  let qty = 0, cbm = 0, vol = 0, withDims = 0; const without = [];
+  for (const item of state.load){
+    const p = state.products.find(x => x.id === item.id); if (!p) continue;
+    qty += item.qty;
+    const d = dimsOf(p);
+    if (d){ withDims++;
+      cbm += (d.L * 0.01) * (d.W * 0.01) * (d.H * 0.01) * item.qty;
+      vol += (d.L * d.W * d.H / 6000) * item.qty;
+    } else without.push(p.name || p.id);
+  }
+  return { qty, cbm, vol, withDims, without };
+}
+function totalsHTML(){
+  const s = S(), t = jobTotals();
+  const parts = [];
+  parts.push(s.qtyTot + ': <strong>' + t.qty + '</strong>');
+  if (t.withDims){
+    parts.push(s.cbmTot + ': <strong>' + fmt(t.cbm) + ' m³</strong>');
+    parts.push(s.volTot + ': <strong>' + fmt(t.vol) + ' kg</strong>');
+    if (t.without.length) parts.push('<span class="miss">' + s.totMiss(t.without.join(' · ')) + '</span>');
+  } else if (state.load.length){
+    parts.push(s.cbmTot + ': <span class="miss">' + s.totNone + '</span>');
+  }
+  return parts.join('<br>');
+}
+function renderLoad(){
+  const s = S(), body = $('#loadBody'); body.innerHTML = '';
+  const badge = $('#jobCount');
+  badge.hidden = !state.load.length; badge.textContent = String(state.load.length);
+  if (!state.load.length){
+    body.appendChild(el('div', 'count', s.jobEmpty));
+  } else {
+    const tbl = el('table'), thead = el('thead'), tr = el('tr');
+    for (const h of [s.prod, s.specLbl, s.qty, '']) tr.appendChild(el('th', null, h));
+    thead.appendChild(tr); tbl.appendChild(thead);
+    const tb = el('tbody');
+    for (const item of state.load){
+      const p = state.products.find(x => x.id === item.id); if (!p) continue;
+      const r = el('tr');
+      const nc = el('td'); nc.appendChild(el('strong', null, p.name || p.id));
+      const lm = ledMark(p); if (lm){ nc.appendChild(document.createTextNode(' ')); nc.appendChild(lm); }
+      r.appendChild(nc);
+      r.appendChild(el('td', null, specsText(p) || s.unspecTxt));
+      const qtd = el('td');
+      const minus = btn('qty-minus', '−', 'qbtn', { id: item.id }); qtd.appendChild(minus);
+      const qi = el('input', 'qty qtyin'); qi.type = 'number'; qi.min = '1'; qi.step = '1';
+      qi.value = item.qty; qi.dataset.id = item.id; qi.setAttribute('aria-label', s.qty); qtd.appendChild(qi);
+      const plus = btn('qty-plus', '+', 'qbtn', { id: item.id }); qtd.appendChild(plus);
+      const dims = dimsOf(p);
+      if (dims) qtd.appendChild(btn('use-cbm', '📐 ' + s.useCbm, 'btn ghost small', { id: item.id }));
+      r.appendChild(qtd);
+      const rd = el('td'); rd.appendChild(btn('rm-load', s.remove, 'btn ghost small', { id: item.id })); r.appendChild(rd);
+      tb.appendChild(r);
+    }
+    tbl.appendChild(tb); body.appendChild(tbl);
+  }
+  $('#jobTotals').innerHTML = state.load.length ? totalsHTML() : '';
+  renderDiff(); renderShipFeed(); renderPrintSheet(); renderMission();
+}
+function loadSummaryText(){
+  const s = S(), lines = [s.sumTitle, new Date().toISOString().slice(0, 10), ''];
+  for (const item of state.load){
+    const p = state.products.find(x => x.id === item.id); if (!p) continue;
+    lines.push('• ' + (p.name || p.id) + ' × ' + item.qty);
+    lines.push('  ' + (specsText(p) || s.unspecTxt));
+    const ds = (LINKS[p.id] || {}).ds;
+    lines.push('  ' + s.evidence + ': ' + (ds || s.evNone));
+  }
+  if (state.load.length){
+    const t = jobTotals();
+    lines.push('', s.qtyTot + ': ' + t.qty);
+    lines.push(s.cbmTot + ': ' + (t.withDims ? fmt(t.cbm) + ' m³' : s.unspecTxt));
+    if (t.withDims) lines.push(s.volTot + ': ' + fmt(t.vol) + ' kg');
+    if (t.without.length) lines.push(s.totMiss(t.without.join(' · ')));
+  }
+  return lines.join('\n');
+}
+function renderPrintSheet(){
+  const sh = $('#printSheet'); sh.innerHTML = '';
+  sh.appendChild(el('h2', null, S().sumTitle));
+  const pre = el('pre'); pre.textContent = loadSummaryText(); sh.appendChild(pre);
+}
+function csvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+function exportCSV(){
+  const rows = [['Product', 'Code', 'Qty', 'Specifications', 'Status', 'Datasheet']];
+  for (const item of state.load){
+    const p = state.products.find(x => x.id === item.id); if (!p) continue;
+    rows.push([p.name || '', p.id, item.qty, specsText(p) || S().unspecTxt, statusLabel(statusOf(p)), (LINKS[p.id] || {}).ds || '']);
+  }
+  const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'job-sheet-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch(e){ const ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch(_){ } ta.remove(); return ok; }
+}
+/* ---------- Datasheet Diff (Gemini + Perplexity decision board) ---------- */
+function renderDiff(){
+  const s = S(), body = $('#diffBody'); body.innerHTML = '';
+  const items = state.load.map(i => state.products.find(p => p.id === i.id)).filter(Boolean);
+  if (items.length < 1){ body.appendChild(el('div', 'count', s.diffEmpty)); return; }
+  const rows = [
+    { label: s.fStatus, get: p => statusLabel(statusOf(p)) },
+    { label: s.fldPressure, get: p => fieldRaw(p, 'pressure') },
+    { label: s.fldSize, get: p => fieldRaw(p, 'size') },
+    { label: s.fldMat, get: p => fieldRaw(p, 'mat') },
+    { label: s.fldConn, get: p => fieldRaw(p, 'conn') },
+    { label: s.fDs, get: p => (LINKS[p.id] || {}).ds ? '✔' : null },
+    { label: s.fSpecs, get: p => specsText(p) || null }
+  ];
+  const tbl = el('table'), thead = el('thead'), tr = el('tr');
+  tr.appendChild(el('th', null, ''));
+  for (const p of items) tr.appendChild(el('th', null, (p.name || p.id) + ' (' + p.id.toUpperCase() + ')'));
+  thead.appendChild(tr); tbl.appendChild(thead);
+  const tb = el('tbody');
+  for (const row of rows){
+    const vals = items.map(row.get);
+    const distinct = new Set(vals.filter(v => v != null)).size;
+    const r = el('tr'); if (distinct > 1) r.className = 'diff';
+    r.appendChild(el('th', null, row.label));
+    for (const v of vals){
+      const td = el('td', v == null ? 'miss' : null, v == null ? s.unspecTxt : v);
+      r.appendChild(td);
+    }
+    tb.appendChild(r);
+  }
+  tbl.appendChild(tb); body.appendChild(tbl);
+}
+/* ---------- Shipment feed: the Job Sheet feeds the calculators ---------- */
+function renderShipFeed(){
+  const s = S(), box = $('#shipFeed');
+  if (!state.load.length){ box.innerHTML = '<strong>' + s.feedT + ':</strong> ' + s.feedEmpty; return; }
+  box.innerHTML = '<strong>' + s.feedT + ':</strong><br>' + totalsHTML();
+}
+/* ---------- calculators ---------- */
+function num(id){ const v = parseFloat($('#' + id).value); return v; }
+function validNums(vals){ return vals.every(v => Number.isFinite(v) && v >= 0); }
+function calcCBM(){
+  const s = S(), err = $('#cbmErr'), out = $('#cbmOut'); err.textContent = ''; out.hidden = true;
+  const L = num('cbmL'), W = num('cbmW'), H = num('cbmH'), Q = num('cbmQ');
+  if (!validNums([L, W, H, Q])){ err.textContent = s.badNum; return; }
+  const unit = $('#cbmUnit').value, f = unit === 'm' ? 1 : 0.01;
+  const per = (L * f) * (W * f) * (H * f), total = per * Q;
+  const volKg = (unit === 'm' ? (L * W * H * 1e6) / 6000 : (L * W * H) / 6000) * Q;
+  out.textContent = s.cbmRes(fmt(per), fmt(total), fmt(volKg)); out.hidden = false;
+  state.calcUsed = true; renderMission();
+  dogReact('nod'); say(out.textContent);
+}
+function calcDem(){
+  const s = S(), err = $('#demErr'), out = $('#demOut'); err.textContent = ''; out.hidden = true;
+  const free = num('demFree'), port = num('demPort'), rate = num('demRate'), cont = num('demCont');
+  if (!validNums([free, port, rate, cont])){ err.textContent = s.badNum; return; }
+  const charge = Math.max(0, port - free), total = charge * rate * cont;
+  out.textContent = s.demRes(charge, fmt(total)); out.hidden = false;
+  state.calcUsed = true; renderMission();
+  dogReact('nod'); say(out.textContent);
+}
+/* ---------- Requirements Match (verified DN/PN derivation) ---------- */
+function extractNums(txt, tag){
+  const vals = new Set(); if (!txt) return vals;
+  const re = new RegExp(tag + '\\s*(\\d+)\\s*(?:[-–—/]\\s*(?:' + tag + '\\s*)?(\\d+))?', 'gi');
+  let m; while ((m = re.exec(txt))){ vals.add(+m[1]); if (m[2]) vals.add(+m[2]); }
+  return vals;
+}
+function rangeCovers(txt, tag, v){
+  const re = new RegExp(tag + '\\s*(\\d+)\\s*[-–—]\\s*(?:' + tag + '\\s*)?(\\d+)', 'gi');
+  let m; while ((m = re.exec(txt || ''))){ if (v >= +m[1] && v <= +m[2]) return true; } return false;
+}
+function matchFlag(p, dn, pn){
+  const txt = (p.intro || '') + ' ' + (p.intro_en || '') + ' ' + (state.supp[p.id] || '');
+  let anyInfo = false, anyNo = false, anyMatch = false;
+  for (const [tag, v] of [['DN', dn], ['PN', pn]]){
+    if (!v) continue;
+    const vals = extractNums(txt, tag);
+    if (!vals.size && !rangeCovers(txt, tag, v)) continue;
+    anyInfo = true;
+    if (vals.has(v) || rangeCovers(txt, tag, v)) anyMatch = true; else anyNo = true;
+  }
+  if (!anyInfo) return 'na';
+  if (anyNo) return 'no';
+  return anyMatch ? 'match' : 'na';
+}
+/* ---------- Inspection Ledger (Perplexity): DN/PN verdict + medium/connection text evidence ----------
+   Medium/connection can only support a verdict or leave it "not specified" — free-text
+   absence never produces a ❌, because a datasheet may phrase the same fact differently. */
+const MED_TERMS = { water:['water','مياه','ماء'], air:['air','هواء'], steam:['steam','بخار'], oil:['oil','زيت'], gas:['gas','غاز'] };
+const CONN_TERMS = { flanged:['flang','فلنج'], threaded:['thread','ملولب','لولب'], grooved:['grooved','جروف','مخدد'], wafer:['wafer','ويفر'], lug:['lug'] };
+function termHit(txtNorm, txtToks, term){
+  if (/^[a-z]{1,3}$/.test(term)) return txtToks.has(term);       // short latin words: whole-token only (gas ≠ gasket)
+  return txtNorm.includes(term);
+}
+function ledgerFlag(p, req){
+  const base = matchFlag(p, req.dn || 0, req.pn || 0);
+  if (base === 'no') return 'no';
+  const hasNum = !!(req.dn || req.pn);
+  if (hasNum && base !== 'match') return 'na';
+  let txtHit = null;
+  if (req.med || req.conn){
+    const raw = (p.intro || '') + ' ' + (p.intro_en || '') + ' ' + (state.supp[p.id] || '') + ' ' + ((p.keywords || []).join(' '));
+    const tn = norm(raw), tt = new Set(toks(raw));
+    const terms = [];
+    if (req.med) terms.push(...(MED_TERMS[req.med] || []));
+    if (req.conn) terms.push(...(CONN_TERMS[req.conn] || []));
+    txtHit = terms.some(t => termHit(tn, tt, t));
+  }
+  if (txtHit === false) return 'na';
+  if (!hasNum && txtHit === null) return 'na';
+  return 'match';
+}
+function runLedger(){
+  const s = S(), err = $('#matchErr'), out = $('#matchOut'); err.textContent = ''; out.innerHTML = '';
+  const dn = num('mDN'), pn = num('mPN');
+  const req = { dn: Number.isFinite(dn) && dn > 0 ? dn : 0, pn: Number.isFinite(pn) && pn > 0 ? pn : 0,
+    med: $('#mMed').value || '', conn: $('#mConn').value || '' };
+  if (!req.dn && !req.pn && !req.med && !req.conn){ err.textContent = s.matchNeed; state.ledger = null; renderResults(); renderLoad(); return; }
+  const flags = {}, counts = { match: 0, no: 0, na: 0 };
+  for (const p of state.products){ const f = ledgerFlag(p, req); flags[p.id] = f; counts[f]++; }
+  state.ledger = { req, flags, counts };
+  out.appendChild(el('div', 'out', s.matchCount(counts.match, counts.no, counts.na)));
+  out.appendChild(el('div', 'count', s.ledHead));
+  const tbl = el('table'), thead = el('thead'), tr = el('tr');
+  for (const h of [s.prod, '']) tr.appendChild(el('th', null, h));
+  thead.appendChild(tr); tbl.appendChild(thead);
+  const tb = el('tbody');
+  for (const p of state.products){
+    const f = flags[p.id]; if (f === 'no') continue;
+    const r = el('tr'); r.appendChild(el('td', null, p.name || p.id));
+    const fd = el('td'); fd.appendChild(el('span', 'ledmark ' + f, f === 'match' ? s.mMatch : s.mNa)); r.appendChild(fd);
+    tb.appendChild(r);
+  }
+  tbl.appendChild(tb); out.appendChild(tbl);
+  dogReact(counts.match ? 'nod' : 'shrug', 1000);
+  renderResults(); renderLoad(); renderMission();
+}
+function renderLedgerSelects(){
+  const s = S();
+  const med = $('#mMed'), conn = $('#mConn');
+  const medOpts = [['', s.medAny], ['water', s.medWater], ['air', s.medAir], ['steam', s.medSteam], ['oil', s.medOil], ['gas', s.medGas]];
+  const connOpts = [['', s.connAny], ['flanged', s.connFlanged], ['threaded', s.connThreaded], ['grooved', s.connGrooved], ['wafer', s.connWafer], ['lug', s.connLug]];
+  const fill = (sel, opts, cur) => { sel.innerHTML = '';
+    for (const [v, l] of opts){ const o = el('option', null, l); o.value = v; sel.appendChild(o); }
+    sel.value = cur || ''; };
+  fill(med, medOpts, state.ledger ? state.ledger.req.med : '');
+  fill(conn, connOpts, state.ledger ? state.ledger.req.conn : '');
+}
+/* ---------- i18n ---------- */
+function applyLang(){
+  const s = S();
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = s.title;
+  $('#hTitle').textContent = s.title;
+  $('#hSlogan').textContent = s.slogan;
+  $('#langBtn').textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+  $('#q').placeholder = s.ph; $('#askBtn').textContent = s.ask; $('#resetBtn').textContent = s.reset;
+  document.querySelectorAll('[data-i18n]').forEach(elm => { const k = elm.dataset.i18n; if (s[k]) elm.textContent = s[k]; });
+  $('#footNote').textContent = s.foot;
+  $('#muteBtn').textContent = state.muted ? '🔇' : '🔊';
+  $('#muteBtn').setAttribute('aria-pressed', String(state.muted));
+  renderShelves(); renderQChips(); renderLedgerSelects();
+  renderResults(); renderCounter(false); renderLoad();
+  if (state.ledger) runLedgerSoft();
+}
+function runLedgerSoft(){ /* re-render ledger output after a language switch, keeping the same request */
+  const req = state.ledger.req;
+  $('#mDN').value = req.dn || ''; $('#mPN').value = req.pn || '';
+  $('#mMed').value = req.med || ''; $('#mConn').value = req.conn || '';
+  runLedger();
+}
+/* ---------- master render ---------- */
+function render(){
+  renderShelves(); renderQChips(); renderLedgerSelects();
+  renderResults(); renderCounter(false); renderLoad();
+}
+/* ---------- action registry (single delegated handler) ---------- */
+const HANDLERS = {
+  'lang': () => { stopAudio(); state.lang = state.lang === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem('doginsp-lang', state.lang); } catch(e){} applyLang(); say(S().welcome); },
+  'mute': () => { state.muted = !state.muted; if (state.muted) stopAudio();
+    try { localStorage.setItem('doginsp-muted', state.muted ? '1' : '0'); } catch(e){}
+    $('#muteBtn').textContent = state.muted ? '🔇' : '🔊';
+    $('#muteBtn').setAttribute('aria-pressed', String(state.muted));
+    toast(state.muted ? S().muteOff : S().muteOn); },
+  'goto': d => { const t = document.getElementById(d.to); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  'dog': () => { setDog('listen', 'point'); say($('#bubble').textContent || S().welcome);
+    setTimeout(() => setDog('idle', 'rest'), 900); },
+  'chip-cat': d => { stopAudio(); state.category = d.cat;
+    renderResults();
+    const list = state.lastList || [];
+    if (list.length){ selectProduct(list[0].id, true); }
+    else { dogReact('shrug', 1100); }
+    if (d.cat !== 'all') say(S().catFound(list.length, famName(d.cat)));
+  },
+  'ask': () => { const q = $('#q').value.trim(); if (q) askQuestion(q); },
+  'chip-q': d => { const p = state.products.find(x => x.id === state.selectedId) ||
+      (state.lastList && state.lastList[0]) || state.products[0];
+    if (p){ state.selectedId = p.id; renderCounter(false); const a = fieldAnswer(p, d.field);
+      const un = a.includes(S().notInDs); dogReact(un ? 'shake' : 'nod', 1000);
+      say((p.name || p.id) + ' — ' + a); } },
+  'suggest': d => { $('#q').value = d.q; state.query = d.q; state.category = 'all'; renderResults();
+    if (state.lastList && state.lastList.length) selectProduct(state.lastList[0].id, true); },
+  'reset-search': () => { stopAudio(); state.query = ''; state.category = 'all'; $('#q').value = ''; renderResults(); say(S().welcome); },
+  'inspect': d => { selectProduct(d.id, true); $('#stageSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  'listen': d => { const p = state.products.find(x => x.id === d.id); if (p) listenProduct(p); },
+  'add-load': d => { const s = S();
+    if (state.load.some(i => i.id === d.id)){ toast(s.added); return; }
+    if (state.load.length >= 3){ toast(s.loadFull); dogReact('shake', 800); return; }
+    state.load.push({ id: d.id, qty: 1 }); renderLoad(); setDog('clipboard', 'hold'); toast(s.added);
+    setTimeout(() => setDog('idle', 'rest'), 600); },
+  'rm-load': d => { state.load = state.load.filter(i => i.id !== d.id); renderLoad(); toast(S().removed); },
+  'qty-plus': d => { const it = state.load.find(i => i.id === d.id); if (it){ it.qty++; renderLoad(); } },
+  'qty-minus': d => { const it = state.load.find(i => i.id === d.id); if (it && it.qty > 1){ it.qty--; renderLoad(); } },
+  'clear-load': () => { state.load = []; renderLoad(); },
+  'copy-specs': async d => { const p = state.products.find(x => x.id === d.id); if (!p) return;
+    const supp = state.supp[p.id];
+    const ok = await copyText((p.name || p.id) + '\n' + (specsText(p) || S().unspecTxt) + (supp ? '\n' + supp : ''));
+    if (ok) toast(S().copied); },
+  'copy-summary': async () => { if (await copyText(loadSummaryText())) toast(S().copied); },
+  'export-csv': () => exportCSV(),
+  'print-sheet': () => window.print(),
+  'use-cbm': d => { const p = state.products.find(x => x.id === d.id); const dims = p && dimsOf(p); if (!dims) return;
+    if (!state.shipOpen){ state.shipOpen = true; $('#shipBody').hidden = false; $('#shipArrow').textContent = '▾'; }
+    $('#cbmL').value = dims.L; $('#cbmW').value = dims.W; $('#cbmH').value = dims.H;
+    $('#cbmUnit').value = 'cm'; $('#secShip').scrollIntoView({ behavior: 'smooth' }); calcCBM(); },
+  'cbm-calc': () => calcCBM(),
+  'dem-calc': () => calcDem(),
+  'match-run': () => runLedger(),
+  'led-clear': () => { state.ledger = null; $('#mDN').value = ''; $('#mPN').value = '';
+    $('#mMed').value = ''; $('#mConn').value = ''; $('#matchOut').innerHTML = ''; $('#matchErr').textContent = '';
+    renderResults(); renderLoad(); renderMission(); },
+  'toggle-ship': (d, elm) => { state.shipOpen = !state.shipOpen;
+    $('#shipBody').hidden = !state.shipOpen;
+    $('#shipArrow').textContent = state.shipOpen ? '▾' : '▸';
+    elm.setAttribute('aria-expanded', String(state.shipOpen)); }
+};
+document.addEventListener('click', e => {
+  const elm = e.target.closest('[data-action]'); if (!elm) return;
+  const fn = HANDLERS[elm.dataset.action]; if (fn) fn(elm.dataset, elm);
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'dogbox' && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); HANDLERS['dog'](); }
+  if (e.target.id === 'q' && e.key === 'Enter'){ const q = e.target.value.trim(); if (q) askQuestion(q); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'cbmUnit'){ if ($('#cbmOut') && !$('#cbmOut').hidden) calcCBM(); return; }
+  if (e.target.classList && e.target.classList.contains('qty')){
+    const item = state.load.find(i => i.id === e.target.dataset.id);
+    const v = parseInt(e.target.value, 10);
+    if (item && Number.isFinite(v) && v >= 1){ item.qty = v; renderLoad(); }
+  }
+});
+let debT = null;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'q') return;
+  clearTimeout(debT);
+  debT = setTimeout(() => { stopAudio(); state.query = e.target.value; renderResults(); }, 130);
+});
+document.addEventListener('focusin', e => { if (e.target.id === 'q') setDog('listen', 'point'); });
+document.addEventListener('focusout', e => { if (e.target.id === 'q') setDog('idle', 'rest'); });
+/* ---------- selftest (?selftest) ---------- */
+function runSelfTest(){
+  if (!/[?&]selftest\b/.test(location.search)) return;
+  if (state.products.length && !state.load.length) state.load.push({ id: state.products[0].id, qty: 1 });
+  render();
+  const lines = ['SELFTEST — dog-inspection GitHub build (THE INSPECTION)'];
+  lines.push('products loaded: ' + state.products.length + ' (unique ids: ' + new Set(state.products.map(p => p.id)).size + ')');
+  let sum = 0; for (const k in MEMBERSHIPS) sum += MEMBERSHIPS[k].length;
+  lines.push('membership sum: ' + sum + ' (expected 116)');
+  let ds = 0; for (const k in LINKS) if (LINKS[k].ds) ds++;
+  lines.push('datasheet links: ' + ds + ' (expected 104)');
+  const seen = new Set(); let fail = 0;
+  document.querySelectorAll('[data-action]').forEach(elm => {
+    const a = elm.dataset.action; if (seen.has(a)) return; seen.add(a);
+    const ok = typeof HANDLERS[a] === 'function'; if (!ok) fail++;
+    lines.push((ok ? 'PASS' : 'FAIL') + '  data-action="' + a + '" handler=' + (ok ? 'yes' : 'MISSING'));
+  });
+  for (const k in HANDLERS) if (!seen.has(k)) lines.push('INFO  registry action not currently in DOM: "' + k + '"');
+  lines.push('actions found: ' + seen.size + ' · failures: ' + fail);
+  const box = $('#selftest'); box.textContent = lines.join('\n'); box.classList.add('on');
+}
+/* ---------- init ---------- */
+(async function init(){
+  $('#muteBtn').textContent = state.muted ? '🔇' : '🔊';
+  $('#muteBtn').setAttribute('aria-pressed', String(state.muted));
+  await loadData();
+  applyLang();
+  if (state.products.length) selectProduct(state.products[0].id, false);
+  say(S().welcome);
+  runSelfTest();
+})();
+</script>
+</body>
+</html>
