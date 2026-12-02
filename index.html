@@ -1,881 +1,391 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>كلب المستودع | VANTEC Warehouse Dog</title>
-<style>
-/* ============ WAREHOUSE DOG — "INSPECTION BOOTH" design (new build, /warehouse-dog/) ============ */
-:root{
-  --paper:#f3eee1; --card:#fffdf6; --ink:#22252a; --char:#26292f; --char2:#33373f;
-  --org:#e8590c; --org-d:#bc4500; --org-soft:#fdeee1;
-  --ok:#2b8a3e; --ok-soft:#e6f4ea; --warn:#b97a00; --warn-soft:#fdf1d7; --na:#868e96; --na-soft:#eef0f2;
-  --line:rgba(34,37,42,.16); --line2:rgba(34,37,42,.32);
-  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.6;
-  background:
-    linear-gradient(rgba(34,37,42,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(34,37,42,.045) 1px,transparent 1px),
-    var(--paper);
-  background-size:26px 26px,26px 26px,auto}
-button{font-family:inherit;cursor:pointer}
-input,select{font-family:inherit}
-a{color:inherit}
-/* ---- top bar ---- */
-header.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;
-  background:var(--card);border-bottom:3px solid var(--char);padding:9px 14px;
-  box-shadow:0 3px 10px rgba(34,37,42,.10)}
-.brandmark{background:var(--char);color:#ffb25e;font-weight:900;letter-spacing:.18em;font-size:14px;
-  padding:7px 12px 6px;border-radius:4px;border-bottom:4px solid var(--org)}
-.ttls{min-width:0}
-.ttls .t{font-weight:800;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ttls .s{font-size:11.5px;color:#6c7278;letter-spacing:.05em}
-.sp{flex:1}
-.pill{background:#fff;border:1.5px solid var(--char);color:var(--char);border-radius:6px;
-  padding:7px 13px;font-size:13px;font-weight:800;min-height:38px;box-shadow:2px 2px 0 var(--char)}
-.pill:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--char)}
-.pill[aria-pressed="true"]{background:var(--org);color:#fff;border-color:var(--org-d);box-shadow:2px 2px 0 var(--org-d)}
-/* ---- mission stepper ---- */
-nav.steps{max-width:1240px;margin:14px auto 0;padding:0 14px;display:flex;gap:0;flex-wrap:wrap}
-.step{flex:1 1 120px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);
-  background:var(--card);border:1.5px solid var(--line2);padding:8px 10px;font-size:12.5px;font-weight:700}
-.step:first-child{border-start-start-radius:10px;border-end-start-radius:10px}
-.step:last-child{border-start-end-radius:10px;border-end-end-radius:10px}
-.step .no{font-family:var(--mono);background:var(--char);color:#fff;border-radius:50%;
-  width:22px;height:22px;display:grid;place-items:center;font-size:12px;flex:none}
-.step.on{border-color:var(--org-d);background:var(--org-soft)}
-.step.on .no{background:var(--org)}
-.step small{display:block;font-weight:600;color:#6c7278;font-size:10.5px;line-height:1.2}
-/* ---- layout ---- */
-.layout{max-width:1240px;margin:0 auto;padding:14px;display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
-.work{min-width:0;display:flex;flex-direction:column;gap:16px}
-/* ---- inspection booth (dog) ---- */
-.booth{position:sticky;top:74px;background:var(--char);border-radius:14px;overflow:hidden;color:#f3ead8;
-  box-shadow:0 14px 30px rgba(34,37,42,.30);border:2px solid #14161a}
-.booth-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;
-  background:var(--char2);border-bottom:1px dashed rgba(243,234,216,.3);
-  font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:#ffb25e}
-.booth-head .dot{width:9px;height:9px;border-radius:50%;background:#51cf66;box-shadow:0 0 8px #51cf66}
-.dogstage{position:relative;padding:10px 10px 0;background:
-  radial-gradient(120% 90% at 50% 0%,#3a3f47 0%,#26292f 62%)}
-.dogbgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
-.dogwrap{position:relative;width:min(78%,250px);margin:0 auto}
-.dogbox{position:relative;width:100%;aspect-ratio:1;transform-origin:50% 88%}
-.dogbox img.pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
-.dogbox img.pose.on{opacity:1}
-.dogfloor{position:relative;height:12px;margin:0 auto 8px;width:64%;
-  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 70%);border-radius:50%}
-.hazard{height:10px;background:repeating-linear-gradient(-45deg,var(--org) 0 12px,#191b1f 12px 24px)}
-/* dog state machine (transforms only) */
-@keyframes wdBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.014)}}
-@keyframes wdNod{0%,100%{transform:rotate(0) translateY(0)}35%,65%{transform:rotate(2.6deg) translateY(4px)}}
-@keyframes wdShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px)}38%{transform:translateX(8px)}58%{transform:translateX(-6px)}78%{transform:translateX(6px)}}
-@keyframes wdShrug{0%,100%{transform:translateY(0) rotate(0)}40%,70%{transform:translateY(-7px) rotate(-2.2deg)}}
-@keyframes wdPlop{0%{transform:translateY(-16px) scale(1.04)}55%{transform:translateY(2px) scale(.99)}100%{transform:translateY(0) scale(1)}}
-@keyframes wdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
-.dogbox{animation:wdBreathe 3.8s ease-in-out infinite}
-#booth[data-state="listen"] .dogbox{animation:none;transform:rotate(-4deg)}
-#booth[data-state="fetch"] .dogbox{animation:wdPlop .55s ease}
-#booth[data-state="nod"] .dogbox{animation:wdNod .8s ease}
-#booth[data-state="shake"] .dogbox{animation:wdShake .6s ease}
-#booth[data-state="shrug"] .dogbox{animation:wdShrug .9s ease}
-#booth[data-state="clipboard"] .dogbox{animation:wdPlop .5s ease}
-#booth[data-state="speaking"] .dogbox{animation:wdBob .5s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){
-  .dogbox{animation:none!important;transition:opacity .3s}
-  html{scroll-behavior:auto}
-}
-/* report slip (speech) */
-.slip{position:relative;background:#fdf6df;color:#26241d;margin:14px;padding:13px 15px 11px;border-radius:3px;
-  font-size:14.5px;line-height:1.8;box-shadow:0 6px 16px rgba(0,0,0,.35);min-height:70px}
-.slip::before{content:"";position:absolute;top:-9px;inset-inline-start:34px;border:9px solid transparent;
-  border-bottom-color:#fdf6df;border-top:0}
-.slip .slip-tag{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--org-d);display:block;margin-bottom:3px}
-.booth-foot{padding:0 14px 14px;font-size:12px;color:#cbbfa5;line-height:1.7}
-/* ---- panels ---- */
-.panel{background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:16px;
-  box-shadow:5px 5px 0 rgba(34,37,42,.08)}
-.panel>h2{font-size:16.5px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-.panel>h2 .en{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--org-d);font-weight:700}
-.askrow{display:flex;gap:9px;margin-top:10px}
-.askrow input{flex:1;background:#fff;border:2px solid var(--char);border-radius:9px;padding:12px 15px;
-  font-size:16px;color:var(--ink);outline:none;min-width:0}
-.askrow input:focus{border-color:var(--org-d);box-shadow:0 0 0 3px rgba(232,89,12,.22)}
-.btn{background:var(--org);color:#fff;border:1.5px solid var(--org-d);border-radius:9px;
-  padding:11px 18px;font-weight:800;font-size:14.5px;box-shadow:2px 2px 0 var(--org-d)}
-.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--org-d)}
-.btn.ghost{background:#fff;color:var(--char);border-color:var(--line2);box-shadow:2px 2px 0 rgba(34,37,42,.25)}
-.btn.small{padding:7px 12px;font-size:13px;border-radius:8px}
-.btn[disabled]{opacity:.55;cursor:default}
-a.btn{text-decoration:none;display:inline-block}
-.lbl{font-size:12px;font-weight:800;letter-spacing:.06em;color:#6c7278;margin-top:13px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
-.chip{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
-.chip.q{background:var(--org-soft);border-color:rgba(188,69,0,.45)}
-.chip:hover{border-color:var(--char)}
-/* category shelf — bin tiles */
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px;margin-top:8px}
-.bin{position:relative;text-align:start;background:#fff;border:1.5px solid var(--line2);border-radius:10px;
-  padding:10px 12px 9px;overflow:hidden}
-.bin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
-  background:repeating-linear-gradient(-45deg,var(--org) 0 9px,#ffd8a8 9px 18px);opacity:0;transition:opacity .2s}
-.bin .bn{font-size:13px;font-weight:800;line-height:1.35;display:block}
-.bin .bc{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--org-d);line-height:1.15}
-.bin[aria-pressed="true"]{background:var(--char);color:#f3ead8;border-color:#14161a}
-.bin[aria-pressed="true"] .bc{color:#ffb25e}
-.bin[aria-pressed="true"]::after{opacity:1}
-.count{font-size:13px;color:#6c7278;margin-top:12px;font-family:var(--mono)}
-/* ---- inspection cards (tags) ---- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:13px;margin-top:12px}
-@keyframes tagIn{from{opacity:0;transform:translateY(10px) rotate(-.4deg)}to{opacity:1;transform:none}}
-.card{position:relative;background:var(--card);border:1.5px solid var(--line2);border-radius:10px;
-  padding:14px;display:flex;flex-direction:column;gap:8px;animation:tagIn .35s ease;
-  box-shadow:3px 3px 0 rgba(34,37,42,.08)}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;border-radius:10px 10px 0 0;
-  background:repeating-linear-gradient(-45deg,var(--org) 0 10px,#ffd8a8 10px 20px)}
-.card .pimg{align-self:center;width:118px;height:118px;object-fit:contain;margin-top:4px}
-.card h3{font-size:15.5px;line-height:1.45;direction:ltr;text-align:start}
-.card .code{font-family:var(--mono);direction:ltr;text-align:start;font-size:11.5px;color:#6c7278;font-weight:700;letter-spacing:.08em}
-.card .fams{display:flex;flex-wrap:wrap;gap:5px}
-.famtag{font-size:11px;font-weight:700;border:1px solid var(--line2);border-radius:4px;padding:0 7px;background:#fff}
-.stamp{position:absolute;top:16px;inset-inline-end:12px;transform:rotate(-7deg);
-  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  border:2.2px solid;border-radius:5px;padding:2px 9px;background:rgba(255,253,246,.88)}
-.stamp.verified{color:var(--ok);border-color:var(--ok)}
-.stamp.partial{color:var(--warn);border-color:var(--warn)}
-.stamp.unspec{color:var(--na);border-color:var(--na)}
-.card .specs{font-size:14px;line-height:1.85;white-space:pre-wrap}
-.card .supp{font-size:13.5px;line-height:1.85;background:#fbf5e6;border:1.5px dashed rgba(188,69,0,.4);
-  border-radius:8px;padding:8px 10px;white-space:pre-wrap}
-.card .prov{font-size:12px;color:#6c7278}
-.card .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
-.empty{border:2px dashed var(--line2);border-radius:12px;padding:24px;text-align:center;color:#6c7278;margin-top:12px;background:#fff}
-/* ---- clipboard / load list ---- */
-.clipboard{border-top:12px solid var(--char);position:relative}
-.clipboard::before{content:"";position:absolute;top:-19px;left:50%;transform:translateX(-50%);
-  width:110px;height:20px;background:#4a4f57;border-radius:6px;border:1.5px solid #14161a}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
-th{background:#f6efe0;font-family:var(--mono);font-size:12px;letter-spacing:.05em}
-td input.qty{width:64px;padding:5px 8px;border:1.5px solid var(--line2);border-radius:7px;font-size:14px}
-.actsrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
-/* ---- shipment tools ---- */
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:13px;margin-top:6px}
-.tool{border:1.5px solid var(--line);border-radius:10px;padding:13px;background:#fffef9}
-.tool h3{font-size:14.5px;margin-bottom:9px}
-.tool h3 .tag{font-family:var(--mono);font-size:10.5px;color:var(--org-d);letter-spacing:.14em;display:block}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}
-.formgrid label{font-size:12.5px;font-weight:700;display:flex;flex-direction:column;gap:4px}
-.formgrid input,.formgrid select{padding:9px 10px;border:1.5px solid var(--line2);border-radius:8px;font-size:15px;background:#fff}
-.result{background:#fbf5e6;border:1.5px solid rgba(188,69,0,.35);border-radius:9px;padding:10px 13px;margin-top:10px;font-size:14.5px;line-height:1.9}
-.formula{font-size:12px;color:#6c7278;direction:ltr;text-align:start;font-family:var(--mono);margin-top:8px}
-.err{color:#b3261e;font-size:13px;font-weight:700;min-height:20px}
-.flag{font-weight:800;font-size:12.5px;border-radius:5px;padding:1px 9px;border:1.5px solid}
-.flag.match{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
-.flag.no{background:#fbe3e1;color:#b3261e;border-color:#b3261e}
-.flag.na{background:var(--na-soft);color:#5c6656;border-color:var(--na)}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(8px);z-index:60;
-  background:rgba(28,30,36,.95);color:#f3ead8;font-size:13.5px;padding:9px 18px;border-radius:8px;
-  border:1.5px solid var(--org);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
-  max-width:min(92vw,480px);text-align:center;line-height:1.6}
-#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-#selftest{display:none;background:#101418;color:#c8f7c5;border-radius:10px;padding:14px;
-  font-family:var(--mono);font-size:12.5px;line-height:1.7;white-space:pre-wrap;direction:ltr;text-align:left}
-#selftest.on{display:block}
-.foot{font-size:12px;color:#6c7278;text-align:center;line-height:1.9;padding:2px 8px}
-@media (max-width:900px){
-  .layout{grid-template-columns:1fr}
-  .booth{position:static}
-  .dogwrap{width:min(56vw,220px)}
-  .grid{grid-template-columns:1fr}
-  .step small{display:none}
-}
-@media print{
-  body *{visibility:hidden}
-  #printSheet,#printSheet *{visibility:visible}
-  #printSheet{position:absolute;inset:0;display:block!important}
-}
-#printSheet{display:none}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amir Amin — The Manifest</title>
+<meta name="description" content="Amir Amin — author of Zaman al-Abeed, logistics operations coordinator, creator of LuCeRo and MR. L. One man, four cargoes.">
+<meta name="build" content="v10.9.1">
+<meta property="og:title" content="Amir Amin — The Manifest">
+<meta property="og:description" content="One man, four cargoes: Author · Operator · Creator · Companion.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amiramin60.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070D1A'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23C9A227' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Alexandria:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets.css?v=1091">
+<link rel="stylesheet" href="styles.css?v=1091">
 </head>
 <body>
-<header class="topbar">
-  <span class="brandmark">VANTEC</span>
-  <div class="ttls">
-    <div class="t" id="hTitle">كلب المستودع — مفتش منتجات فانتك</div>
-    <div class="s">WAREHOUSE DOG · INSPECTION BOOTH</div>
+
+<div id="preloader" aria-hidden="true">
+  <div class="pre-word" id="preWord">HELLO</div>
+  <div class="pre-sub">AMIR AMIN — MANIFEST Nº 001</div>
+</div>
+
+<div id="progress" aria-hidden="true"></div>
+
+<header id="topbar">
+  <a class="brand" href="#top">AMIR AMIN <span class="brand-no">MANIFEST Nº 001</span></a>
+  <a class="m-jump" href="#index" data-i18n="nav_index">Index</a>
+  <nav class="mainnav" aria-label="Sections">
+    <a href="#index" data-i18n="nav_index">Index</a>
+    <a href="#author" data-i18n="nav_author">Author</a>
+    <a href="#operator" data-i18n="nav_operator">Operator</a>
+    <a href="#creator" data-i18n="nav_creator">Creator</a>
+    <a href="#companion" data-i18n="nav_companion">Companion</a>
+    <a href="#desk" data-i18n="nav_desk">The Desk</a>
+    <a href="#contact" class="nav-cta" data-i18n="nav_contact">Sign for it</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="on">EN</button>
+    <button type="button" data-lang="es">ES</button>
+    <button type="button" data-lang="ar">عربي</button>
   </div>
-  <span class="sp"></span>
-  <button class="pill" id="muteBtn" data-action="mute" aria-pressed="false">🔊</button>
-  <button class="pill" id="langBtn" data-action="lang">EN</button>
 </header>
 
-<nav class="steps" id="stepsBar" aria-label="Inspection mission">
-  <a class="step on" data-step="1" href="#findPanel"><span class="no">1</span><span><span data-i18n="st1">ابحث</span><small>Find it</small></span></a>
-  <a class="step" data-step="2" href="#resultsAnchor"><span class="no">2</span><span><span data-i18n="st2">افحص</span><small>Inspect it</small></span></a>
-  <a class="step" data-step="3" href="#matchTool"><span class="no">3</span><span><span data-i18n="st3">تحقق</span><small>Verify it</small></span></a>
-  <a class="step" data-step="4" href="#loadPanel"><span class="no">4</span><span><span data-i18n="st4">قارن</span><small>Compare it</small></span></a>
-  <a class="step" data-step="5" href="#shipPanel"><span class="no">5</span><span><span data-i18n="st5">احسب</span><small>Calculate it</small></span></a>
-</nav>
+<main id="top">
 
-<main class="layout">
-  <aside class="booth" id="booth" data-state="idle">
-    <div class="booth-head"><span>INSPECTION BOOTH</span><span class="dot" aria-hidden="true"></span></div>
-    <div class="dogstage">
-      <img class="dogbgimg" id="dogBg" alt="" hidden>
-      <div class="dogwrap">
-        <div class="dogbox" id="dogbox">
-          <img class="pose" data-pose="rest" alt="">
-          <img class="pose" data-pose="clap" alt="">
-          <img class="pose" data-pose="like" alt="">
-          <img class="pose" data-pose="point" alt="">
-          <img class="pose" data-pose="hold" alt="">
+  <section class="hero">
+    <p class="mono-label reveal" data-i18n="hero_file">FILE 001 — CAIRO, EGYPT</p>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1 class="hero-name">
+          <span class="line-mask"><span class="line">AMIR</span></span>
+          <span class="line-mask"><span class="line outline">AMIN</span></span>
+        </h1>
+        <p class="hero-role"><span id="roleRotator" aria-hidden="true">Author of Zaman al-Abeed</span></p>
+        <div class="hero-ctas reveal">
+          <a class="cta-link" href="#author"><span data-i18n="hero_cta_novel">Read the novel</span> ↓</a>
+          <a class="cta-link" href="cv.pdf"><span data-i18n="hero_cta_cv">Download the CV</span> ↓</a>
         </div>
-        <div class="dogfloor"></div>
+      </div>
+      <figure class="hero-portrait reveal">
+        <div class="portrait-frame"><div class="portrait-img" role="img" aria-label="Portrait of Amir Amin"></div></div>
+        <figcaption class="mono-cap" data-i18n="portrait_cap">AMIR AMIN — CAIRO · PORTRAIT, MMXXVI</figcaption>
+      </figure>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+    <div class="now-row reveal">
+      <span class="now-tag" data-i18n="now_label">NOW</span>
+      <span class="now-clock" id="cairoClock">CAIRO --:--:--</span>
+      <span class="now-sep">·</span>
+      <span class="now-filing" data-i18n="now_filing">LATEST FILING — MR. L, EPISODIO 3 «LA ESPADA AZUL», PUBLISHED 30 NOV 2026</span>
+    </div>
+  </section>
+
+  <section id="index" class="chapter">
+    <p class="mono-label reveal" data-i18n="index_label">THE INDEX</p>
+    <h2 class="chapter-title reveal" data-i18n="index_title">Four cargoes. One signature.</h2>
+    <div class="index-rows">
+      <a class="idx-row reveal" href="#author" data-plate="author">
+        <span class="idx-no">01</span>
+        <span class="idx-main"><span class="idx-name" data-i18n="idx_author_t">The Author</span>
+        <span class="idx-desc" data-i18n="idx_author_d">Zaman al-Abeed — an Arabic dark-fantasy novel. Dar El-Reda, 2025.</span></span>
+        <span class="idx-action"><span data-i18n="idx_author_a">READ</span> →</span>
+      </a>
+      <a class="idx-row reveal" href="#operator" data-plate="operator">
+        <span class="idx-no">02</span>
+        <span class="idx-main"><span class="idx-name" data-i18n="idx_operator_t">The Operator</span>
+        <span class="idx-desc" data-i18n="idx_operator_d">Logistics operations at Unival — port to warehouse, documents in order.</span></span>
+        <span class="idx-action"><span data-i18n="idx_operator_a">THE RECORD</span> →</span>
+      </a>
+      <a class="idx-row reveal" href="#creator" data-plate="creator">
+        <span class="idx-no">03</span>
+        <span class="idx-main"><span class="idx-name" data-i18n="idx_creator_t">The Creator</span>
+        <span class="idx-desc" data-i18n="idx_creator_d">LuCeRo and MR. L — the countries of the world, and a novel in Spanish.</span></span>
+        <span class="idx-action"><span data-i18n="idx_creator_a">WATCH</span> →</span>
+      </a>
+      <a class="idx-row reveal" href="#companion" data-plate="companion">
+        <span class="idx-no">04</span>
+        <span class="idx-main"><span class="idx-name" data-i18n="idx_companion_t">The Companion</span>
+        <span class="idx-desc" data-i18n="idx_companion_d">Years with dogs — an Arabic care guide, written from daily practice.</span></span>
+        <span class="idx-action"><span data-i18n="idx_companion_a">THE LOG</span> →</span>
+      </a>
+    </div>
+    <div id="platePreview" aria-hidden="true"></div>
+    <div class="filings reveal">
+      <p class="mono-label small" data-i18n="filings_label">LATEST FILINGS</p>
+      <ul id="filingsList" class="filings-list"></ul>
+    </div>
+  </section>
+
+  <section id="author" class="chapter paper">
+    <p class="mono-label reveal" data-i18n="author_label">CARGO 01 — AUTHOR</p>
+    <h2 class="chapter-title reveal" data-i18n="author_title">Zaman al-Abeed</h2>
+    <p class="mono-meta reveal" data-i18n="author_meta">ARABIC DARK FANTASY · DAR EL-REDA · 2025 · ±200 PAGES · DEDICATED TO MY PARENTS</p>
+    <div class="author-grid">
+      <figure class="cover reveal"><div class="cover-img" role="img" aria-label="Zaman al-Abeed — cover banner"></div></figure>
+      <div class="author-body">
+        <p class="lead reveal" data-i18n="author_syn">Som and his family flee the king's soldiers after a confrontation in the market — and in the boy's eyes a small light burns that no one can explain, and no one knows where it will lead him. An Arabic dark-fantasy novel about flight, family, and a destiny that refuses to stay buried.</p>
+        <div class="excerpt reveal">
+          <p class="mono-label small" data-i18n="teaser_label">FROM THE FIRST PAGE — A GLIMPSE, NOTHING MORE</p>
+          <blockquote id="teaserText"></blockquote>
+          <p class="excerpt-note" data-i18n="teaser_note">The opening lines of the printed novel. The rest is in the book — order it through the novel's Facebook Page.</p>
+        </div>
+        <div class="excerpt reveal">
+          <p class="mono-label small" data-i18n="excerpt_label">FROM THE SPANISH EDITION — MR. L, EPISODIO 3</p>
+          <blockquote id="excerptText">Se sentaron bajo un árbol enorme, de raíces colgantes como los brazos de una madre que protege a sus hijos. La noche era oscura, pero en los ojos de Som brillaba una luz pequeña que nadie supo de dónde venía ni adónde lo llevaría.</blockquote>
+          <p class="excerpt-note" data-i18n="excerpt_note">Original Spanish, as published. English and Arabic are translations of the same passage.</p>
+        </div>
+        <div class="ledger reveal">
+          <p class="mono-label small" data-i18n="ledger_label">THE RECORD — DATED, AS FILED</p>
+          <ul>
+            <li data-i18n="led1">2025 — The novel is published by Dar El-Reda, Cairo.</li>
+            <li class="led-isbn">ISBN 978-633-8404-06-2 · LEGAL DEPOSIT 20756/2025</li>
+            <li data-i18n="led2">30 NOV 2026 — MR. L, Episodio 3 «La Espada Azul», is published: the novel in Spanish, episode by episode.</li>
+            <li data-i18n="led3">IN PRODUCTION — Illustrated children's books, prepared for Amazon KDP.</li>
+            <li data-i18n="led4">IN DEVELOPMENT — A manga adaptation of the novel.</li>
+          </ul>
+        </div>
+        <div class="mrl-wrap reveal">
+          <h3 class="mrl-head" data-i18n="mrl_block_t">THE NOVEL IN SPANISH — MR. L</h3>
+          <article class="channel reveal">
+          <h3 class="chan-name">MR. L <span class="chan-handle">@MR.L1993</span></h3>
+          <p data-i18n="mrl_d">Zaman al-Abeed in Spanish — the novel retold as video episodes, for the Spanish-speaking world.</p>
+          <div class="video-facade" data-video="IBsDVRSCCn0" role="button" tabindex="0" aria-label="Play video">
+            <img src="https://i.ytimg.com/vi/IBsDVRSCCn0/hqdefault.jpg" alt="" loading="lazy">
+            <span class="play-btn" aria-hidden="true">▶</span>
+            <span class="video-title" id="mrlTitle">La Era de los Esclavos — Episodio 3: La Espada Azul</span>
+          </div>
+          <a class="cta-link dark" href="https://youtube.com/@MR.L1993" target="_blank" rel="noopener"><span data-i18n="visit_channel">Visit the channel</span> →</a>
+          <div class="eps">
+            <p class="mono-label small" data-i18n="eps_label">THE EPISODES — IN ORDER</p>
+            <ul id="epsList" class="eps-list"></ul>
+          </div>
+      </article>
+        </div>
+        <div class="link-row reveal">
+          <a class="cta-link dark" href="https://facebook.com/61583413870864" target="_blank" rel="noopener"><span data-i18n="author_fb">Follow the novel on Facebook</span> →</a>
+          <a class="cta-link dark" href="https://youtube.com/@MR.L1993" target="_blank" rel="noopener"><span data-i18n="author_mrl">Watch MR. L on YouTube</span> →</a>
+        </div>
       </div>
     </div>
-    <div class="hazard"></div>
-    <div class="slip"><span class="slip-tag">INSPECTOR'S REPORT</span><span id="bubble"></span></div>
-    <div class="booth-foot" id="boothFoot"></div>
-  </aside>
+  </section>
 
-  <div class="work">
-    <section class="panel" id="findPanel">
-      <h2><span data-i18n="findT">ابحث وافحص</span> <span class="en">FIND · INSPECT · VERIFY</span></h2>
-      <div class="askrow">
-        <input id="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="search">
-        <button class="btn" data-action="ask" id="askBtn">اسأل</button>
-      </div>
-      <div class="lbl" data-i18n="qAbout">اسأل الكلب عن المنتج المحدد:</div>
-      <div class="chips" id="qChips"></div>
-      <div class="lbl" data-i18n="shelfT">رف الفئات — اختر فئة للتصفية:</div>
-      <div class="shelf" id="catShelf"></div>
-      <div class="count" id="countLine"></div>
-      <span id="resultsAnchor"></span>
-      <div class="grid" id="results"></div>
-      <div class="empty" id="emptyState" hidden>
-        <div id="emptyTxt"></div>
-        <div class="chips" id="suggChips" style="justify-content:center"></div>
-        <div style="margin-top:10px"><button class="btn ghost small" data-action="reset-search" id="resetBtn">إعادة تعيين</button></div>
-      </div>
-    </section>
-
-    <section class="panel clipboard" id="loadPanel">
-      <h2><span data-i18n="loadT">قائمة الحمولة (مقارنة حتى ٣ منتجات)</span> <span class="en">LOAD LIST</span></h2>
-      <div id="loadBody" style="margin-top:10px"></div>
-      <div class="actsrow">
-        <button class="btn small" data-action="export-csv" data-i18n="csv">تصدير CSV</button>
-        <button class="btn ghost small" data-action="copy-summary" data-i18n="copySum">نسخ الملخص</button>
-        <button class="btn ghost small" data-action="print-sheet" data-i18n="print">طباعة القائمة</button>
-        <button class="btn ghost small" data-action="clear-load" data-i18n="clear">مسح الكل</button>
-      </div>
-    </section>
-
-    <section class="panel" id="shipPanel">
-      <h2><span data-i18n="shipT">الشحنة: حاسبة الحجم والغرامات ومطابقة المتطلبات</span> <span class="en">SHIPMENT DESK</span></h2>
-      <div class="tools">
-        <div class="tool">
-          <h3><span class="tag">TOOL 01 · CBM</span><span data-i18n="cbmT">حاسبة الحجم CBM والوزن الحجمي</span></h3>
-          <div class="formgrid">
-            <label><span data-i18n="len">الطول</span><input id="cbmL" type="number" step="any" min="0"></label>
-            <label><span data-i18n="wid">العرض</span><input id="cbmW" type="number" step="any" min="0"></label>
-            <label><span data-i18n="hei">الارتفاع</span><input id="cbmH" type="number" step="any" min="0"></label>
-            <label><span data-i18n="qty">العدد</span><input id="cbmQ" type="number" step="1" min="0" value="1"></label>
-            <label><span data-i18n="unit">الوحدة</span>
-              <select id="cbmUnit"><option value="cm">cm سم</option><option value="m">m متر</option></select></label>
-          </div>
-          <div style="margin-top:10px"><button class="btn small" data-action="cbm-calc" data-i18n="calc">احسب</button></div>
-          <div class="err" id="cbmErr"></div>
-          <div class="result" id="cbmOut" hidden></div>
-          <div class="formula">CBM = L × W × H (m³) · Volumetric weight (kg) = volume (cm³) ÷ 6000</div>
+  <section id="operator" class="chapter">
+    <p class="mono-label reveal" data-i18n="operator_label">CARGO 02 — OPERATOR</p>
+    <h2 class="chapter-title reveal" data-i18n="operator_title">Port to warehouse. Paper in order.</h2>
+    <div class="op-grid">
+      <div>
+        <p class="lead reveal" data-i18n="operator_intro">Logistics Operations Coordinator at Unival. Day to day: track cargo from port to warehouse, coordinate the warehouse, suppliers and the finance team, verify purchasing and shipping documents — bills of lading included — work customs on Nafeza, and negotiate down demurrage and container detention fees. A law degree from Ain Shams University taught me to read contracts closely and be exact with paperwork.</p>
+        <div class="wb-tools reveal">
+          <input id="trackInput" class="track-input" type="search" data-i18n-ph="track_ph" placeholder="Track this career — type a year, a company, a role…" aria-label="Filter the career table">
         </div>
-
-        <div class="tool">
-          <h3><span class="tag">TOOL 02 · DEMURRAGE</span><span data-i18n="demT">حاسبة غرامات التأخير Demurrage</span></h3>
-          <div class="formgrid">
-            <label><span data-i18n="freeD">أيام السماح</span><input id="demFree" type="number" step="1" min="0"></label>
-            <label><span data-i18n="portD">الأيام في الميناء</span><input id="demPort" type="number" step="1" min="0"></label>
-            <label><span data-i18n="rate">سعر اليوم</span><input id="demRate" type="number" step="any" min="0"></label>
-            <label><span data-i18n="conts">عدد الحاويات</span><input id="demCont" type="number" step="1" min="0" value="1"></label>
-          </div>
-          <div style="margin-top:10px"><button class="btn small" data-action="dem-calc" data-i18n="calc">احسب</button></div>
-          <div class="err" id="demErr"></div>
-          <div class="result" id="demOut" hidden></div>
-          <div class="formula">Chargeable days = max(0, days at port − free days) · Total = chargeable days × daily rate × containers</div>
+        <div class="waybill reveal">
+          <table>
+            <thead><tr>
+              <th data-i18n="wb_from">POSTING</th><th data-i18n="wb_role">DUTIES</th><th data-i18n="wb_years">YEARS</th><th data-i18n="wb_status">STATUS</th>
+            </tr></thead>
+            <tbody>
+              <tr><td class="wb-org">VODAFONE</td><td data-i18n="wb1r">Customer Service Consultant</td><td class="wb-yrs">2017–2020</td><td class="wb-st" data-i18n="st_delivered">DELIVERED</td></tr>
+              <tr><td class="wb-org">EDARA · VILLETTE</td><td data-i18n="wb2r">Engineering Department Administration</td><td class="wb-yrs">2022–2023</td><td class="wb-st" data-i18n="st_delivered">DELIVERED</td></tr>
+              <tr><td class="wb-org">EDARA · EDNC</td><td data-i18n="wb3r">Assistant Project Manager · Office Coordinator</td><td class="wb-yrs">2023–2024</td><td class="wb-st" data-i18n="st_delivered">DELIVERED</td></tr>
+              <tr><td class="wb-org">UNIVAL</td><td data-i18n="wb4r">Operations &amp; Delivery Coordinator</td><td class="wb-yrs">2024–2025</td><td class="wb-st" data-i18n="st_delivered">DELIVERED</td></tr>
+              <tr class="current"><td class="wb-org">UNIVAL</td><td data-i18n="wb5r">Logistics Operations Coordinator</td><td class="wb-yrs">2025–</td><td class="wb-st gold" data-i18n="st_inpost">IN POST</td></tr>
+            </tbody>
+          </table>
         </div>
-
-        <div class="tool" id="matchTool">
-          <h3><span class="tag">TOOL 03 · MATCH</span><span data-i18n="matchT">مطابقة المتطلبات Requirements Match</span></h3>
-          <div class="formgrid">
-            <label><span>DN</span><input id="mDN" type="number" step="1" min="0" placeholder="100"></label>
-            <label><span>PN</span><input id="mPN" type="number" step="1" min="0" placeholder="16"></label>
+        <p class="mono-label small reveal" data-i18n="chips_label">INSTRUMENTS OF THE TRADE</p>
+        <div class="chips reveal">
+          <span>Odoo ERP</span><span>Salesforce CRM</span><span>Advanced Excel</span><span>Nafeza</span><span>Bills of Lading</span><span>Demurrage Negotiation</span><span>Supplier &amp; Finance Reporting</span>
+        </div>
+        <div class="link-row reveal">
+          <a class="cta-link" href="cv.pdf"><span data-i18n="operator_cv">Download the CV (PDF)</span> ↓</a>
+          <a class="cta-link" href="https://www.linkedin.com/in/amir-amin-1054862b3" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <p class="mono-label small reveal" data-i18n="tools_label">DESK TOOLS — WORK THEM YOURSELF</p>
+        <div class="tools reveal">
+          <div class="tool">
+            <h3 class="tool-t" data-i18n="dm_title">Demurrage counter</h3>
+            <div class="tool-grid">
+              <label><span data-i18n="dm_date">Discharge date</span><input id="dmDate" type="date"></label>
+              <label><span data-i18n="dm_free">Free days</span><input id="dmFree" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label><span data-i18n="dm_rate">Rate / day (per container)</span><input id="dmRate" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="dm_boxes">Containers</span><input id="dmBoxes" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+            </div>
+            <p class="tool-out" id="dmOut" data-i18n="dm_wait">Enter the discharge date, free days and rate.</p>
+            <p class="tool-note" data-i18n="dm_note">Estimate only — free time and tariffs vary by carrier and port.</p>
           </div>
-          <div style="margin-top:10px"><button class="btn small" data-action="match-run" data-i18n="matchRun">طابِق</button></div>
-          <div class="err" id="matchErr"></div>
-          <div id="matchOut" style="margin-top:10px"></div>
+          <div class="tool">
+            <h3 class="tool-t" data-i18n="cb_title">CBM &amp; chargeable weight</h3>
+            <div class="tool-grid">
+              <label><span data-i18n="cb_l">Length (cm)</span><input id="cbL" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="cb_w">Width (cm)</span><input id="cbW" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="cb_h">Height (cm)</span><input id="cbH" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="cb_pcs">Cartons</span><input id="cbPcs" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+              <label><span data-i18n="cb_gross">Total gross (kg)</span><input id="cbGross" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label><span data-i18n="cb_div">Divisor</span><input id="cbDiv" type="number" min="1" step="1" value="6000" inputmode="numeric"></label>
+            </div>
+            <p class="tool-out" id="cbOut" data-i18n="cb_wait">Enter the carton size, count and gross weight.</p>
+            <p class="tool-note" data-i18n="cb_note">Air-freight estimate — 6000 is the IATA standard divisor; couriers often use 5000.</p>
+          </div>
+        </div>
+        <p class="mono-label small reveal" data-i18n="wlk_label">PORT TO WAREHOUSE — FIVE STAMPS</p>
+        <div class="stamps reveal">
+          <div class="stamp"><span class="stamp-n">01</span><h3 data-i18n="s1t">File before arrival</h3><p data-i18n="s1d">The ACID number is requested on Nafeza and the documents are prepared before the vessel berths.</p></div>
+          <div class="stamp"><span class="stamp-n">02</span><h3 data-i18n="s2t">Check every document</h3><p data-i18n="s2d">Bill of lading, commercial invoice, packing list and certificate of origin — verified line by line.</p></div>
+          <div class="stamp"><span class="stamp-n">03</span><h3 data-i18n="s3t">Clear customs</h3><p data-i18n="s3d">The declaration is filed, inspection attended if ordered, and duties settled.</p></div>
+          <div class="stamp"><span class="stamp-n">04</span><h3 data-i18n="s4t">Watch the free days</h3><p data-i18n="s4d">Demurrage and detention clocks start at discharge — negotiate before the free time runs out.</p></div>
+          <div class="stamp"><span class="stamp-n">05</span><h3 data-i18n="s5t">Release and deliver</h3><p data-i18n="s5d">Gate release, transport to the warehouse, and the goods checked against the packing list on arrival.</p></div>
         </div>
       </div>
-    </section>
+      <figure class="plate reveal"><div class="plate-img plate-operator" role="img" aria-label="A container port at night"></div></figure>
+    </div>
+  </section>
 
-    <div id="selftest"></div>
-    <div class="foot" id="footNote"></div>
-  </div>
+  <section id="creator" class="chapter">
+    <p class="mono-label reveal" data-i18n="creator_label">CARGO 03 — CREATOR</p>
+    <h2 class="chapter-title reveal" data-i18n="creator_title">Two channels. Two audiences.</h2>
+    <figure class="plate wide reveal"><div class="plate-img plate-creator" role="img" aria-label="A creator's desk at night"></div></figure>
+    <div class="channels one">
+      <article class="channel reveal">
+        <h3 class="chan-name">LuCeRo <span class="chan-handle">@lucero6832</span></h3>
+        <p data-i18n="lucero_d">Countries and curiosities of the world — researched, narrated and edited, in Arabic. New videos are filed here as they land.</p>
+        <div class="video-facade" data-video="E3PZZSnCsSg" role="button" tabindex="0" aria-label="Play video">
+          <img src="https://i.ytimg.com/vi/E3PZZSnCsSg/hqdefault.jpg" alt="" loading="lazy">
+          <span class="play-btn" aria-hidden="true">▶</span>
+          <span class="video-title" id="luceroTitle">The Iberian Lynx — Back from the Edge of Extinction</span>
+        </div>
+        <a class="cta-link" href="https://youtube.com/@lucero6832" target="_blank" rel="noopener"><span data-i18n="visit_channel">Visit the channel</span> →</a>
+        <div class="atlas">
+          <p class="mono-label small" data-i18n="atlas_label">THE ATLAS — WHERE LUCERO HAS BEEN</p>
+          <div id="atlasList"></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="companion" class="chapter">
+    <p class="mono-label reveal" data-i18n="companion_label">CARGO 04 — COMPANION</p>
+    <h2 class="chapter-title reveal" data-i18n="companion_title">The care log.</h2>
+    <div class="op-grid">
+      <figure class="plate reveal"><div class="plate-img plate-companion" role="img" aria-label="A Saluki resting beside a book under lamplight"></div></figure>
+      <div>
+        <p class="lead reveal" data-i18n="companion_intro">Six years of raising and caring for dogs — feeding, training and everyday life — written up in Arabic as a practical, source-based guide. No costumes, no shortcuts: what daily practice teaches.</p>
+        <div class="log-entry reveal">
+          <p class="mono-cap">30 NOV 2026 — ENTRY 001</p>
+          <h3 data-i18n="log1_t">House-training a puppy, step by step</h3>
+          <p data-i18n="log1_d">The first guide on the blog — a complete, corrected routine, with the warning signs that mean: see a vet.</p>
+        </div>
+        <div class="kennel reveal" id="kennelNote" hidden>
+          <p class="mono-cap" data-i18n="kennel_label">AFTER-HOURS — THE KENNEL NOTE</p>
+          <p class="kennel-text" id="kennelText"></p>
+        </div>
+        <div class="pup reveal">
+          <p class="mono-label small" data-i18n="pup_label">THE PUPPY CHECKLIST — FROM ENTRY 001</p>
+          <div id="pupList" class="pup-list"></div>
+          <p class="pup-vet" data-i18n="pup_vet"></p>
+        </div>
+        <div class="products reveal">
+          <p class="mono-label small" data-i18n="prod_label">THE PRODUCTS — VANTEC, PRESENTED BY THE DOG</p>
+          <p class="prod-d" data-i18n="prod_d">Step into the 3D warehouse: Amir's Assistant presents the full VANTEC industrial range — 105 products — and answers questions about every single one, specs included.</p>
+          <div class="prod-chips"><span class="prod-chip">General Valves</span><span class="prod-chip">Grooved Fittings</span><span class="prod-chip">Gate Valves</span><span class="prod-chip">Check Valves</span><span class="prod-chip">Butterfly Valves</span><span class="prod-chip">Ball Valves</span><span class="prod-chip">Expansion Joints</span><span class="prod-chip">Strainers &amp; Air Valves</span></div>
+          <a class="cta-link" href="https://amiramin60.github.io/dog3d/" target="_blank" rel="noopener"><span data-i18n="prod_cta">Enter the 3D warehouse</span> →</a>
+        </div>
+        <div class="link-row reveal">
+          <a class="cta-link" href="https://dalil-kelab.blogspot.com/2026/11/blog-post.html" target="_blank" rel="noopener"><span data-i18n="log_blog">Read the Dog Care Guide (Arabic)</span> →</a>
+          <a class="cta-link" href="https://amiramin60.github.io/dog3d/" target="_blank" rel="noopener"><span data-i18n="log_3d">The 3D Dog — an interactive experiment</span> →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="desk" class="chapter">
+    <p class="mono-label reveal" data-i18n="desk_label">THE DESK</p>
+    <h2 class="chapter-title reveal" data-i18n="desk_title">Prepared answers.</h2>
+    <p class="lead narrow reveal" data-i18n="desk_note">No live chat and no guessing. Tap a question — the answer is the one Amir approved, word for word.</p>
+    <div class="desk-filters reveal" id="deskFilters">
+      <button type="button" data-world="all" class="on" data-i18n="desk_all">All</button>
+      <button type="button" data-world="author" data-i18n="idx_author_t">The Author</button>
+      <button type="button" data-world="operator" data-i18n="idx_operator_t">The Operator</button>
+      <button type="button" data-world="creator" data-i18n="idx_creator_t">The Creator</button>
+      <button type="button" data-world="companion" data-i18n="idx_companion_t">The Companion</button>
+      <button type="button" data-world="contact" data-i18n="nav_contact">Sign for it</button>
+      <button type="button" id="voiceToggle" class="voice-on" aria-pressed="true">VOICE ON</button>
+    </div>
+    <div class="desk-grid reveal">
+      <div class="desk-questions" id="deskQuestions"></div>
+      <div class="desk-answer" id="deskAnswer" aria-live="polite"><p class="desk-placeholder">—</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="chapter">
+    <p class="mono-label reveal" data-i18n="contact_label">FINAL ENTRY — CONTACT</p>
+    <h2 class="chapter-title reveal" data-i18n="contact_title">Sign for it.</h2>
+    <p class="lead narrow reveal" data-i18n="contact_intro">The Travelling Post: write below, choose a category, and your message travels — by air or by sea — straight into Amir's Gmail. Or simply write to the address under the form.</p>
+    <form id="tpForm" class="tp-form reveal">
+      <label><span data-i18n="tp_name">Your name</span>
+        <input type="text" id="tpName" autocomplete="name" required>
+      </label>
+      <label><span data-i18n="tp_email">Your email (so Amir can reply)</span>
+        <input type="email" id="tpEmail" autocomplete="email">
+      </label>
+      <label class="full"><span data-i18n="tp_cat">Category</span>
+        <select id="tpCat">
+          <option value="novel" data-i18n="tp_c1">About the novel</option>
+          <option value="logistics" data-i18n="tp_c2">Logistics work</option>
+          <option value="videos" data-i18n="tp_c3">Videos &amp; content</option>
+          <option value="dogs" data-i18n="tp_c4">Dog care</option>
+          <option value="other" data-i18n="tp_c5">Something else</option>
+        </select>
+      </label>
+      <label class="full"><span data-i18n="tp_msg">Your message</span>
+        <textarea id="tpMsg" rows="5" required></textarea>
+      </label>
+      <div class="tp-actions full">
+        <button type="submit" class="tp-send"><span data-i18n="tp_send">Send the parcel</span> →</button>
+        <span class="tp-status" id="tpStatus"></span>
+      </div>
+      <svg id="tpRoute" viewBox="0 0 600 60" aria-hidden="true" preserveAspectRatio="none">
+        <path id="tpPath" d="M10,45 C150,5 300,55 450,20 C520,8 570,25 592,30" fill="none" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <circle id="tpDot" r="4" fill="#C9A227" cx="10" cy="45"/>
+      </svg>
+    </form>
+  </section>
+
 </main>
-<div id="toast" role="status"></div>
-<div id="printSheet"></div>
+<noscript><p style="text-align:center;padding:14px;font-family:monospace;font-size:.85rem">This manifest's Desk, Guide and language switch need JavaScript — the cargo list above still reads fine without it.</p></noscript>
 
-<script>
-'use strict';
-const V = '?v=1';
-/* Voice clips arrive later (Instinct's Arabic narrator). Map phrase keys / product ids
-   to relative paths under audio/. Empty string = not delivered yet → honest "being prepared" state. */
-const AUDIO_MANIFEST = {
-  phrases: { greeting:'', found:'', notfound:'', notspecified:'', compare:'', calc:'' },
-  products: {}
-};
-/* Family keys + labels only — the counters are COMPUTED at runtime from MEMBERSHIPS. */
-const FAMILIES = [
-  ['all','الكل','All'], ['general','محابس عامة','General Valves'],
-  ['grooved','وصلات مخددة','Grooved Fittings'], ['gate','محابس بوابة','Gate Valves'],
-  ['check','محابس عدم رجوع','Check Valves'], ['butterfly','محابس فراشة','Butterfly Valves'],
-  ['ball','محابس كرة','Ball Valves'], ['expansion','وصلات تمدد','Expansion Joints'],
-  ['strainers','مصافي','Strainers'], ['air','محابس هواء','Air Valves']
-];
-const STR = {
-ar:{ title:'كلب المستودع — مفتش منتجات فانتك', ph:'اسألني عن منتج… (مثال: VA1120 أو محبس بوابة)', ask:'اسأل',
-  findT:'ابحث وافحص', loadT:'قائمة الحمولة (مقارنة حتى ٣ منتجات)', shipT:'الشحنة: حاسبة الحجم والغرامات ومطابقة المتطلبات',
-  cbmT:'حاسبة الحجم CBM والوزن الحجمي', demT:'حاسبة غرامات التأخير Demurrage', matchT:'مطابقة المتطلبات Requirements Match',
-  len:'الطول', wid:'العرض', hei:'الارتفاع', qty:'العدد', unit:'الوحدة', calc:'احسب',
-  freeD:'أيام السماح', portD:'الأيام في الميناء', rate:'سعر اليوم', conts:'عدد الحاويات', matchRun:'طابِق',
-  csv:'تصدير CSV', copySum:'نسخ الملخص', print:'طباعة القائمة', clear:'مسح الكل', reset:'إعادة تعيين',
-  st1:'ابحث', st2:'افحص', st3:'تحقق', st4:'قارن', st5:'احسب',
-  qAbout:'اسأل الكلب عن المنتج المحدد:', shelfT:'رف الفئات — اختر فئة للتصفية:',
-  welcome:'أهلاً بك! أنا كلب المستودع، مفتش منتجات فانتك. ابحث بالاسم أو الكود، وافحص أي منتج: المواصفات كما هي في الداتاشيت بالضبط، ولو مش مذكورة هقولك بصراحة.',
-  showing:(a,b)=>'ظاهر '+a+' من '+b+' منتج', verified:'موثّق', partial:'جزئي', unspec:'غير مذكور',
-  unspecTxt:'غير مذكور في الداتاشيت', suppT:'من ملحق الداتاشيت', srcDs:'المصدر: داتاشيت فانتك الرسمي', srcPage:'صفحة المنتج على موقع فانتك',
-  listen:'استمع', addLoad:'أضف لقائمة الحمولة', copySpecs:'نسخ المواصفات', dsBtn:'الداتاشيت', pageBtn:'صفحة المنتج',
-  voicePrep:'الصوت بيُجهَّز — كليبات المعلق العربي في الطريق', voicePrepBtn:'الصوت بيُجهَّز',
-  copied:'اتنسخ', loadFull:'قائمة الحمولة كاملة (٣ منتجات) — شيل منتج الأول', added:'اتضاف لقائمة الحمولة',
-  removed:'اتشال', loadEmpty:'قائمة الحمولة فاضية — أضف منتجات من بطاقات الفحص.', prod:'المنتج', remove:'إزالة',
-  noRes:'ملقيتش منتجات مطابقة. جرّب كود تاني أو اسم أعم، أو اختار من الاقتراحات:', found:(n)=>'لقيت '+n+' منتج. افحص البطاقات تحت.',
-  notSpecNod:'فيه منتجات مواصفاتها مش مذكورة كاملة في الداتاشيت — هتلاقيها متعلمة بصراحة.',
-  kbMiss:'المعلومة دي مش موجودة في معرفتي الموثقة. اسألني عن منتج بالاسم أو الكود.',
-  qPressure:'الضغط؟', qSize:'المقاسات؟', qMat:'الخامة؟', qConn:'التوصيل؟',
-  ansFor:(f,v)=>f+': '+v, notInDs:'مش مذكور في الداتاشيت لهذا المنتج',
-  cbmRes:(a,b,c)=>'حجم القطعة: '+a+' م³ · الحجم الكلي: '+b+' م³ · الوزن الحجمي الكلي: '+c+' كجم',
-  demRes:(a,b)=>'الأيام المحسوبة: '+a+' · إجمالي الغرامة: '+b, badNum:'من فضلك ادخل أرقام صحيحة (صفر أو أكبر).',
-  matchNeed:'ادخل DN أو PN على الأقل.', mMatch:'مطابق', mNo:'لا يطابق', mNa:'غير مذكور',
-  matchHead:(dn,pn)=>'نتائج المطابقة'+(dn?' DN'+dn:'')+(pn?' PN'+pn:'')+' — تُعرض المنتجات المطابقة أو غير المذكورة فقط عند الحاجة؛ القائمة الكاملة في تقرير المطابقة:',
-  matchCount:(a,b,c)=>'مطابق: '+a+' · لا يطابق: '+b+' · غير مذكور: '+c,
-  foot:'المواصفات من داتاشيتات فانتك الرسمية كما هي منشورة — ما لا يرد فيها يظهر كـ«غير مذكور» ولا يُستنتج. ١٠٥ منتج · ١١٦ عضوية فئات.',
-  muteOn:'الصوت شغال', muteOff:'الصوت مكتوم', useCbm:'استخدم في CBM', sumTitle:'قائمة الحمولة — فانتك',
-  specLbl:'المواصفات', greetClip:'', stop:'إيقاف' },
-en:{ title:'Warehouse Dog — VANTEC Product Inspector', ph:'Ask about a product… (e.g. VA1120 or gate valve)', ask:'Ask',
-  findT:'Find & Inspect', loadT:'Load List (compare up to 3)', shipT:'Shipment: CBM, Demurrage & Requirements Match',
-  cbmT:'CBM & Volumetric Weight Calculator', demT:'Demurrage Calculator', matchT:'Requirements Match',
-  len:'Length', wid:'Width', hei:'Height', qty:'Quantity', unit:'Unit', calc:'Calculate',
-  freeD:'Free days', portD:'Days at port', rate:'Daily rate', conts:'Containers', matchRun:'Match',
-  csv:'Export CSV', copySum:'Copy summary', print:'Print sheet', clear:'Clear all', reset:'Reset',
-  st1:'Find', st2:'Inspect', st3:'Verify', st4:'Compare', st5:'Calculate',
-  qAbout:'Ask the dog about the selected product:', shelfT:'Category shelf — pick a family to filter:',
-  welcome:"Hello! I'm the Warehouse Dog, VANTEC's product inspector. Search by name or code and inspect any product: specs exactly as printed in the datasheet — and if something isn't specified, I'll tell you honestly.",
-  showing:(a,b)=>'Showing '+a+' of '+b+' products', verified:'Verified', partial:'Partial', unspec:'Not specified',
-  unspecTxt:'Not specified in the datasheet', suppT:'From the datasheet supplement', srcDs:'Source: official VANTEC datasheet', srcPage:'Product page on vantecindust.co.uk',
-  listen:'Listen', addLoad:'Add to Load List', copySpecs:'Copy specs', dsBtn:'Datasheet', pageBtn:'Product page',
-  voicePrep:'Voice is being prepared — the Arabic narrator clips are on their way', voicePrepBtn:'Voice being prepared',
-  copied:'Copied', loadFull:'Load List is full (3 products) — remove one first', added:'Added to Load List',
-  removed:'Removed', loadEmpty:'Load List is empty — add products from the inspection cards.', prod:'Product', remove:'Remove',
-  noRes:'No matching products. Try another code or a broader name, or pick a suggestion:', found:(n)=>'Found '+n+' product(s). Inspect the cards below.',
-  notSpecNod:"Some products' specs are not fully specified in the datasheet — they are honestly flagged.",
-  kbMiss:"That isn't in my verified knowledge. Ask me about a product by name or code.",
-  qPressure:'Pressure?', qSize:'Size range?', qMat:'Material?', qConn:'Connection?',
-  ansFor:(f,v)=>f+': '+v, notInDs:'Not specified in the datasheet for this product',
-  cbmRes:(a,b,c)=>'Per piece: '+a+' m³ · Total volume: '+b+' m³ · Total volumetric weight: '+c+' kg',
-  demRes:(a,b)=>'Chargeable days: '+a+' · Total demurrage: '+b, badNum:'Please enter valid numbers (zero or more).',
-  matchNeed:'Enter at least DN or PN.', mMatch:'Match', mNo:'No match', mNa:'Not specified',
-  matchHead:(dn,pn)=>'Match results'+(dn?' DN'+dn:'')+(pn?' PN'+pn:'')+':',
-  matchCount:(a,b,c)=>'Match: '+a+' · No match: '+b+' · Not specified: '+c,
-  foot:'Specs come from the official VANTEC datasheets as published — anything absent appears as "Not specified" and is never inferred. 105 products · 116 category memberships.',
-  muteOn:'Sound on', muteOff:'Muted', useCbm:'Use in CBM', sumTitle:'Load List — VANTEC',
-  specLbl:'Specifications', greetClip:'', stop:'Stop' }
-};
-const state = { lang:'ar', query:'', category:'all', products:[], index:[], supp:{}, kbText:'', selectedId:null,
-  load:[], muted:false, audio:null, audioKey:null, askField:null };
-try { if (localStorage.getItem('wdog-muted')==='1') state.muted = true;
-      const lg = localStorage.getItem('wdog-lang'); if (lg==='ar'||lg==='en') state.lang = lg; } catch(e){}
-const $ = s => document.querySelector(s);
-const S = () => STR[state.lang];
-/* ---------- normalization (spec-exact) ---------- */
-function norm(s){
-  s = String(s == null ? '' : s);
-  s = s.replace(/[\u064B-\u0652\u0670]/g,'')           // tashkeel
-       .replace(/\u0640/g,'')                            // tatweel
-       .replace(/[\u0622\u0623\u0625\u0671]/g,'\u0627')  // آ أ إ ٱ -> ا
-       .replace(/\u0629/g,'\u0647')                      // ة -> ه
-       .replace(/\u0649/g,'\u064A')                      // ى -> ي
-       .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0)-0x660))
-       .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0)-0x6F0));
-  return s.toLowerCase();
-}
-const squash = s => norm(s).replace(/[-\s]+/g,'');
-function toks(s){ return norm(s).split(/[^a-z0-9\u0600-\u06FF]+/).filter(Boolean); }
-let toastT = null;
-function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on');
-  clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('on'), 3200); }
-function setDog(stateName, pose){
-  $('#booth').dataset.state = stateName;
-  if (pose){ document.querySelectorAll('.dogbox img.pose').forEach(im =>
-    im.classList.toggle('on', im.dataset.pose === pose)); }
-}
-function say(t){ $('#bubble').textContent = t; }
-function fmt(n){ return Math.round(n*1000)/1000; }
-function setStep(n){ document.querySelectorAll('#stepsBar .step').forEach(a =>
-  a.classList.toggle('on', a.dataset.step === String(n))); }
-const MEMBERSHIPS = {"p01":[],"p02":[],"p03":[],"p04":[],"p05":[],"p06":["general"],"p07":["general"],"p08":[],"p09":["general"],"p10":[],"p11":["general"],"x01":[],"x02":[],"x03":["check","general"],"x04":["general","strainers"],"x05":["gate","general"],"x06":[],"x07":[],"x08":[],"x09":[],"x10":[],"x11":[],"x12":[],"x13":[],"x14":[],"x15":[],"x16":[],"x17":[],"x18":["gate","general"],"x19":["expansion"],"x20":["expansion"],"x21":["check","general"],"x22":["ball","general"],"x23":["ball","general"],"x24":["ball","general"],"x25":["ball","general"],"x26":["gate","general"],"x27":[],"x28":[],"x29":[],"x30":[],"x31":["air"],"x32":[],"x33":["air"],"x34":["air"],"x35":["air"],"x36":["gate","general"],"x37":["grooved"],"x38":["grooved"],"x39":["grooved"],"x40":["grooved"],"x41":["grooved"],"x42":["grooved"],"x43":["grooved"],"x44":["grooved"],"x45":["grooved"],"x46":["grooved"],"x47":["grooved"],"x48":["grooved"],"x49":["grooved"],"x50":["grooved"],"x51":["grooved"],"x52":["grooved"],"x53":["grooved"],"x54":["grooved"],"x55":["grooved"],"x56":["grooved"],"x57":["grooved"],"x58":["grooved"],"x59":["general"],"x60":["general"],"x61":["butterfly","general"],"x62":["butterfly","general"],"x63":["general"],"x64":["general"],"x65":["check","general"],"x66":["general","strainers"],"x67":["general","strainers"],"x68":["general","strainers"],"x69":["gate","general"],"x70":["gate","general"],"x71":["gate","general"],"x72":["gate","general"],"x73":["gate","general"],"x74":["gate","general"],"x75":["gate","general"],"x76":["gate","general"],"x77":["gate","general"],"x78":["gate","general"],"x79":["check","general"],"x80":["check","general"],"x81":["check","general"],"x82":["check","general"],"x83":["check","general"],"x84":["check","general"],"x85":["butterfly","general"],"x86":["butterfly","general"],"x87":["butterfly","general"],"x88":["butterfly","general"],"x89":["ball","general"],"x90":["general"],"x91":["general"],"x92":[],"x93":["expansion"],"x94":["expansion"]};
-const LINKS = {"p01":{"page":"https://vantecindust.co.uk/product/foot-valve-pn16-va1120/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/11/Foot-Valve-.pdf"},"p02":{"page":"https://vantecindust.co.uk/product/glass-industrial-thermometer-fig-tbg1/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/Glass-Industrial-Thermometer-TBG1.pdf"},"p03":{"page":"https://vantecindust.co.uk/product/stainless-steel-pressure-gauge-fig-nsb/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/Stainless-Steel-Case-Pressure-Gauge-NSB.pdf"},"p04":{"page":"https://vantecindust.co.uk/product/test-point-va6300/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/Test-Point-VA6300.pdf"},"p05":{"page":"https://vantecindust.co.uk/product/chrome-plated-brass-angle-isolation-valve-va202/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA202_compressed.pdf"},"p06":{"page":"https://vantecindust.co.uk/product/flap-valve-va5218/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-24.pdf"},"p07":{"page":"https://vantecindust.co.uk/product/electric-actuator-va2700/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/06/actuator-gate3.pdf"},"p08":{"page":"https://vantecindust.co.uk/product/dzr-brass-hose-bib-cock-with-hose-union-va502d/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA502D-DZR-Brass-Hose-Bib-Cock-with-Hose-Union.pdf"},"p09":{"page":"https://vantecindust.co.uk/product/ddj10-dismantling-joint/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/11/DDJI10-.pdf"},"p10":{"page":"https://vantecindust.co.uk/product/water-hammer-arrestor-vawh1/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAWH1-Water-Hammer-Arrestor.pdf"},"p11":{"page":"https://vantecindust.co.uk/product/extension-spindle-fixed-length-va08/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/ilovepdf_merged.pdf"},"x01":{"page":"https://vantecindust.co.uk/product/float-ball-valve-brass-dzr-brass-va098/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA098-2.pdf"},"x02":{"page":"https://vantecindust.co.uk/product/vam85/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAM85-1.pdf"},"x03":{"page":"https://vantecindust.co.uk/product/brass-swing-c-heck-valve-pn16-vac830/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAC830-Compressed.pdf"},"x04":{"page":"https://vantecindust.co.uk/product/brass-y-strainer-pn20-vas608/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA5608.pdf"},"x05":{"page":"https://vantecindust.co.uk/product/brass-gate-valve-pn16-non-rising-stem-vag402b/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/NEW-product-2B-.pdf"},"x06":{"page":"https://vantecindust.co.uk/product/gba05-series-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/GBA05-SERIES-ACTUATOR.pdf"},"x07":{"page":"https://vantecindust.co.uk/product/aug09a-series-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/AUG09A-SERIES-ACTUATOR.pdf"},"x08":{"page":"https://vantecindust.co.uk/product/vaug09-flanged-pressure-independent-control-valve-picv/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAUG09-.pdf"},"x09":{"page":"https://vantecindust.co.uk/product/va93-series-pressure-independent-control-valve-picv/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA93.pdf"},"x10":{"page":"https://vantecindust.co.uk/product/va813-series-complete-fcu-hook-up-kit-with-picv/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA813VL-VA813L-VA813H.pdf"},"x11":{"page":"https://vantecindust.co.uk/product/va813c-fcu-hook-up-kit-dzr-pn25/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA813C-Compressed.pdf"},"x12":{"page":"https://vantecindust.co.uk/product/vaof5-thermoelectric-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAOF5.pdf"},"x13":{"page":"https://vantecindust.co.uk/product/vaof6-thermoelectric-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAOF6-.pdf"},"x14":{"page":"https://vantecindust.co.uk/product/va194p4-proportional-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA194P4.pdf"},"x15":{"page":"https://vantecindust.co.uk/product/va194dt5-smart-delta-t-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA194DT5.pdf"},"x16":{"page":"https://vantecindust.co.uk/product/va192o3-floating-on-off-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA192O3.pdf"},"x17":{"page":"https://vantecindust.co.uk/product/va194p4fs-proportional-fail-safe-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA194P4FS.pdf"},"x18":{"page":"https://vantecindust.co.uk/product/brass-gate-valve-pn16-non-rising-stem-vag403b/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAG403B.pdf"},"x19":{"page":"https://vantecindust.co.uk/product/double-sphere-union-type-rubber-expansion-joint-va8701/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Expansion-Joints-2.0-2.pdf"},"x20":{"page":"https://vantecindust.co.uk/product/single-sphere-rubber-expansion-joint-va8101/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA8101_Single_Sphere_Rubber_Expansion_Joint.pdf"},"x21":{"page":"https://vantecindust.co.uk/product/wafer-double-door-check-valve-va6584/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/FIG.-VA6584.pdf"},"x22":{"page":"https://vantecindust.co.uk/product/dzr-brass-ball-valve-pn25-vab-516/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/DZR-Brass-Ball-Valve-PN25-Fig-VAB516.pdf"},"x23":{"page":"https://vantecindust.co.uk/product/bronze-long-neck-ball-valve-pn40-va229f/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Long-Neck-Ball-Valve-PN40-Fig-VA229F.pdf"},"x24":{"page":"https://vantecindust.co.uk/product/brass-ball-valve-pn25-vab-509/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Brass-Ball-Valve-PN25-Fig-VAB509.pdf"},"x25":{"page":"https://vantecindust.co.uk/product/bronze-two-piece-full-port-ball-valve-pn40-vab-501/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Two-Piece-Full-Port-Ball-Valve-PN40-Fig-VAB501.pdf"},"x26":{"page":"https://vantecindust.co.uk/product/metal-seated-gate-valve-pn16-outside-screw-yoke-rising-stem-va3195/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA3195-Metal-Seated-Gate-Valve-PN16-OSY-Rising-Stem.pdf"},"x27":{"page":"https://vantecindust.co.uk/product/dzr-pressure-reducing-valve-pn25-va1072/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA1072_DZR_Pressure_Reducing_Valve_PN25.pdf"},"x28":{"page":"https://vantecindust.co.uk/product/remote-float-control-valve-va100x/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA100X_Remote_Float_Control_Valve.pdf"},"x29":{"page":"https://vantecindust.co.uk/product/soft-sealing-ball-float-valve-va610/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-23.pdf"},"x30":{"page":"https://vantecindust.co.uk/product/triple-duty-valve-pn16-va1118/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-22-2.pdf"},"x31":{"page":"https://vantecindust.co.uk/product/suction-diffuser-pn16-va7103/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-18.pdf"},"x32":{"page":"https://vantecindust.co.uk/product/pressure-reducing-valve-va720/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.pdf"},"x33":{"page":"https://vantecindust.co.uk/product/double-orifice-air-relief-valve-va910/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-20.pdf"},"x34":{"page":"https://vantecindust.co.uk/product/single-orifice-air-relief-valve-va909/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-19.pdf"},"x35":{"page":"https://vantecindust.co.uk/product/dzr-air-vent-pn16-va705/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/DZR-Air-Vent-PN16-VA705.pdf"},"x36":{"page":"https://vantecindust.co.uk/product/nrs-resilient-seated-gate-valve-pn16-electric-actuator-va3243e/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA3243E-NRS-Resilient-Seated-Gate-Valve-PN16-Electric-Actuator.pdf"},"x37":{"page":"https://vantecindust.co.uk/product/u-bolt-mechanical-tee-vat09u/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_20.pdf"},"x38":{"page":"https://vantecindust.co.uk/product/threaded-reducing-tee-vat07s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_34-2.pdf"},"x39":{"page":"https://vantecindust.co.uk/product/threaded-eccentric-reducer-vat18s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_43.pdf"},"x40":{"page":"https://vantecindust.co.uk/product/threaded-concentric-reducer-vat11s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_39-1.pdf"},"x41":{"page":"https://vantecindust.co.uk/product/split-flange-vat13/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_44.pdf"},"x42":{"page":"https://vantecindust.co.uk/product/rigid-coupling-vat01/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_15.pdf"},"x43":{"page":"https://vantecindust.co.uk/product/mechanical-tee-threaded-vat09s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_22.pdf"},"x44":{"page":"https://vantecindust.co.uk/product/mechanical-tee-grooved-vat09/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_24.pdf"},"x45":{"page":"https://vantecindust.co.uk/product/grooved-tee-vat05/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_32.pdf"},"x46":{"page":"https://vantecindust.co.uk/product/grooved-reducing-tee-vat07/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_35.pdf"},"x47":{"page":"https://vantecindust.co.uk/product/grooved-elbow-90-vat03/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_28.pdf"},"x48":{"page":"https://vantecindust.co.uk/product/grooved-elbow-45-vat04/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_31.pdf"},"x49":{"page":"https://vantecindust.co.uk/product/grooved-elbow-22-5-vat15/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/09/VA-catalog_31.pdf"},"x50":{"page":"https://vantecindust.co.uk/product/grooved-elbow-11-25-vat16/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_30-2.pdf"},"x51":{"page":"https://vantecindust.co.uk/product/grooved-eccentric-reducer-vat18s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_43.pdf"},"x52":{"page":"https://vantecindust.co.uk/product/grooved-concentric-reducer-vat11/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_37.pdf"},"x53":{"page":"https://vantecindust.co.uk/product/flexible-coupling-vat02/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_14.pdf"},"x54":{"page":"https://vantecindust.co.uk/product/equal-cross-vat10/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/09/VA-catalog_29.pdf"},"x55":{"page":"https://vantecindust.co.uk/product/cap-with-eccentric-hole-vat21/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_46.pdf"},"x56":{"page":"https://vantecindust.co.uk/product/cap-with-concentric-hole-vat20/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_47.pdf"},"x57":{"page":"https://vantecindust.co.uk/product/cap-vat06/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/09/VA-catalog_30.pdf"},"x58":{"page":"https://vantecindust.co.uk/product/adaptor-flange-vat08/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_45.pdf"},"x59":{"page":"https://vantecindust.co.uk/product/stainless-steel-mete-ring-station-va2000/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Acessories-2.0-5.pdf"},"x60":{"page":"https://vantecindust.co.uk/product/butterfly-double-regulating-valve-pn16-va260/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA260-Butterfly-Double-Regulating-Valve-PN16.pdf"},"x61":{"page":"https://vantecindust.co.uk/product/double-eccentric-butterfly-valve-pn16-va2109/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2109.pdf"},"x62":{"page":"https://vantecindust.co.uk/product/lug-type-butterfly-valve-pn16-gear-operated-va2504g/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-9.pdf"},"x63":{"page":"https://vantecindust.co.uk/product/ductile-iron-globe-valve-pn16-val412/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-29.pdf"},"x64":{"page":"https://vantecindust.co.uk/product/bronze-globe-valve-pn20-val-609/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAL609-Bronze-Globe-Valve-PN20.pdf"},"x65":{"page":"https://vantecindust.co.uk/product/silent-check-valve-pn16-va5106/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-15.pdf"},"x66":{"page":"https://vantecindust.co.uk/product/bronze-y-type-strainer-pn20-vas602/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Y-Type-Strainer-PN20-Fig-VAS602.pdf"},"x67":{"page":"https://vantecindust.co.uk/product/dzr-brass-y-type-strainer-pn20-vas-609/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Copper-Alloy-2.0-21.pdf"},"x68":{"page":"https://vantecindust.co.uk/product/ductile-iron-y-typ-e-strainer-pn16-varv4/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-17.pdf"},"x69":{"page":"https://vantecindust.co.uk/product/resilient-seated-gate-valve-pn25-non-rising-stem-nrs-va3353/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Iron-2.0-4-Compressed.pdf"},"x70":{"page":"https://vantecindust.co.uk/product/metal-seated-gate-valve-pn16-non-rising-stem-va3552/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA3552-Metal-Seated-Gate-Valve-PN16.pdf"},"x71":{"page":"https://vantecindust.co.uk/product/resilient-gate-valve-pn16-outside-screw-yoke-va3194/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Iron-2.0-6-Compressed.pdf"},"x72":{"page":"https://vantecindust.co.uk/product/resilient-seated-gate-valve-pn16-non-rising-stem-va3243/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Iron-2.0-2-Compressed.pdf"},"x73":{"page":"https://vantecindust.co.uk/product/bronze-lockshield-gate-valve-pn20-non-rising-stem-vag402l/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/ALL-Copper-Alloy-2.0-7-compressed.pdf"},"x74":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-rising-stem-pn20-var-403/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAR403.pdf"},"x75":{"page":"https://vantecindust.co.uk/product/dzr-brass-gate-valve-pn20-non-rising-stem-vag402d/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAG402D_DZR_Brass_Gate_Valve_PN20.pdf"},"x76":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-pn25-non-rising-stem-vag404/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAG404_Bronze_Gate_Valve_PN25_Copy.pdf"},"x77":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-pn16-non-rising-stem-vag402/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAG402-Bronze-Gate-Valve-PN16.pdf"},"x78":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-pn20-non-rising-stem-vag403/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Gate-Valve-PN20-VAG403.pdf"},"x79":{"page":"https://vantecindust.co.uk/product/ductile-iron-swing-check-valve-pn16-va5108/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA51-10-1.pdf"},"x80":{"page":"https://vantecindust.co.uk/product/ductile-iron-swing-check-valve-pn16-fig-vah4x/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/01/WRAS-Vantec-Industria-CHECK-VALVE-1.pdf"},"x81":{"page":"https://vantecindust.co.uk/product/bronze-swing-check-valve-pn20-vac703/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/ALL-Copper-Alloy-2.0-9.pdf"},"x82":{"page":"https://vantecindust.co.uk/product/brass-check-valve-pn20-vac715/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/NEW-product-10B.pdf"},"x83":{"page":"https://vantecindust.co.uk/product/bronze-y-type-check-valve-pn20-vac708/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Copper-Alloy-2.0-14.pdf"},"x84":{"page":"https://vantecindust.co.uk/product/dzr-brass-swing-check-valve-pn20-vac717/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAC717-DZR-Brass-Swing-Check-Valve-PN20.pdf"},"x85":{"page":"https://vantecindust.co.uk/product/center-line-butter-y-valve-va2107/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2107-Center-Line-Butterfly-Valve.pdf"},"x86":{"page":"https://vantecindust.co.uk/product/double-eccentric-butterfly-valve-pn16-va210/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-11.pdf"},"x87":{"page":"https://vantecindust.co.uk/product/wafer-butter-y-valve-pn16-va2302-va2302g/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2302-VA2302G-Wafer-Butterfly-Valve-PN16-1.pdf"},"x88":{"page":"https://vantecindust.co.uk/product/lug-type-butterfly-valve-pn16-va2504/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2504-LUG-Type-Butterfly-Valve-PN16.pdf"},"x89":{"page":"https://vantecindust.co.uk/product/ductile-iron-flanged-ball-valve-pn16-va-4102/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-16.pdf"},"x90":{"page":"https://vantecindust.co.uk/product/va0108-fixed-orofice-double-regulating-valve-pn25/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Double-Regulating-Valve-PN25-Fixed-Orifice-VA0108.pdf"},"x91":{"page":"https://vantecindust.co.uk/product/variable-orifice-double-regulating-valve-va1209/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-21.pdf"},"x92":{"page":"https://vantecindust.co.uk/product/fan-coil-hoses-dielectric-va352/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Hoses_Optimized.pdf"},"x93":{"page":"https://vantecindust.co.uk/product/stainless-steel-expansion-joints/","ds":""},"x94":{"page":"https://vantecindust.co.uk/product/double-sphere-rubber-expansion-joint-va8102/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Expansion-Joints-2.0-3.pdf"}};
-/* ---------- data loading ---------- */
-async function getJSON(f){ try { const r = await fetch(f+V); return r.ok ? await r.json() : null; } catch(e){ return null; } }
-async function loadData(){
-  const [kb, kbx, imgs, a1, a2, a3, bg] = await Promise.all([
-    getJSON('kb.json'), getJSON('kb-ext.json'), getJSON('kb-products-1.json'),
-    getJSON('art1.json'), getJSON('art2.json'), getJSON('art3.json'), getJSON('bg.json')]);
-  const prods = [];
-  if (kb && kb.products) prods.push(...kb.products);
-  if (kbx && kbx.products) prods.push(...kbx.products);
-  state.products = prods;
-  state.kbText = ((kb && kb.text) || '') + '\n' + ((kbx && kbx.text) || '');
-  parseSupp(state.kbText);
-  if (imgs) for (const p of prods) if (imgs[p.id]) p._img = imgs[p.id];
-  buildIndex();
-  const ART = Object.assign({}, a1, a2, a3);
-  document.querySelectorAll('.dogbox img.pose').forEach(im => {
-    const k = im.dataset.pose; if (ART[k]) im.src = 'data:image/webp;base64,' + ART[k]; });
-  if (bg && bg.bg){ const bgi = $('#dogBg'); bgi.src = 'data:image/webp;base64,' + bg.bg; bgi.hidden = false; }
-  setDog('idle','rest');
-}
-function parseSupp(text){ /* per-product datasheet supplement lines: "...(x12): specs..." */
-  state.supp = {};
-  for (const line of String(text).split('\n')){
-    const m = line.match(/\((p\d+|x\d+)\)\s*[:：]\s*(.+)$/);
-    if (m) state.supp[m[1]] = (state.supp[m[1]] ? state.supp[m[1]] + '\n' : '') + m[2].trim();
-  }
-}
-function buildIndex(){
-  state.index = state.products.map(p => {
-    const intro = (p.intro || '') + ' ' + (p.intro_en || '');
-    const supp = state.supp[p.id] || '';
-    return { p, nName: norm(p.name), nKw: norm((p.keywords || []).join(' ')),
-      nIntro: norm(intro), nSupp: norm(supp), sq: squash(p.name) + ' ' + squash((p.keywords || []).join(' ')),
-      text: intro + '\n' + supp };
-  });
-}
-/* ---------- spec status: 3-state from field completeness ---------- */
-const SPEC_RE = /(DN\s*\d|PN\s*\d|\d+(?:\.\d+)?\s*(?:bar|بار|°C|درجة|mm|مم|inch|بوصة|متر|kg|كجم))/gi;
-function specSignals(txt){ const m = String(txt || '').match(SPEC_RE); return m ? m.length : 0; }
-function statusOf(p){
-  const txt = (p.intro || '') + ' ' + (state.supp[p.id] || '');
-  const sig = specSignals(txt);
-  if (sig >= 3 && txt.trim().length >= 150) return 'verified';
-  if (sig >= 1 || txt.trim().length >= 120) return 'partial';
-  return 'unspec';
-}
-/* ---------- search ---------- */
-function searchProducts(q, cat){
-  const nq = norm(q).trim(), sq = squash(q);
-  const qt = toks(q).filter(t => t.length >= 2);
-  const out = [];
-  for (const e of state.index){
-    if (cat !== 'all' && !(MEMBERSHIPS[e.p.id] || []).includes(cat)) continue;
-    if (!nq){ out.push({ p: e.p, score: 1 }); continue; }
-    let score = 0;
-    if (sq && e.sq.includes(sq)) score += 50;                     // partial code/name match
-    for (const t of qt){
-      if (e.nName.includes(t)) score += 8;
-      if (e.nKw.includes(t)) score += 6;
-      if (e.nIntro.includes(t)) score += 2;
-      if (e.nSupp.includes(t)) score += 2;
-    }
-    if (score > 0) out.push({ p: e.p, score });
-  }
-  out.sort((a,b) => b.score - a.score);
-  return out.map(x => x.p);
-}
-/* ---------- voice ---------- */
-function stopAudio(){ if (state.audio){ try { state.audio.pause(); } catch(e){} state.audio = null; }
-  state.audioKey = null; if ($('#booth').dataset.state === 'speaking') setDog('idle'); }
-function playClip(path, key){
-  stopAudio();
-  if (state.muted){ toast(S().muteOff); return; }
-  const a = new Audio(path); state.audio = a; state.audioKey = key || path;
-  a.addEventListener('playing', () => setDog('speaking'));
-  a.addEventListener('ended', () => { if (state.audio === a){ state.audio = null; setDog('idle'); } });
-  a.addEventListener('error', () => { if (state.audio === a){ state.audio = null; setDog('idle'); toast(S().voicePrep); } });
-  a.play().catch(() => { toast(S().voicePrep); });
-}
-function listenProduct(p){
-  const path = AUDIO_MANIFEST.products[p.id];
-  if (path){ playClip(path, p.id); }
-  else { setDog('shake'); setTimeout(() => setDog('idle'), 650); toast(S().voicePrep); }
-}
-/* ---------- cards ---------- */
-function el(tag, cls, text){ const d = document.createElement(tag); if (cls) d.className = cls;
-  if (text != null) d.textContent = text; return d; }
-function btn(action, label, cls, extra){
-  const b = el('button', cls || 'btn ghost small', label); b.dataset.action = action;
-  if (extra) for (const k in extra) b.dataset[k] = extra[k]; return b; }
-function specsText(p){ return state.lang === 'ar' ? (p.intro || p.intro_en || '') : (p.intro_en || p.intro || ''); }
-function famLabel(key){ const f = FAMILIES.find(x => x[0] === key); return f ? (state.lang === 'ar' ? f[1] : f[2]) : key; }
-function renderCard(p){
-  const s = S(), card = el('div', 'card');
-  const st = statusOf(p);
-  card.appendChild(el('span', 'stamp ' + st, s[st === 'verified' ? 'verified' : st === 'partial' ? 'partial' : 'unspec']));
-  if (p._img){ const im = el('img', 'pimg'); im.src = p._img.startsWith('data:') ? p._img : 'data:image/webp;base64,' + p._img;
-    im.alt = p.name || ''; card.appendChild(im); }
-  card.appendChild(el('h3', null, p.name || p.id));
-  card.appendChild(el('div', 'code', 'ITEM · ' + p.id.toUpperCase()));
-  const fams = MEMBERSHIPS[p.id] || [];
-  if (fams.length){ const fr = el('div', 'fams');
-    for (const f of fams) fr.appendChild(el('span', 'famtag', famLabel(f)));
-    card.appendChild(fr); }
-  const specs = specsText(p);
-  card.appendChild(el('div', 'specs', specs || s.unspecTxt));
-  const supp = state.supp[p.id];
-  if (supp){ const d = el('div', 'supp'); d.appendChild(el('strong', null, s.suppT + ': '));
-    d.appendChild(document.createTextNode(supp)); card.appendChild(d); }
-  const L = LINKS[p.id] || {};
-  card.appendChild(el('div', 'prov', L.ds ? s.srcDs : s.srcPage));
-  const acts = el('div', 'acts');
-  const hasClip = !!AUDIO_MANIFEST.products[p.id];
-  acts.appendChild(btn('listen', '🔊 ' + (hasClip ? s.listen : s.voicePrepBtn), 'btn small', { id: p.id }));
-  acts.appendChild(btn('add-load', '📋 ' + s.addLoad, 'btn ghost small', { id: p.id }));
-  acts.appendChild(btn('copy-specs', '⧉ ' + s.copySpecs, 'btn ghost small', { id: p.id }));
-  if (L.ds){ const a = el('a', 'btn ghost small', s.dsBtn); a.href = L.ds; a.target = '_blank'; a.rel = 'noopener'; acts.appendChild(a); }
-  if (L.page){ const a = el('a', 'btn ghost small', s.pageBtn); a.href = L.page; a.target = '_blank'; a.rel = 'noopener'; acts.appendChild(a); }
-  const dims = dimsOf(p);
-  if (dims) acts.appendChild(btn('use-cbm', '📐 ' + s.useCbm, 'btn ghost small', { id: p.id }));
-  card.appendChild(acts);
-  return card;
-}
-function dimsOf(p){ /* only real L×W×H dimensions found in the data — never invented */
-  const m = ((p.intro || '') + ' ' + (state.supp[p.id] || '')).match(/(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)/);
-  return m ? { L: +m[1], W: +m[2], H: +m[3] } : null;
-}
-function renderResults(){
-  const s = S(), grid = $('#results'); grid.innerHTML = '';
-  const list = searchProducts(state.query, state.category);
-  for (const p of list) grid.appendChild(renderCard(p));
-  $('#countLine').textContent = s.showing(list.length, state.products.length);
-  const empty = $('#emptyState');
-  if (!list.length){
-    empty.hidden = false; $('#emptyTxt').textContent = s.noRes;
-    const sg = $('#suggChips'); sg.innerHTML = '';
-    for (const t of ['VA1120','VA8102','gate','butterfly']) sg.appendChild(btn('suggest', t, 'chip q', { q: t }));
-    setDog('shrug'); say(s.noRes); setStep(1);
-  } else {
-    empty.hidden = true;
-    if (state.query || state.category !== 'all'){
-      const anyUnspec = list.some(p => statusOf(p) === 'unspec');
-      setDog(anyUnspec ? 'nod' : 'fetch');
-      say(s.found(list.length) + (anyUnspec ? ' ' + s.notSpecNod : ''));
-      setTimeout(() => setDog('idle'), 900);
-      setStep(2);
-    } else setStep(1);
-  }
-  document.querySelectorAll('#catShelf .bin').forEach(c =>
-    c.setAttribute('aria-pressed', String(c.dataset.cat === state.category)));
-}
-function famCount(key){
-  if (key === 'all') return state.products.length;
-  let n = 0;
-  for (const p of state.products) if ((MEMBERSHIPS[p.id] || []).includes(key)) n++;
-  return n;
-}
-function renderChips(){
-  const qc = $('#qChips'); qc.innerHTML = '';
-  const qs = [['pressure', S().qPressure], ['size', S().qSize], ['mat', S().qMat], ['conn', S().qConn]];
-  for (const [f, label] of qs) qc.appendChild(btn('chip-q', label, 'chip q', { field: f }));
-  const shelf = $('#catShelf'); shelf.innerHTML = '';
-  for (const [key, ar, en] of FAMILIES){
-    const c = btn('chip-cat', null, 'bin', { cat: key });
-    c.appendChild(el('span', 'bc', String(famCount(key))));
-    c.appendChild(el('span', 'bn', state.lang === 'ar' ? ar : en));
-    c.setAttribute('aria-pressed', String(key === state.category));
-    shelf.appendChild(c);
-  }
-}
-/* ---------- question chips: targeted lookup in the data text ---------- */
-const QFIELDS = {
-  pressure: { re: /(PN\s*\d+(?:\s*\/\s*\d+)?|\d+(?:\.\d+)?\s*(?:bar|بار)|ضغط[^.؛\n]{0,60})/i, lbl: () => S().qPressure },
-  size: { re: /(DN\s*\d+(?:\s*[-–—]\s*(?:DN\s*)?\d+)?|\d+(?:\.\d+)?\s*(?:mm|مم|inch|بوصة))/i, lbl: () => S().qSize },
-  mat: { re: /(ستانلس|نحاس|زهر|حديد|برونز|stainless|brass|cast iron|bronze|EPDM|NBR|PTFE|carbon steel|كربون)/i, lbl: () => S().qMat },
-  conn: { re: /(فلنج|ملولب|جروف|grooved|flang|thread|EN1092|ANSI|BS\s?EN)[^.؛\n]{0,50}/i, lbl: () => S().qConn }
-};
-function fieldAnswer(p, field){
-  const f = QFIELDS[field]; if (!f) return null;
-  const txt = ((p.intro || '') + ' ' + (p.intro_en || '') + ' ' + (state.supp[p.id] || ''));
-  const m = txt.match(f.re);
-  return m ? S().ansFor(f.lbl(), m[0].trim()) : S().ansFor(f.lbl(), S().notInDs);
-}
-/* ---------- free-text Q&A: deterministic, local knowledge only ---------- */
-const QSTOP = new Set(toks('the a an of for and or in on to me about what is are do does you your have has i my want need please tell show any how who when where why can could this that with from get give it its be was were will would should am hi hello hey thanks thank ok yes no not من عن في علي الي عندك ايه محتاج عايز ممكن لو سمحت هل موجود منتج منتجات محبس محابس صمام ازاي كيف مين فين امتي ليه هو هي انت انا ده دي اللي تمام شكرا اه لا نعم مش بس كمان جدا عند مع معلومات كل'));
-function askQuestion(q){
-  const s = S();
-  const matches = searchProducts(q, 'all');
-  if (matches.length){
-    state.query = q; state.category = 'all'; $('#q').value = q; renderResults();
-    state.selectedId = matches[0].id;
-    say(s.found(matches.length));
-    return;
-  }
-  /* fall back to the knowledge text blocks */
-  const qt = toks(q).filter(t => t.length >= 3 && !QSTOP.has(t));
-  let best = null, bestScore = 0;
-  for (const block of state.kbText.split(/\n\s*\n/)){
-    const nb = norm(block); let sc = 0;
-    for (const t of qt) if (nb.includes(t)) sc++;
-    if (sc > bestScore){ bestScore = sc; best = block; }
-  }
-  if (best && bestScore >= Math.min(2, qt.length) && qt.length){
-    setDog('nod'); say(best.trim().slice(0, 600)); setTimeout(() => setDog('idle'), 850);
-  } else { setDog('shrug'); say(s.kbMiss); setTimeout(() => setDog('idle'), 950); }
-}
-/* ---------- Load List ---------- */
-function renderLoad(){
-  const s = S(), body = $('#loadBody'); body.innerHTML = '';
-  setStep(state.load.length ? 4 : 1);
-  if (!state.load.length){ body.appendChild(el('div', 'count', s.loadEmpty)); renderPrintSheet(); return; }
-  const tbl = el('table'), thead = el('thead'), tr = el('tr');
-  for (const h of [s.prod, s.specLbl, s.qty, '']) tr.appendChild(el('th', null, h));
-  thead.appendChild(tr); tbl.appendChild(thead);
-  const tb = el('tbody');
-  for (const item of state.load){
-    const p = state.products.find(x => x.id === item.id); if (!p) continue;
-    const r = el('tr');
-    r.appendChild(el('td', null, p.name || p.id));
-    r.appendChild(el('td', null, specsText(p) || s.unspecTxt));
-    const qtd = el('td'); const qi = el('input', 'qty'); qi.type = 'number'; qi.min = '1'; qi.step = '1';
-    qi.value = item.qty; qi.dataset.id = item.id; qi.setAttribute('aria-label', s.qty); qtd.appendChild(qi); r.appendChild(qtd);
-    const rd = el('td'); rd.appendChild(btn('rm-load', s.remove, 'btn ghost small', { id: item.id })); r.appendChild(rd);
-    tb.appendChild(r);
-  }
-  tbl.appendChild(tb); body.appendChild(tbl);
-  renderPrintSheet();
-}
-function loadSummaryText(){
-  const s = S(), lines = [s.sumTitle, new Date().toISOString().slice(0, 10), ''];
-  for (const item of state.load){
-    const p = state.products.find(x => x.id === item.id); if (!p) continue;
-    lines.push('• ' + (p.name || p.id) + ' × ' + item.qty);
-    lines.push('  ' + (specsText(p) || s.unspecTxt));
-  }
-  return lines.join('\n');
-}
-function renderPrintSheet(){
-  const sh = $('#printSheet'); sh.innerHTML = '';
-  sh.appendChild(el('h2', null, S().sumTitle));
-  const pre = el('pre'); pre.style.whiteSpace = 'pre-wrap'; pre.textContent = loadSummaryText(); sh.appendChild(pre);
-}
-function csvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
-function exportCSV(){
-  const rows = [['Product', 'Code', 'Qty', 'Specifications', 'Datasheet']];
-  for (const item of state.load){
-    const p = state.products.find(x => x.id === item.id); if (!p) continue;
-    rows.push([p.name || '', p.id, item.qty, specsText(p) || '', (LINKS[p.id] || {}).ds || '']);
-  }
-  const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = 'load-list-' + new Date().toISOString().slice(0, 10) + '.csv';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-}
-async function copyText(t){
-  try { await navigator.clipboard.writeText(t); return true; }
-  catch(e){ const ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
-    let ok = false; try { ok = document.execCommand('copy'); } catch(_){ } ta.remove(); return ok; }
-}
-/* ---------- calculators ---------- */
-function num(id){ const v = parseFloat($('#' + id).value); return v; }
-function validNums(vals){ return vals.every(v => Number.isFinite(v) && v >= 0); }
-function calcCBM(){
-  const s = S(), err = $('#cbmErr'), out = $('#cbmOut'); err.textContent = ''; out.hidden = true;
-  const L = num('cbmL'), W = num('cbmW'), H = num('cbmH'), Q = num('cbmQ');
-  if (!validNums([L, W, H, Q])){ err.textContent = s.badNum; return; }
-  const unit = $('#cbmUnit').value, f = unit === 'm' ? 1 : 0.01;
-  const per = (L * f) * (W * f) * (H * f), total = per * Q;
-  const volKg = (unit === 'm' ? (L * W * H * 1e6) / 6000 : (L * W * H) / 6000) * Q;
-  out.textContent = s.cbmRes(fmt(per), fmt(total), fmt(volKg)); out.hidden = false;
-  setDog('nod'); say(out.textContent); setTimeout(() => setDog('idle'), 850);
-}
-function calcDem(){
-  const s = S(), err = $('#demErr'), out = $('#demOut'); err.textContent = ''; out.hidden = true;
-  const free = num('demFree'), port = num('demPort'), rate = num('demRate'), cont = num('demCont');
-  if (!validNums([free, port, rate, cont])){ err.textContent = s.badNum; return; }
-  const charge = Math.max(0, port - free), total = charge * rate * cont;
-  out.textContent = s.demRes(charge, fmt(total)); out.hidden = false;
-  setDog('nod'); say(out.textContent); setTimeout(() => setDog('idle'), 850);
-}
-/* ---------- Requirements Match ---------- */
-function extractNums(txt, tag){
-  const vals = new Set(); if (!txt) return vals;
-  const re = new RegExp(tag + '\\s*(\\d+)\\s*(?:[-–—/]\\s*(?:' + tag + '\\s*)?(\\d+))?', 'gi');
-  let m; while ((m = re.exec(txt))){ vals.add(+m[1]); if (m[2]) vals.add(+m[2]); }
-  return vals;
-}
-function rangeCovers(txt, tag, v){
-  const re = new RegExp(tag + '\\s*(\\d+)\\s*[-–—]\\s*(?:' + tag + '\\s*)?(\\d+)', 'gi');
-  let m; while ((m = re.exec(txt || ''))){ if (v >= +m[1] && v <= +m[2]) return true; } return false;
-}
-function matchFlag(p, dn, pn){
-  const txt = (p.intro || '') + ' ' + (p.intro_en || '') + ' ' + (state.supp[p.id] || '');
-  let anyInfo = false, anyNo = false, anyMatch = false;
-  for (const [tag, v] of [['DN', dn], ['PN', pn]]){
-    if (!v) continue;
-    const vals = extractNums(txt, tag);
-    if (!vals.size && !rangeCovers(txt, tag, v)) continue;
-    anyInfo = true;
-    if (vals.has(v) || rangeCovers(txt, tag, v)) anyMatch = true; else anyNo = true;
-  }
-  if (!anyInfo) return 'na';
-  if (anyNo) return 'no';
-  return anyMatch ? 'match' : 'na';
-}
-function runMatch(){
-  const s = S(), err = $('#matchErr'), out = $('#matchOut'); err.textContent = ''; out.innerHTML = '';
-  const dn = num('mDN'), pn = num('mPN');
-  const dnOk = Number.isFinite(dn) && dn > 0, pnOk = Number.isFinite(pn) && pn > 0;
-  if (!dnOk && !pnOk){ err.textContent = s.matchNeed; return; }
-  const counts = { match: 0, no: 0, na: 0 };
-  const tbl = el('table'), thead = el('thead'), tr = el('tr');
-  for (const h of [s.prod, '']) tr.appendChild(el('th', null, h));
-  thead.appendChild(tr); tbl.appendChild(thead);
-  const tb = el('tbody');
-  for (const p of state.products){
-    const f = matchFlag(p, dnOk ? dn : 0, pnOk ? pn : 0); counts[f]++;
-    if (f === 'no') continue;
-    const r = el('tr'); r.appendChild(el('td', null, p.name || p.id));
-    const fd = el('td'); fd.appendChild(el('span', 'flag ' + f, f === 'match' ? s.mMatch : s.mNa)); r.appendChild(fd);
-    tb.appendChild(r);
-  }
-  tbl.appendChild(tb);
-  out.appendChild(el('div', 'count', s.matchHead(dnOk ? dn : '', pnOk ? pn : '')));
-  out.appendChild(el('div', 'count', s.matchCount(counts.match, counts.no, counts.na)));
-  out.appendChild(tbl);
-  setDog(counts.match ? 'nod' : 'shrug'); setTimeout(() => setDog('idle'), 900);
-  setStep(3);
-}
-/* ---------- i18n ---------- */
-function applyLang(){
-  const s = S();
-  document.documentElement.lang = state.lang;
-  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = s.title;
-  $('#hTitle').textContent = s.title;
-  $('#langBtn').textContent = state.lang === 'ar' ? 'EN' : 'عربي';
-  $('#q').placeholder = s.ph; $('#askBtn').textContent = s.ask; $('#resetBtn').textContent = s.reset;
-  document.querySelectorAll('[data-i18n]').forEach(elm => { const k = elm.dataset.i18n; if (s[k]) elm.textContent = s[k]; });
-  $('#footNote').textContent = s.foot;
-  $('#boothFoot').textContent = '🔊 ' + s.voicePrep;
-  $('#muteBtn').textContent = state.muted ? '🔇' : '🔊';
-  $('#muteBtn').setAttribute('aria-pressed', String(state.muted));
-  renderChips(); renderResults(); renderLoad();
-}
-/* ---------- action registry (single delegated handler) ---------- */
-const HANDLERS = {
-  'lang': () => { stopAudio(); state.lang = state.lang === 'ar' ? 'en' : 'ar';
-    try { localStorage.setItem('wdog-lang', state.lang); } catch(e){} applyLang(); say(S().welcome); },
-  'mute': () => { state.muted = !state.muted; if (state.muted) stopAudio();
-    try { localStorage.setItem('wdog-muted', state.muted ? '1' : '0'); } catch(e){}
-    $('#muteBtn').textContent = state.muted ? '🔇' : '🔊';
-    $('#muteBtn').setAttribute('aria-pressed', String(state.muted));
-    toast(state.muted ? S().muteOff : S().muteOn); },
-  'ask': () => { const q = $('#q').value.trim(); if (q) askQuestion(q); },
-  'chip-cat': d => { state.category = d.cat; renderResults(); },
-  'chip-q': d => { const p = state.products.find(x => x.id === state.selectedId) ||
-      searchProducts(state.query, 'all')[0] || state.products[0];
-    if (p){ state.selectedId = p.id; const a = fieldAnswer(p, d.field);
-      const un = a.includes(S().notInDs); setDog(un ? 'shake' : 'nod');
-      say((p.name || p.id) + ' — ' + a); setTimeout(() => setDog('idle'), 900); } },
-  'suggest': d => { $('#q').value = d.q; state.query = d.q; state.category = 'all'; renderResults(); },
-  'reset-search': () => { state.query = ''; state.category = 'all'; $('#q').value = ''; renderResults(); say(S().welcome); },
-  'listen': d => { const p = state.products.find(x => x.id === d.id); if (p) listenProduct(p); },
-  'add-load': d => { const s = S();
-    if (state.load.some(i => i.id === d.id)){ toast(s.added); return; }
-    if (state.load.length >= 3){ toast(s.loadFull); setDog('shake'); setTimeout(() => setDog('idle'), 650); return; }
-    state.load.push({ id: d.id, qty: 1 }); renderLoad(); setDog('clipboard', 'hold'); toast(s.added);
-    setTimeout(() => setDog('idle', 'rest'), 550); },
-  'rm-load': d => { state.load = state.load.filter(i => i.id !== d.id); renderLoad(); toast(S().removed); },
-  'clear-load': () => { state.load = []; renderLoad(); },
-  'copy-specs': async d => { const p = state.products.find(x => x.id === d.id); if (!p) return;
-    const supp = state.supp[p.id];
-    const ok = await copyText((p.name || p.id) + '\n' + (specsText(p) || S().unspecTxt) + (supp ? '\n' + supp : ''));
-    if (ok) toast(S().copied); },
-  'copy-summary': async () => { if (await copyText(loadSummaryText())) toast(S().copied); },
-  'export-csv': () => exportCSV(),
-  'print-sheet': () => window.print(),
-  'use-cbm': d => { const p = state.products.find(x => x.id === d.id); const dims = p && dimsOf(p); if (!dims) return;
-    $('#cbmL').value = dims.L; $('#cbmW').value = dims.W; $('#cbmH').value = dims.H;
-    $('#cbmUnit').value = 'cm'; $('#shipPanel').scrollIntoView({ behavior: 'smooth' }); calcCBM(); },
-  'cbm-calc': () => calcCBM(),
-  'dem-calc': () => calcDem(),
-  'match-run': () => runMatch()
-};
-document.addEventListener('click', e => {
-  const elm = e.target.closest('[data-action]'); if (!elm) return;
-  const fn = HANDLERS[elm.dataset.action]; if (fn) fn(elm.dataset, elm);
-});
-document.addEventListener('change', e => {
-  if (e.target.id === 'cbmUnit'){ if ($('#cbmOut') && !$('#cbmOut').hidden) calcCBM(); return; }
-  if (e.target.classList && e.target.classList.contains('qty')){
-    const item = state.load.find(i => i.id === e.target.dataset.id);
-    const v = parseInt(e.target.value, 10);
-    if (item && Number.isFinite(v) && v >= 1){ item.qty = v; renderPrintSheet(); }
-  }
-});
-let debT = null;
-document.addEventListener('input', e => {
-  if (e.target.id !== 'q') return;
-  clearTimeout(debT);
-  debT = setTimeout(() => { stopAudio(); state.query = e.target.value; renderResults(); }, 130);
-});
-document.addEventListener('keydown', e => {
-  if (e.target.id === 'q' && e.key === 'Enter'){ const q = e.target.value.trim(); if (q) askQuestion(q); }
-});
-document.addEventListener('focusin', e => { if (e.target.id === 'q') setDog('listen', 'point'); });
-document.addEventListener('focusout', e => { if (e.target.id === 'q') setDog('idle', 'rest'); });
-/* ---------- selftest (?selftest) ---------- */
-function runSelfTest(){
-  if (!/[?&]selftest\b/.test(location.search)) return;
-  if (state.products.length && !state.load.length) state.load.push({ id: state.products[0].id, qty: 1 });
-  renderLoad(); renderResults();
-  const lines = ['SELFTEST — warehouse-dog GitHub build'];
-  lines.push('products loaded: ' + state.products.length + ' (unique ids: ' + new Set(state.products.map(p => p.id)).size + ')');
-  let sum = 0; for (const k in MEMBERSHIPS) sum += MEMBERSHIPS[k].length;
-  lines.push('membership sum: ' + sum + ' (expected 116)');
-  const seen = new Set(); let fail = 0;
-  document.querySelectorAll('[data-action]').forEach(elm => {
-    const a = elm.dataset.action; if (seen.has(a)) return; seen.add(a);
-    const ok = typeof HANDLERS[a] === 'function'; if (!ok) fail++;
-    lines.push((ok ? 'PASS' : 'FAIL') + '  data-action="' + a + '" handler=' + (ok ? 'yes' : 'MISSING'));
-  });
-  lines.push('actions found: ' + seen.size + ' · failures: ' + fail);
-  const box = $('#selftest'); box.textContent = lines.join('\n'); box.classList.add('on');
-}
-/* ---------- init ---------- */
-(async function init(){
-  $('#muteBtn').textContent = state.muted ? '🔇' : '🔊';
-  $('#muteBtn').setAttribute('aria-pressed', String(state.muted));
-  await loadData();
-  applyLang();
-  say(S().welcome);
-  runSelfTest();
-})();
+<footer>
+  <div class="foot-name" aria-hidden="true">AMIR AMIN</div>
+  <div class="foot-row">
+    <span class="mono-cap" data-i18n="foot_colo">30.0444° N, 31.2357° E — CAIRO · SET IN SPACE GROTESK, ALEXANDRIA &amp; PLEX · © MMXXVI AMIR AMIN</span>
+    <span class="mono-cap" id="footClock">CAIRO --:--</span>
+    <a href="https://www.linkedin.com/in/amir-amin-1054862b3" target="_blank" rel="noopener" class="mono-cap">LINKEDIN ↗</a>
+    <a href="#top" class="mono-cap foot-top" data-i18n="foot_top">Back to the top</a>
+  </div>
+</footer>
 
+<div id="guide" class="guide">
+  <div id="guidePanel" class="guide-panel" role="dialog" aria-modal="false" aria-label="The Guide — questions and answers about this page" hidden>
+    <div class="gp-head">
+      <span class="gp-tag" data-i18n="guide_tag">THE GUIDE</span>
+      <button type="button" id="guideClose" aria-label="Close">✕</button>
+    </div>
+    <p class="gp-title" data-i18n="guide_title">Ask the guide</p>
+    <div class="gp-bubble" id="guideBubble" aria-live="polite"></div>
+    <div class="gp-questions" id="guideQuestions"></div>
+    <form id="guideForm" class="gp-form">
+      <input type="text" id="guideInput" data-i18n-ph="guide_ask_ph" placeholder="ask me…" autocomplete="off" aria-label="Ask the guide a question">
+      <button type="submit" data-i18n="guide_ask_btn">Ask</button>
+    </form>
+    <p class="gp-hint" data-i18n="guide_hint">I talk only about what's on this page — and I answer out loud.</p>
+  </div>
+  <button type="button" id="guideBtn" class="guide-stage" aria-label="Ask the guide" aria-expanded="false" aria-controls="guidePanel">
+    <span class="g-tilt">
+      <span class="g-ring" aria-hidden="true"></span>
+      <span class="g-dog" id="guideDog" aria-hidden="true"></span>
+      <span class="g-shadow" aria-hidden="true"></span>
+      <span class="g-tag" data-i18n="guide_tag">THE GUIDE</span>
+      <span class="g-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </span>
+  </button>
+</div>
 
-
-</script>
+<script src="content.js?v=1091"></script>
+<script src="app.js?v=1091"></script>
 </body>
 </html>
