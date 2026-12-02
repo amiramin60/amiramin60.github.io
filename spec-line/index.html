@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خط المواصفات — كلب المستودع</title>
+<style>
+:root{
+  --paper:#edf0f3; --panel:#ffffff; --ink:#17242f; --ink2:#4a5a68; --line:#c3ced6;
+  --blue:#0b5fa5; --blue-d:#083f6e; --ok:#1e7a46; --warn:#a86e0a; --fail:#b3261e;
+  --ns:#7a8794; --chip:#e3eaf0; --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Segoe UI",Tahoma,"Noto Sans Arabic","IBM Plex Sans Arabic",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;
+  background-image:linear-gradient(#dfe6ec 1px,transparent 1px),linear-gradient(90deg,#dfe6ec 1px,transparent 1px);
+  background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px 40px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:16px 4px 10px}
+header.top .brand{display:flex;align-items:center;gap:12px;min-width:0}
+header.top h1{font-size:24px;margin:0;letter-spacing:.2px}
+header.top .sub{color:var(--ink2);font-size:13px;margin:2px 0 0}
+header.top .spacer{flex:1}
+.countline{font-family:var(--mono);font-size:12px;color:var(--ink2);border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:3px}
+.btn{font-family:var(--sans);font-size:13.5px;border:1px solid var(--blue-d);background:var(--blue);color:#fff;
+  padding:7px 14px;border-radius:3px;cursor:pointer;line-height:1.3}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:var(--panel);color:var(--blue-d);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--blue)}
+.btn.small{padding:4px 10px;font-size:12.5px}
+.btn.warnb{background:var(--panel);color:var(--warn);border-color:var(--warn)}
+.btn[disabled]{opacity:.45;cursor:default}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:12px 0;
+  box-shadow:0 1px 2px rgba(20,35,50,.06)}
+.panel h2{font-size:16px;margin:0 0 4px;border-inline-start:4px solid var(--blue);padding-inline-start:8px}
+.panel h3{font-size:14px;margin:14px 0 6px}
+.panel .hint{color:var(--ink2);font-size:12.5px;margin:2px 0 8px}
+.mono{font-family:var(--mono)}
+/* duty intake */
+.duty-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.sentence-row{display:flex;gap:8px;flex-wrap:wrap}
+.sentence-row input[type=text]{flex:1;min-width:240px;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:3px;font-family:var(--sans)}
+.parse-note{font-size:12.5px;color:var(--ink2);min-height:18px}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.chipset .lab{font-size:12.5px;color:var(--ink2);min-width:86px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:20px;padding:4px 13px;font-size:13px;cursor:pointer;font-family:var(--sans)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue-d);color:#fff}
+.numin{width:92px;padding:6px 8px;border:1px solid var(--line);border-radius:3px;font-family:var(--mono);font-size:14px}
+.duty-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* schematic */
+.schem-scroll{overflow-x:auto}
+svg.schem{min-width:760px;width:100%;height:auto;display:block}
+svg.schem text{font-family:var(--sans)}
+svg.schem .slotlab{font-size:13px;font-weight:600;fill:var(--ink)}
+svg.schem .tagtx{font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink)}
+svg.schem .ratetx{font-family:var(--mono);font-size:10.5px;fill:var(--ink2)}
+svg.schem .slotzone{cursor:pointer}
+svg.schem .slotzone:hover .hit{stroke:var(--blue);stroke-opacity:.35}
+svg.schem .hit{fill:transparent;stroke:transparent;stroke-width:1.5}
+svg.schem .glyph{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:square}
+svg.schem .pipe{stroke:#5b7183;stroke-width:7;fill:none;stroke-linecap:round}
+svg.schem .flow{stroke:var(--blue);stroke-width:2.4;fill:none;stroke-dasharray:10 14;opacity:.85;animation:flowmove 1.1s linear infinite}
+@keyframes flowmove{to{stroke-dashoffset:-24}}
+svg.schem .segfail{stroke:var(--fail);stroke-width:9;fill:none;opacity:.55;filter:drop-shadow(0 0 6px rgba(179,38,30,.8))}
+svg.schem .st-filled .glyph{stroke:var(--blue-d)}
+svg.schem .st-partial .glyph{stroke:var(--warn)}
+svg.schem .st-ns .glyph{stroke:var(--ns);stroke-dasharray:5 4}
+svg.schem .st-empty .glyph{stroke:var(--ns);stroke-dasharray:5 4}
+svg.schem .st-exceeded .glyph{stroke:var(--fail)}
+svg.schem .activebox{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-dasharray:3 3;opacity:0}
+svg.schem .slotzone.active .activebox{opacity:1}
+svg.schem .ptrl{stroke:var(--blue-d);stroke-width:1.6;stroke-dasharray:4 3}
+.diag{display:none;border:1px solid var(--fail);background:#fbeeec;color:#7c1a14;border-radius:3px;padding:8px 12px;font-family:var(--mono);font-size:13.5px;margin-top:10px}
+.diag.on{display:block}
+.gaugebox{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:8px}
+.gauge{flex:0 0 auto}
+.gaugetx{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+/* dog strip */
+.dogstrip{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.dogtrack{position:relative;flex:0 0 150px;height:158px}
+.dogbox{position:absolute;bottom:0;left:0;width:132px;height:150px;transition:left .6s ease}
+.dogbox img.pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
+.dogbox img.pose.on{opacity:1}
+.dogbox .poselab{position:absolute;bottom:-2px;inset-inline-start:0;font-size:11px;color:var(--ink2);font-family:var(--mono)}
+.clipboard{flex:1;min-width:260px;background:#fbfcfd;border:1px solid var(--line);border-radius:3px;padding:10px 12px}
+.clipboard h3{margin:0 0 6px;font-size:13px;color:var(--ink2);font-weight:600}
+.clipboard .finding{font-size:14.5px;margin:0 0 8px}
+.clipboard table{border-collapse:collapse;font-size:12.5px;font-family:var(--mono)}
+.clipboard td,.clipboard th{border:1px solid var(--line);padding:3px 8px;text-align:start}
+.clipboard th{background:var(--chip);font-family:var(--sans);font-weight:600}
+/* slot detail */
+.slothead{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.badge{display:inline-block;font-size:11.5px;border-radius:20px;padding:2px 10px;border:1px solid var(--line);font-family:var(--mono)}
+.badge.pass{color:var(--ok);border-color:var(--ok)}
+.badge.partial{color:var(--warn);border-color:var(--warn)}
+.badge.ns{color:var(--ns);border-color:var(--ns);border-style:dashed}
+.badge.fail{color:var(--fail);border-color:var(--fail)}
+.badge.none{color:var(--ink2)}
+.pickcard{border:1px solid var(--line);border-radius:3px;padding:10px 12px;background:#fbfcfd;margin:8px 0}
+.pickcard .nm{font-weight:700;font-size:15px}
+.specrow{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:4px}
+.specrow b{color:var(--ink);font-weight:600}
+.specrow .fv-pass{color:var(--ok)} .specrow .fv-fail{color:var(--fail)} .specrow .fv-ns{color:var(--ns)}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}
+.alt{flex:0 0 auto;width:212px;border:1px solid var(--line);border-radius:3px;padding:8px 10px;background:var(--panel)}
+.alt .cd{font-family:var(--mono);font-weight:700;font-size:13px}
+.alt .nm{font-size:12.5px;color:var(--ink2);min-height:34px}
+.alt.ns{border-style:dashed}
+.why{margin-top:8px}
+.why ul{margin:6px 0;padding-inline-start:18px;font-size:13px}
+.why li{margin:3px 0}
+.why .rs{font-family:var(--mono);color:var(--fail);font-size:12.5px}
+/* evidence */
+.ev-grid{display:grid;grid-template-columns:220px 1fr;gap:16px}
+.ev-grid img.prod{width:100%;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:3px;background:#fff}
+.ev-grid table{border-collapse:collapse;width:100%;font-size:13.5px}
+.ev-grid td,.ev-grid th{border:1px solid var(--line);padding:6px 9px;text-align:start;vertical-align:top}
+.ev-grid th{background:var(--chip);width:150px;font-weight:600}
+.ev-grid .fv{font-family:var(--mono)}
+.intro{white-space:pre-wrap;font-size:13.5px;color:var(--ink);background:#fbfcfd;border:1px solid var(--line);border-radius:3px;padding:9px 11px;margin-top:10px}
+.srcline{font-size:12px;color:var(--ink2);margin-top:8px}
+/* BOM */
+table.bom{border-collapse:collapse;width:100%;font-size:13px}
+table.bom td,table.bom th{border:1px solid var(--line);padding:6px 9px;text-align:start;vertical-align:top}
+table.bom th{background:var(--chip)}
+table.bom .fv{font-family:var(--mono);font-size:12.5px}
+.chk-pass{color:var(--ok)} .chk-fail{color:var(--fail)} .chk-ns{color:var(--ns)}
+/* register */
+.reg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.regcard{border:1px solid var(--line);border-radius:3px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;gap:5px}
+.regcard .nm{font-weight:600;font-size:13.5px}
+.regcard .cd{font-family:var(--mono);font-size:12px;color:var(--blue-d)}
+.regcard .acts{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.famtags{display:flex;gap:4px;flex-wrap:wrap}
+.famtag{font-size:11px;background:var(--chip);border-radius:3px;padding:1px 7px;color:var(--ink2)}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.searchrow input[type=text]{flex:1;min-width:200px;padding:8px 11px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:var(--sans)}
+footer{color:var(--ink2);font-size:12.5px;padding:8px 4px 0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:9px 16px;border-radius:3px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw}
+#toast.on{opacity:1}
+#selftest{display:none;white-space:pre-wrap;font-family:var(--mono);font-size:12px;background:#10181f;color:#cfe3f5;padding:12px;border-radius:4px;margin:12px 0}
+#selftest.on{display:block}
+.empty-note{border:1px dashed var(--ns);color:var(--ink2);border-radius:3px;padding:10px 12px;font-size:13.5px;background:#fbfcfd}
+@media (max-width:760px){
+  .ev-grid{grid-template-columns:1fr}
+  header.top h1{font-size:20px}
+  .dogtrack{flex-basis:120px;height:132px}
+  .dogbox{width:110px;height:126px}
+}
+@media (prefers-reduced-motion: reduce){
+  svg.schem .flow{animation:none}
+  .dogbox{transition:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #bomSheet, #bomSheet *{visibility:visible}
+  #bomSheet{position:absolute;inset:0;margin:0;border:none;box-shadow:none}
+  .noprint{display:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div>
+      <h1 id="uiTitle">خط المواصفات</h1>
+      <p class="sub" id="uiSub">صِف واجب الخط، والصفحة تبني الخط من منتجات فانتك الموثقة.</p>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <span class="countline" id="countLine">105</span>
+  <button class="btn ghost small" data-action="mute-toggle" id="muteBtn" aria-pressed="false">🔊</button>
+  <button class="btn ghost small" data-action="lang-toggle" id="langBtn">EN</button>
+</header>
+
+<!-- ============ DUTY INTAKE ============ -->
+<section class="panel" id="dutyPanel">
+  <h2 id="dutyT">واجب الخط</h2>
+  <p class="hint" id="dutyHint">اكتب الواجب في جملة أو استخدم الرقائق؛ الاثنان متزامنان. المطابقة على القيم المطبوعة في الداتاشيت فقط: الضغط والقطر والتوصيلة. الوسط يُسجَّل في المواصفة ولا يُطابَق، لأنه غير مطبوع كحقل في الداتاشيت.</p>
+  <div class="duty-grid">
+    <div class="sentence-row">
+      <input type="text" id="sentence" autocomplete="off" spellcheck="false"
+        placeholder="مثال: خط مياه، DN100، 16 بار، وصلات مخدودة">
+      <button class="btn" data-action="build-line" id="buildBtn">ابنِ خطي</button>
+      <button class="btn ghost" data-action="reset-duty" id="resetBtn">إعادة تعيين</button>
+    </div>
+    <div class="parse-note" id="parseNote"></div>
+    <div class="chipset" id="mediumSet"><span class="lab" id="labMedium">الوسط</span></div>
+    <div class="chipset" id="dnSet"><span class="lab" id="labDN">القطر DN</span>
+      <input class="numin" type="number" id="dnInput" min="1" max="2400" step="1" value="100">
+    </div>
+    <div class="chipset" id="pnSet"><span class="lab" id="labPN">ضغط التشغيل (بار)</span>
+      <input class="numin" type="number" id="pnInput" min="0" max="600" step="0.5" value="16">
+    </div>
+    <div class="chipset" id="connSet"><span class="lab" id="labConn">التوصيلة</span></div>
+  </div>
+</section>
+
+<!-- ============ SCHEMATIC ============ -->
+<section class="panel" id="schemPanel">
+  <h2 id="schemT">مخطط الخط</h2>
+  <div class="schem-scroll"><svg class="schem" id="schemSvg" viewBox="0 0 1200 300" role="group" aria-label="line schematic"></svg></div>
+  <div class="diag" id="diagLine" role="alert"></div>
+  <div class="gaugebox">
+    <div class="gauge" id="gaugeBox"></div>
+    <div>
+      <div class="gaugetx" id="gaugeNote"></div>
+      <div class="gaugetx" id="flowNote"></div>
+    </div>
+  </div>
+  <div class="dogstrip">
+    <div class="dogtrack">
+      <div class="dogbox" id="dogBox">
+        <img class="pose" data-pose="rest" alt="">
+        <img class="pose" data-pose="point" alt="">
+        <img class="pose" data-pose="hold" alt="">
+        <img class="pose" data-pose="eye" alt="">
+        <span class="poselab" id="dogRole">مهندس الموقع</span>
+      </div>
+    </div>
+    <div class="clipboard">
+      <h3 id="clipT">الكليب بورد — مواصفة الخط الحية</h3>
+      <p class="finding" id="finding"></p>
+      <div id="clipTable"></div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" data-action="listen-finding" id="listenBtn">استمع</button>
+        <button class="btn ghost small" data-action="goto-bom" id="gotoBomBtn">مواصفة الخط الكاملة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLOT DETAIL ============ -->
+<section class="panel" id="slotPanel">
+  <div class="slothead">
+    <h2 id="slotTitle" style="border:none;padding:0;margin:0">الوظيفة</h2>
+    <span class="badge none" id="slotBadge"></span>
+    <span class="spacer" style="flex:1"></span>
+    <button class="btn ghost small" data-action="slot-auto" id="slotAutoBtn">الحل التلقائي</button>
+  </div>
+  <div id="slotPick"></div>
+  <h3 id="altT">البدائل المرشحة</h3>
+  <div class="rail" id="altRail"></div>
+  <div class="why">
+    <button class="btn ghost small" data-action="why-toggle" id="whyBtn">لماذا لا؟ — المنتجات المستبعدة</button>
+    <div id="whyBox" hidden></div>
+  </div>
+</section>
+
+<!-- ============ EVIDENCE ============ -->
+<section class="panel" id="evPanel">
+  <h2 id="evT">دليل المنتج — الداتاشيت</h2>
+  <div id="evBody"><div class="empty-note" id="evEmpty">اختر منتجًا من المخطط أو البدائل أو السجل لعرض حقول الداتاشيت المطبوعة.</div></div>
+</section>
+
+<!-- ============ LINE SPECIFICATION (BOM) ============ -->
+<section class="panel" id="bomSheet">
+  <h2 id="bomT">مواصفة الخط — قائمة المواد</h2>
+  <p class="hint" id="bomDuty"></p>
+  <div id="bomBody"></div>
+  <p class="srcline" id="bomSrc"></p>
+  <div class="noprint" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" data-action="bom-print" id="bomPrintBtn">طباعة</button>
+    <button class="btn ghost" data-action="bom-csv" id="bomCsvBtn">تصدير CSV</button>
+    <button class="btn ghost" data-action="bom-copy" id="bomCopyBtn">نسخ رابط الحالة</button>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="panel" id="regPanel">
+  <h2 id="regT">سجل المنتجات — 105 منتجات</h2>
+  <div class="searchrow">
+    <input type="text" id="regQ" autocomplete="off" spellcheck="false" placeholder="ابحث بالاسم أو الكود… (مثال: VA1120 أو محبس بوابة)">
+  </div>
+  <div class="chipset" id="regCats" style="margin-top:10px"></div>
+  <div class="parse-note" id="regCount"></div>
+  <div class="reg-grid" id="regGrid"></div>
+</section>
+
+<footer id="footNote">كل قيمة في هذه الصفحة مطبوعة في داتاشيت فانتك الرسمي أو غير مذكورة. لا تُخترع مواصفات، ولا تُنقل بين المنتجات.</footer>
+<pre id="selftest" aria-live="polite"></pre>
+</div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+/* ================= PART A — data + pure logic (no DOM) ================= */
+const V = '?v=1';
+/* Voice clips arrive later (Instinct's Arabic narrator). Map phrase keys / product ids
+   to relative paths under audio/. Empty string = not delivered yet → honest "being prepared" state. */
+const AUDIO_MANIFEST = {
+  phrases: { finding:'', greeting:'' },
+  products: {}
+};
+const FAMILIES = [
+  ['all','الكل','All',105], ['general','محابس عامة','General Valves',48],
+  ['grooved','وصلات مخددة','Grooved Fittings',22], ['gate','محابس بوابة','Gate Valves',14],
+  ['check','محابس عدم رجوع','Check Valves',9], ['butterfly','محابس فراشة','Butterfly Valves',6],
+  ['ball','محابس كرة','Ball Valves',5], ['expansion','وصلات تمدد','Expansion Joints',4],
+  ['strainers','مصافي','Strainers',4], ['air','محابس هواء','Air Valves',4]
+];
+const MEMBERSHIPS = {"p01":[],"p02":[],"p03":[],"p04":[],"p05":[],"p06":["general"],"p07":["general"],"p08":[],"p09":["general"],"p10":[],"p11":["general"],"x01":[],"x02":[],"x03":["check","general"],"x04":["general","strainers"],"x05":["gate","general"],"x06":[],"x07":[],"x08":[],"x09":[],"x10":[],"x11":[],"x12":[],"x13":[],"x14":[],"x15":[],"x16":[],"x17":[],"x18":["gate","general"],"x19":["expansion"],"x20":["expansion"],"x21":["check","general"],"x22":["ball","general"],"x23":["ball","general"],"x24":["ball","general"],"x25":["ball","general"],"x26":["gate","general"],"x27":[],"x28":[],"x29":[],"x30":[],"x31":["air"],"x32":[],"x33":["air"],"x34":["air"],"x35":["air"],"x36":["gate","general"],"x37":["grooved"],"x38":["grooved"],"x39":["grooved"],"x40":["grooved"],"x41":["grooved"],"x42":["grooved"],"x43":["grooved"],"x44":["grooved"],"x45":["grooved"],"x46":["grooved"],"x47":["grooved"],"x48":["grooved"],"x49":["grooved"],"x50":["grooved"],"x51":["grooved"],"x52":["grooved"],"x53":["grooved"],"x54":["grooved"],"x55":["grooved"],"x56":["grooved"],"x57":["grooved"],"x58":["grooved"],"x59":["general"],"x60":["general"],"x61":["butterfly","general"],"x62":["butterfly","general"],"x63":["general"],"x64":["general"],"x65":["check","general"],"x66":["general","strainers"],"x67":["general","strainers"],"x68":["general","strainers"],"x69":["gate","general"],"x70":["gate","general"],"x71":["gate","general"],"x72":["gate","general"],"x73":["gate","general"],"x74":["gate","general"],"x75":["gate","general"],"x76":["gate","general"],"x77":["gate","general"],"x78":["gate","general"],"x79":["check","general"],"x80":["check","general"],"x81":["check","general"],"x82":["check","general"],"x83":["check","general"],"x84":["check","general"],"x85":["butterfly","general"],"x86":["butterfly","general"],"x87":["butterfly","general"],"x88":["butterfly","general"],"x89":["ball","general"],"x90":["general"],"x91":["general"],"x92":[],"x93":["expansion"],"x94":["expansion"]};
+const LINKS = {"p01":{"page":"https://vantecindust.co.uk/product/foot-valve-pn16-va1120/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/11/Foot-Valve-.pdf"},"p02":{"page":"https://vantecindust.co.uk/product/glass-industrial-thermometer-fig-tbg1/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/Glass-Industrial-Thermometer-TBG1.pdf"},"p03":{"page":"https://vantecindust.co.uk/product/stainless-steel-pressure-gauge-fig-nsb/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/Stainless-Steel-Case-Pressure-Gauge-NSB.pdf"},"p04":{"page":"https://vantecindust.co.uk/product/test-point-va6300/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/Test-Point-VA6300.pdf"},"p05":{"page":"https://vantecindust.co.uk/product/chrome-plated-brass-angle-isolation-valve-va202/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA202_compressed.pdf"},"p06":{"page":"https://vantecindust.co.uk/product/flap-valve-va5218/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-24.pdf"},"p07":{"page":"https://vantecindust.co.uk/product/electric-actuator-va2700/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/06/actuator-gate3.pdf"},"p08":{"page":"https://vantecindust.co.uk/product/dzr-brass-hose-bib-cock-with-hose-union-va502d/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA502D-DZR-Brass-Hose-Bib-Cock-with-Hose-Union.pdf"},"p09":{"page":"https://vantecindust.co.uk/product/ddj10-dismantling-joint/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/11/DDJI10-.pdf"},"p10":{"page":"https://vantecindust.co.uk/product/water-hammer-arrestor-vawh1/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAWH1-Water-Hammer-Arrestor.pdf"},"p11":{"page":"https://vantecindust.co.uk/product/extension-spindle-fixed-length-va08/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/ilovepdf_merged.pdf"},"x01":{"page":"https://vantecindust.co.uk/product/float-ball-valve-brass-dzr-brass-va098/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA098-2.pdf"},"x02":{"page":"https://vantecindust.co.uk/product/vam85/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAM85-1.pdf"},"x03":{"page":"https://vantecindust.co.uk/product/brass-swing-c-heck-valve-pn16-vac830/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAC830-Compressed.pdf"},"x04":{"page":"https://vantecindust.co.uk/product/brass-y-strainer-pn20-vas608/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA5608.pdf"},"x05":{"page":"https://vantecindust.co.uk/product/brass-gate-valve-pn16-non-rising-stem-vag402b/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/NEW-product-2B-.pdf"},"x06":{"page":"https://vantecindust.co.uk/product/gba05-series-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/GBA05-SERIES-ACTUATOR.pdf"},"x07":{"page":"https://vantecindust.co.uk/product/aug09a-series-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/AUG09A-SERIES-ACTUATOR.pdf"},"x08":{"page":"https://vantecindust.co.uk/product/vaug09-flanged-pressure-independent-control-valve-picv/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAUG09-.pdf"},"x09":{"page":"https://vantecindust.co.uk/product/va93-series-pressure-independent-control-valve-picv/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA93.pdf"},"x10":{"page":"https://vantecindust.co.uk/product/va813-series-complete-fcu-hook-up-kit-with-picv/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA813VL-VA813L-VA813H.pdf"},"x11":{"page":"https://vantecindust.co.uk/product/va813c-fcu-hook-up-kit-dzr-pn25/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA813C-Compressed.pdf"},"x12":{"page":"https://vantecindust.co.uk/product/vaof5-thermoelectric-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAOF5.pdf"},"x13":{"page":"https://vantecindust.co.uk/product/vaof6-thermoelectric-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAOF6-.pdf"},"x14":{"page":"https://vantecindust.co.uk/product/va194p4-proportional-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA194P4.pdf"},"x15":{"page":"https://vantecindust.co.uk/product/va194dt5-smart-delta-t-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA194DT5.pdf"},"x16":{"page":"https://vantecindust.co.uk/product/va192o3-floating-on-off-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA192O3.pdf"},"x17":{"page":"https://vantecindust.co.uk/product/va194p4fs-proportional-fail-safe-actuator/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA194P4FS.pdf"},"x18":{"page":"https://vantecindust.co.uk/product/brass-gate-valve-pn16-non-rising-stem-vag403b/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAG403B.pdf"},"x19":{"page":"https://vantecindust.co.uk/product/double-sphere-union-type-rubber-expansion-joint-va8701/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Expansion-Joints-2.0-2.pdf"},"x20":{"page":"https://vantecindust.co.uk/product/single-sphere-rubber-expansion-joint-va8101/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA8101_Single_Sphere_Rubber_Expansion_Joint.pdf"},"x21":{"page":"https://vantecindust.co.uk/product/wafer-double-door-check-valve-va6584/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/FIG.-VA6584.pdf"},"x22":{"page":"https://vantecindust.co.uk/product/dzr-brass-ball-valve-pn25-vab-516/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/DZR-Brass-Ball-Valve-PN25-Fig-VAB516.pdf"},"x23":{"page":"https://vantecindust.co.uk/product/bronze-long-neck-ball-valve-pn40-va229f/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Long-Neck-Ball-Valve-PN40-Fig-VA229F.pdf"},"x24":{"page":"https://vantecindust.co.uk/product/brass-ball-valve-pn25-vab-509/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Brass-Ball-Valve-PN25-Fig-VAB509.pdf"},"x25":{"page":"https://vantecindust.co.uk/product/bronze-two-piece-full-port-ball-valve-pn40-vab-501/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Two-Piece-Full-Port-Ball-Valve-PN40-Fig-VAB501.pdf"},"x26":{"page":"https://vantecindust.co.uk/product/metal-seated-gate-valve-pn16-outside-screw-yoke-rising-stem-va3195/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA3195-Metal-Seated-Gate-Valve-PN16-OSY-Rising-Stem.pdf"},"x27":{"page":"https://vantecindust.co.uk/product/dzr-pressure-reducing-valve-pn25-va1072/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA1072_DZR_Pressure_Reducing_Valve_PN25.pdf"},"x28":{"page":"https://vantecindust.co.uk/product/remote-float-control-valve-va100x/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA100X_Remote_Float_Control_Valve.pdf"},"x29":{"page":"https://vantecindust.co.uk/product/soft-sealing-ball-float-valve-va610/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-23.pdf"},"x30":{"page":"https://vantecindust.co.uk/product/triple-duty-valve-pn16-va1118/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-22-2.pdf"},"x31":{"page":"https://vantecindust.co.uk/product/suction-diffuser-pn16-va7103/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-18.pdf"},"x32":{"page":"https://vantecindust.co.uk/product/pressure-reducing-valve-va720/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.pdf"},"x33":{"page":"https://vantecindust.co.uk/product/double-orifice-air-relief-valve-va910/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-20.pdf"},"x34":{"page":"https://vantecindust.co.uk/product/single-orifice-air-relief-valve-va909/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-19.pdf"},"x35":{"page":"https://vantecindust.co.uk/product/dzr-air-vent-pn16-va705/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/DZR-Air-Vent-PN16-VA705.pdf"},"x36":{"page":"https://vantecindust.co.uk/product/nrs-resilient-seated-gate-valve-pn16-electric-actuator-va3243e/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA3243E-NRS-Resilient-Seated-Gate-Valve-PN16-Electric-Actuator.pdf"},"x37":{"page":"https://vantecindust.co.uk/product/u-bolt-mechanical-tee-vat09u/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_20.pdf"},"x38":{"page":"https://vantecindust.co.uk/product/threaded-reducing-tee-vat07s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_34-2.pdf"},"x39":{"page":"https://vantecindust.co.uk/product/threaded-eccentric-reducer-vat18s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_43.pdf"},"x40":{"page":"https://vantecindust.co.uk/product/threaded-concentric-reducer-vat11s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_39-1.pdf"},"x41":{"page":"https://vantecindust.co.uk/product/split-flange-vat13/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_44.pdf"},"x42":{"page":"https://vantecindust.co.uk/product/rigid-coupling-vat01/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_15.pdf"},"x43":{"page":"https://vantecindust.co.uk/product/mechanical-tee-threaded-vat09s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_22.pdf"},"x44":{"page":"https://vantecindust.co.uk/product/mechanical-tee-grooved-vat09/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_24.pdf"},"x45":{"page":"https://vantecindust.co.uk/product/grooved-tee-vat05/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_32.pdf"},"x46":{"page":"https://vantecindust.co.uk/product/grooved-reducing-tee-vat07/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_35.pdf"},"x47":{"page":"https://vantecindust.co.uk/product/grooved-elbow-90-vat03/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_28.pdf"},"x48":{"page":"https://vantecindust.co.uk/product/grooved-elbow-45-vat04/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_31.pdf"},"x49":{"page":"https://vantecindust.co.uk/product/grooved-elbow-22-5-vat15/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/09/VA-catalog_31.pdf"},"x50":{"page":"https://vantecindust.co.uk/product/grooved-elbow-11-25-vat16/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_30-2.pdf"},"x51":{"page":"https://vantecindust.co.uk/product/grooved-eccentric-reducer-vat18s/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_43.pdf"},"x52":{"page":"https://vantecindust.co.uk/product/grooved-concentric-reducer-vat11/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_37.pdf"},"x53":{"page":"https://vantecindust.co.uk/product/flexible-coupling-vat02/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_14.pdf"},"x54":{"page":"https://vantecindust.co.uk/product/equal-cross-vat10/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/09/VA-catalog_29.pdf"},"x55":{"page":"https://vantecindust.co.uk/product/cap-with-eccentric-hole-vat21/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_46.pdf"},"x56":{"page":"https://vantecindust.co.uk/product/cap-with-concentric-hole-vat20/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_47.pdf"},"x57":{"page":"https://vantecindust.co.uk/product/cap-vat06/","ds":"https://vantecindust.co.uk/wp-content/uploads/2025/09/VA-catalog_30.pdf"},"x58":{"page":"https://vantecindust.co.uk/product/adaptor-flange-vat08/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/12/VA-catalog_45.pdf"},"x59":{"page":"https://vantecindust.co.uk/product/stainless-steel-mete-ring-station-va2000/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Acessories-2.0-5.pdf"},"x60":{"page":"https://vantecindust.co.uk/product/butterfly-double-regulating-valve-pn16-va260/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA260-Butterfly-Double-Regulating-Valve-PN16.pdf"},"x61":{"page":"https://vantecindust.co.uk/product/double-eccentric-butterfly-valve-pn16-va2109/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2109.pdf"},"x62":{"page":"https://vantecindust.co.uk/product/lug-type-butterfly-valve-pn16-gear-operated-va2504g/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-9.pdf"},"x63":{"page":"https://vantecindust.co.uk/product/ductile-iron-globe-valve-pn16-val412/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-29.pdf"},"x64":{"page":"https://vantecindust.co.uk/product/bronze-globe-valve-pn20-val-609/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAL609-Bronze-Globe-Valve-PN20.pdf"},"x65":{"page":"https://vantecindust.co.uk/product/silent-check-valve-pn16-va5106/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-15.pdf"},"x66":{"page":"https://vantecindust.co.uk/product/bronze-y-type-strainer-pn20-vas602/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Y-Type-Strainer-PN20-Fig-VAS602.pdf"},"x67":{"page":"https://vantecindust.co.uk/product/dzr-brass-y-type-strainer-pn20-vas-609/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Copper-Alloy-2.0-21.pdf"},"x68":{"page":"https://vantecindust.co.uk/product/ductile-iron-y-typ-e-strainer-pn16-varv4/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-17.pdf"},"x69":{"page":"https://vantecindust.co.uk/product/resilient-seated-gate-valve-pn25-non-rising-stem-nrs-va3353/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Iron-2.0-4-Compressed.pdf"},"x70":{"page":"https://vantecindust.co.uk/product/metal-seated-gate-valve-pn16-non-rising-stem-va3552/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VA3552-Metal-Seated-Gate-Valve-PN16.pdf"},"x71":{"page":"https://vantecindust.co.uk/product/resilient-gate-valve-pn16-outside-screw-yoke-va3194/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Iron-2.0-6-Compressed.pdf"},"x72":{"page":"https://vantecindust.co.uk/product/resilient-seated-gate-valve-pn16-non-rising-stem-va3243/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Iron-2.0-2-Compressed.pdf"},"x73":{"page":"https://vantecindust.co.uk/product/bronze-lockshield-gate-valve-pn20-non-rising-stem-vag402l/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/ALL-Copper-Alloy-2.0-7-compressed.pdf"},"x74":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-rising-stem-pn20-var-403/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAR403.pdf"},"x75":{"page":"https://vantecindust.co.uk/product/dzr-brass-gate-valve-pn20-non-rising-stem-vag402d/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAG402D_DZR_Brass_Gate_Valve_PN20.pdf"},"x76":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-pn25-non-rising-stem-vag404/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VAG404_Bronze_Gate_Valve_PN25_Copy.pdf"},"x77":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-pn16-non-rising-stem-vag402/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAG402-Bronze-Gate-Valve-PN16.pdf"},"x78":{"page":"https://vantecindust.co.uk/product/bronze-gate-valve-pn20-non-rising-stem-vag403/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Gate-Valve-PN20-VAG403.pdf"},"x79":{"page":"https://vantecindust.co.uk/product/ductile-iron-swing-check-valve-pn16-va5108/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA51-10-1.pdf"},"x80":{"page":"https://vantecindust.co.uk/product/ductile-iron-swing-check-valve-pn16-fig-vah4x/","ds":"https://vantecindust.co.uk/wp-content/uploads/2024/01/WRAS-Vantec-Industria-CHECK-VALVE-1.pdf"},"x81":{"page":"https://vantecindust.co.uk/product/bronze-swing-check-valve-pn20-vac703/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/ALL-Copper-Alloy-2.0-9.pdf"},"x82":{"page":"https://vantecindust.co.uk/product/brass-check-valve-pn20-vac715/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/NEW-product-10B.pdf"},"x83":{"page":"https://vantecindust.co.uk/product/bronze-y-type-check-valve-pn20-vac708/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Copper-Alloy-2.0-14.pdf"},"x84":{"page":"https://vantecindust.co.uk/product/dzr-brass-swing-check-valve-pn20-vac717/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/10/VAC717-DZR-Brass-Swing-Check-Valve-PN20.pdf"},"x85":{"page":"https://vantecindust.co.uk/product/center-line-butter-y-valve-va2107/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2107-Center-Line-Butterfly-Valve.pdf"},"x86":{"page":"https://vantecindust.co.uk/product/double-eccentric-butterfly-valve-pn16-va210/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-11.pdf"},"x87":{"page":"https://vantecindust.co.uk/product/wafer-butter-y-valve-pn16-va2302-va2302g/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2302-VA2302G-Wafer-Butterfly-Valve-PN16-1.pdf"},"x88":{"page":"https://vantecindust.co.uk/product/lug-type-butterfly-valve-pn16-va2504/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/VA2504-LUG-Type-Butterfly-Valve-PN16.pdf"},"x89":{"page":"https://vantecindust.co.uk/product/ductile-iron-flanged-ball-valve-pn16-va-4102/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-16.pdf"},"x90":{"page":"https://vantecindust.co.uk/product/va0108-fixed-orofice-double-regulating-valve-pn25/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Bronze-Double-Regulating-Valve-PN25-Fixed-Orifice-VA0108.pdf"},"x91":{"page":"https://vantecindust.co.uk/product/variable-orifice-double-regulating-valve-va1209/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/All-Iron-2.0-21.pdf"},"x92":{"page":"https://vantecindust.co.uk/product/fan-coil-hoses-dielectric-va352/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Hoses_Optimized.pdf"},"x93":{"page":"https://vantecindust.co.uk/product/stainless-steel-expansion-joints/","ds":""},"x94":{"page":"https://vantecindust.co.uk/product/double-sphere-rubber-expansion-joint-va8102/","ds":"https://vantecindust.co.uk/wp-content/uploads/2026/09/Expansion-Joints-2.0-3.pdf"}};
+const SLOTS = ['iso','strainer','nonreturn','control','air','expansion'];
+const SLOT_OF_FAMILY = { gate:['iso'], ball:['iso'], butterfly:['iso'], check:['nonreturn'],
+  strainers:['strainer'], air:['air'], expansion:['expansion'], general:['control'] };
+const state = {
+  lang: localStorage.getItem('specline-lang') || 'ar',
+  muted: localStorage.getItem('specline-muted') === '1',
+  products: [], specs: {}, supp: {}, kbText: '', index: [],
+  duty: { medium:'water', dn:100, pbar:16, conn:'' },
+  picks: {}, locked: {}, exceeded: {},
+  activeSlot: 'iso', selected: null, regCat: 'all', regQuery: '',
+  audio: null, audioKey: null, built: false, whyOpen: false
+};
+/* ---------- normalization (spec-exact, reused from the verified build) ---------- */
+function norm(s){
+  s = String(s == null ? '' : s);
+  s = s.replace(/[\u064B-\u0652\u0670]/g,'')           // tashkeel
+       .replace(/\u0640/g,'')                            // tatweel
+       .replace(/[\u0622\u0623\u0625\u0671]/g,'\u0627')  // آ أ إ ٱ -> ا
+       .replace(/\u0629/g,'\u0647')                      // ة -> ه
+       .replace(/\u0649/g,'\u064A')                      // ى -> ي
+       .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0)-0x660))
+       .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0)-0x6F0));
+  return s.toLowerCase();
+}
+const squash = s => norm(s).replace(/[-\s]+/g,'');
+function toks(s){ return norm(s).split(/[^a-z0-9\u0600-\u06FF]+/).filter(Boolean); }
+function parseSupp(text){ /* per-product datasheet supplement lines: "...(x12): specs..." */
+  state.supp = {};
+  for (const line of String(text).split('\n')){
+    const m = line.match(/\((p\d+|x\d+)\)\s*[:：]\s*(.+)$/);
+    if (m) state.supp[m[1]] = (state.supp[m[1]] ? state.supp[m[1]] + '\n' : '') + m[2].trim();
+  }
+}
+function buildIndex(){
+  state.index = state.products.map(p => {
+    const intro = (p.intro || '') + ' ' + (p.intro_en || '');
+    const supp = state.supp[p.id] || '';
+    return { p, nName: norm(p.name), nKw: norm((p.keywords || []).join(' ')),
+      nIntro: norm(intro), nSupp: norm(supp), sq: squash(p.name) + ' ' + squash((p.keywords || []).join(' ')) };
+  });
+}
+/* ---------- spec status: 3-state from field completeness (verified derivation) ---------- */
+const SPEC_RE = /(DN\s*\d|PN\s*\d|\d+(?:\.\d+)?\s*(?:bar|بار|°C|درجة|mm|مم|inch|بوصة|متر|kg|كجم))/gi;
+function specSignals(txt){ const m = String(txt || '').match(SPEC_RE); return m ? m.length : 0; }
+function statusOf(p){
+  const txt = (p.intro || '') + ' ' + (state.supp[p.id] || '');
+  const sig = specSignals(txt);
+  if (sig >= 3 && txt.trim().length >= 150) return 'verified';
+  if (sig >= 1 || txt.trim().length >= 120) return 'partial';
+  return 'unspec';
+}
+/* ---------- search (verified derivation) ---------- */
+function searchProducts(q, cat){
+  const nq = norm(q).trim(), sq = squash(q);
+  const qt = toks(q).filter(t => t.length >= 2);
+  const out = [];
+  for (const e of state.index){
+    if (cat !== 'all' && !(MEMBERSHIPS[e.p.id] || []).includes(cat)) continue;
+    if (!nq){ out.push({ p: e.p, score: 1 }); continue; }
+    let score = 0;
+    if (sq && e.sq.includes(sq)) score += 50;                     // partial code/name match
+    for (const t of qt){
+      if (e.nName.includes(t)) score += 8;
+      if (e.nKw.includes(t)) score += 6;
+      if (e.nIntro.includes(t)) score += 2;
+      if (e.nSupp.includes(t)) score += 2;
+    }
+    if (score > 0) out.push({ p: e.p, score });
+  }
+  out.sort((a,b) => b.score - a.score);
+  return out.map(x => x.p);
+}
+/* ---------- slots + matching (printed values only) ---------- */
+function slotOf(p){
+  const out = [];
+  for (const f of (MEMBERSHIPS[p.id] || []))
+    for (const s of (SLOT_OF_FAMILY[f] || [])) if (!out.includes(s)) out.push(s);
+  return out;
+}
+function codeOf(p){
+  const m = String(p.name || '').match(/[A-Z]{2,}\d[A-Z0-9]*/);
+  return m ? m[0] : String(p.id || '').toUpperCase();
+}
+/* evaluate one product's PRINTED spec against the duty.
+   Per tested field: 'pass' | 'fail' | 'na' (not printed). Verdict:
+   any fail -> 'fail'; all tested pass -> 'pass'; some pass + some na -> 'partial'; all na -> 'ns'. */
+function evaluate(spec, duty){
+  spec = spec || {};
+  const chk = { pressure:null, dn:null, conn:null };
+  const fails = [];
+  if (duty.pbar != null){
+    if (spec.pmax == null) chk.pressure = 'na';
+    else if (duty.pbar <= spec.pmax) chk.pressure = 'pass';
+    else { chk.pressure = 'fail'; fails.push({ field:'pressure', duty:duty.pbar, printed:spec.pmax }); }
+  }
+  if (duty.dn != null){
+    if (spec.dnmin == null) chk.dn = 'na';
+    else if (duty.dn >= spec.dnmin && duty.dn <= spec.dnmax) chk.dn = 'pass';
+    else { chk.dn = 'fail'; fails.push({ field:'dn', duty:duty.dn, lo:spec.dnmin, hi:spec.dnmax }); }
+  }
+  if (duty.conn){
+    if (!spec.conn) chk.conn = 'na';
+    else if (spec.conn === duty.conn) chk.conn = 'pass';
+    else { chk.conn = 'fail'; fails.push({ field:'conn', duty:duty.conn, printed:spec.conn }); }
+  }
+  const tested = [chk.pressure, chk.dn, chk.conn].filter(v => v !== null);
+  let verdict;
+  if (fails.length) verdict = 'fail';
+  else if (tested.length && tested.every(v => v === 'pass')) verdict = 'pass';
+  else if (tested.some(v => v === 'pass')) verdict = 'partial';
+  else verdict = 'ns';
+  return { chk, fails, verdict };
+}
+function rankKey(r, duty){
+  const spec = r.spec || {};
+  const tier = r.ev.verdict === 'pass' ? 0 : 1;
+  const pSlack = (spec.pmax != null && duty.pbar != null) ? (spec.pmax - duty.pbar) : 99999;
+  const dnSpan = (spec.dnmin != null) ? (spec.dnmax - spec.dnmin) : 999999;
+  return [tier, pSlack, dnSpan, r.p.id];
+}
+function solveSlot(slotKey, products, specs, duty){
+  const rows = [];
+  for (const p of products){
+    if (!slotOf(p).includes(slotKey)) continue;
+    const spec = specs[p.id] || {};
+    rows.push({ p, spec, ev: evaluate(spec, duty) });
+  }
+  const eligible = rows.filter(r => r.ev.verdict === 'pass' || r.ev.verdict === 'partial');
+  eligible.sort((a,b) => {
+    const ka = rankKey(a, duty), kb = rankKey(b, duty);
+    for (let i = 0; i < ka.length; i++){ if (ka[i] < kb[i]) return -1; if (ka[i] > kb[i]) return 1; }
+    return 0;
+  });
+  return {
+    rows,
+    best: eligible.length ? eligible[0] : null,
+    eligible,
+    ns: rows.filter(r => r.ev.verdict === 'ns'),
+    excluded: rows.filter(r => r.ev.verdict === 'fail')
+  };
+}
+/* ---------- duty sentence: narrow deterministic grammar ---------- */
+function parseSentence(s){
+  const t = ' ' + norm(s) + ' ';
+  const out = {};
+  let m = t.match(/dn\s?(\d+)/) || t.match(/قطر\s?(\d+)/);
+  if (m) out.dn = +m[1];
+  m = t.match(/(\d+(?:\.\d+)?)\s*(?:bar|بار)/) || t.match(/pn\s?(\d+)/) || t.match(/ضغط\s?(\d+(?:\.\d+)?)/);
+  if (m) out.pbar = +m[1];
+  const med = [['water',/(مياه|ماء|water)/],['steam',/(بخار|steam)/],['oil',/(زيت|oil)/],
+               ['gas',/(غاز|\bgas\b)/],['air',/(هواء|\bair\b)/]];
+  for (const [k,re] of med) if (re.test(t)){ out.medium = k; break; }
+  const con = [['grooved',/(مخدود|grooved)/],['threaded',/(ملولب|thread)/],['flanged',/(فلنج|flang)/],
+               ['wafer',/(ويفر|wafer)/],['lug',/(لاج|\blug\b)/]];
+  for (const [k,re] of con) if (re.test(t)){ out.conn = k; break; }
+  return out;
+}
+function composeSentence(duty, s){
+  const parts = [s.lineWord + ' ' + s.medNames[duty.medium]];
+  if (duty.dn != null) parts.push('DN' + duty.dn);
+  if (duty.pbar != null) parts.push(duty.pbar + ' ' + s.barWord);
+  if (duty.conn) parts.push(s.connSentence[duty.conn]);
+  return parts.join(s.sep);
+}
+/* === UI === */
+/* ================= PART B — UI ================= */
+const STR = {
+ar:{ title:'خط المواصفات', sub:'صِف واجب الخط، والصفحة تبني الخط من منتجات فانتك الموثقة.',
+  dutyT:'واجب الخط', dutyHint:'اكتب الواجب في جملة أو استخدم الرقائق؛ الاثنان متزامنان. المطابقة على القيم المطبوعة في الداتاشيت فقط: الضغط والقطر والتوصيلة. الوسط يُسجَّل في المواصفة ولا يُطابَق، لأنه غير مطبوع كحقل في الداتاشيت.',
+  sentencePh:'مثال: خط مياه، DN100، 16 بار، وصلات مخدودة', build:'ابنِ خطي', reset:'إعادة تعيين',
+  labMedium:'الوسط', labDN:'القطر DN', labPN:'ضغط التشغيل (بار)', labConn:'التوصيلة',
+  schemT:'مخطط الخط', dogRole:'مهندس الموقع', clipT:'الكليب بورد — مواصفة الخط الحية',
+  listen:'استمع', gotoBom:'مواصفة الخط الكاملة', altT:'البدائل المرشحة', whyBtn:'لماذا لا؟ — المنتجات المستبعدة',
+  slotAuto:'الحل التلقائي', evT:'دليل المنتج — الداتاشيت',
+  evEmpty:'اختر منتجًا من المخطط أو البدائل أو السجل لعرض حقول الداتاشيت المطبوعة.',
+  bomT:'مواصفة الخط — قائمة المواد', regT:'سجل المنتجات — 105 منتجات',
+  regPh:'ابحث بالاسم أو الكود… (مثال: VA1120 أو محبس بوابة)',
+  foot:'كل قيمة في هذه الصفحة مطبوعة في داتاشيت فانتك الرسمي أو غير مذكورة. لا تُخترع مواصفات، ولا تُنقل بين المنتجات.',
+  count:(n)=>'105 منتجًا موثقًا · ' + n + ' بحقول مطبوعة',
+  lineWord:'خط', barWord:'بار', sep:'، ',
+  medNames:{water:'مياه',steam:'بخار',oil:'زيت',gas:'غاز',air:'هواء'},
+  connNames:{'':'أي توصيلة',threaded:'ملولبة',grooved:'مخدودة',flanged:'فلنجات',wafer:'ويفر',lug:'لاج',union:'يونيون'},
+  connSentence:{threaded:'توصيلة ملولبة',grooved:'وصلات مخدودة',flanged:'توصيلة فلنجات',wafer:'توصيلة ويفر',lug:'توصيلة لاج',union:'توصيلة يونيون'},
+  slotNames:{iso:'عزل',strainer:'مصفاة',nonreturn:'عدم رجوع',control:'تنظيم وتحكم',air:'تفريغ هواء',expansion:'تمدد'},
+  src:'المصدر', dst:'الوجهة',
+  vPass:'مطابق', vPartial:'مطابق جزئيًا', vNs:'غير مذكور', vFail:'متجاوز', vNone:'بدون اختيار',
+  noMatch:'لا يوجد منتج مطابق ضمن 105 منتجات', noMatchShort:'لا مطابق',
+  notSpec:'غير مذكور في الداتاشيت', notSpecShort:'غير مذكور',
+  fPressure:'أقصى ضغط مطبوع', fTemp:'الحرارة المطبوعة', fSize:'المقاس المطبوع', fConn:'التوصيلة', fMat:'المواد المطبوعة', fStd:'المعايير المطبوعة',
+  bar:'بار', deg:'°C',
+  srcDs:'المصدر: داتاشيت فانتك الرسمي', dsBtn:'الداتاشيت', pageBtn:'صفحة المنتج', suppT:'من ملحق الداتاشيت',
+  inspect:'فحص', swap:'استبدال', useIn:'استخدام في الخط', current:'الحالي', manual:'اختيار يدوي',
+  nsGroup:'غير مذكور في الداتاشيت — لا يُعدّ مطابقًا',
+  altEmpty:'لا بدائل بقيم مطبوعة مطابقة لهذه الوظيفة عند هذا الواجب.',
+  whyEmpty:'لا منتجات مستبعدة في هذه الوظيفة عند هذا الواجب.',
+  whyPressure:(d,p)=>'الضغط المطبوع ' + p + ' بار < ضغط التشغيل ' + d + ' بار',
+  whyDN:(d,lo,hi)=>'النطاق المطبوع DN' + lo + '–DN' + hi + ' لا يشمل DN' + d,
+  whyConn:(d,p)=>'التوصيلة المطبوعة «' + p + '» ≠ المطلوبة «' + d + '»',
+  diagPressure:(d,p)=>'ضغط التشغيل ' + d + ' بار > أقصى ضغط مطبوع: ' + p + ' بار — متجاوز',
+  diagDN:(d,lo,hi)=>'قطر التشغيل DN' + d + ' خارج النطاق المطبوع DN' + lo + '–DN' + hi + ' — متجاوز',
+  diagConn:(d,p)=>'التوصيلة المطلوبة «' + d + '» ≠ المطبوعة «' + p + '» — لا تطابق',
+  exceededAuto:'القيمة متجاوزة — يُستبدل تلقائيًا بالبديل المؤهل.',
+  exceededManual:'القيمة متجاوزة عند هذا الواجب — اختيار يدوي محفوظ. استبدله من البدائل أو فعّل الحل التلقائي.',
+  findComplete:(a,b)=>'الخط مكتمل: ' + a + ' من ' + b + ' وظائف مملوءة بقيم مطبوعة. المصدر: الداتاشيت.',
+  findPartial:(a,b)=>'الخط جزئي: ' + a + ' من ' + b + ' وظائف مملوءة. الوظائف الباقية بلا منتج مطابق مطبوع.',
+  findNomatch:(slot)=>'الوظيفة «' + slot + '»: لا يوجد منتج مطابق ضمن 105 منتجات عند هذا الواجب.',
+  gaugeWeak:(v,cd)=>'أضعف حلقة مطبوعة في الخط: ' + v + ' بار (' + cd + ')',
+  gaugeNone:'لا تقييم ضغط مطبوعًا في الخط الحالي — العداد بلا مرجع مطبوع.',
+  gaugeDuty:(v)=>'ضغط التشغيل: ' + v + ' بار',
+  flowOn:'التدفق: يعمل على كامل الخط.', flowStop:(slot)=>'التدفق: متوقف عند وظيفة «' + slot + '».',
+  parsedOk:(list)=>'تمت قراءة: ' + list.join('، '),
+  parsedNone:'لا قيم مقروءة في الجملة — الرقائق لم تتغير.',
+  badNum:'قيمة رقمية غير صالحة — أُعيدت القيمة السابقة.',
+  bomDuty:(d,dt)=>'الواجب: وسط «' + d.m + '» · DN' + d.dn + ' · ' + d.p + ' بار · ' + d.c + ' — ' + dt,
+  bomCols:['الوظيفة','المنتج','القيم المطبوعة','فحص الواجب مقابل التقييم'],
+  chkPass:'مطابق — كل القيم المختبرة مطبوعة ومغطاة',
+  chkPartial:(f)=>'مطابق جزئيًا — حقول غير مذكورة: ' + f,
+  chkNs:'غير مذكور — لا يُعدّ مطابقًا',
+  chkFail:'متجاوز — انظر التشخيص',
+  bomSrcLine:'كل قيمة أعلاه من الداتاشيت الرسمي للمنتج. الحالة قابلة للمشاركة من رابط الصفحة.',
+  print:'طباعة', csv:'تصدير CSV', copyLink:'نسخ رابط الحالة', copied:'اتنسخ الرابط',
+  showing:(a,b)=>'ظاهر ' + a + ' من ' + b + ' منتج',
+  verified:'موثّق', partialS:'جزئي', unspecS:'غير مذكور',
+  connPiece:'قطعة توصيلة',
+  voicePrep:'الصوت بيُجهَّز — كليبات المعلق العربي في الطريق',
+  muteOn:'الصوت مكتوم', muteOff:'الصوت يعمل',
+  slotOf:'وظيفة', inLine:'في الخط',
+  fieldsNsList:(f)=>'حقول غير مذكورة: ' + f
+},
+en:{ title:'The Spec Line', sub:'Describe the line duty, and the page builds the line from documented VANTEC products.',
+  dutyT:'Line duty', dutyHint:'Type the duty as one sentence or use the chips; the two stay in sync. Matching uses printed datasheet values only: pressure, size and connection. The medium is recorded in the specification and is not matched, because it is not a printed datasheet field.',
+  sentencePh:'Example: water line, DN100, 16 bar, grooved connections', build:'Build my line', reset:'Reset',
+  labMedium:'Medium', labDN:'Size DN', labPN:'Operating pressure (bar)', labConn:'Connection',
+  schemT:'Line schematic', dogRole:'Site engineer', clipT:'Clipboard — live line specification',
+  listen:'Listen', gotoBom:'Full line specification', altT:'Ranked alternatives', whyBtn:'Why not? — excluded products',
+  slotAuto:'Auto-solve', evT:'Product evidence — the datasheet',
+  evEmpty:'Select a product from the schematic, the alternatives or the register to view its printed datasheet fields.',
+  bomT:'Line specification — bill of materials', regT:'Product register — 105 products',
+  regPh:'Search by name or code… (example: VA1120 or gate valve)',
+  foot:'Every value on this page is printed in the official VANTEC datasheet, or is not specified. No specification is invented, and none is transferred between products.',
+  count:(n)=>'105 documented products · ' + n + ' with printed fields',
+  lineWord:'', barWord:'bar', sep:', ',
+  medNames:{water:'Water',steam:'Steam',oil:'Oil',gas:'Gas',air:'Air'},
+  connNames:{'':'Any connection',threaded:'Threaded',grooved:'Grooved',flanged:'Flanged',wafer:'Wafer',lug:'Lug',union:'Union'},
+  connSentence:{threaded:'threaded connection',grooved:'grooved connections',flanged:'flanged connection',wafer:'wafer connection',lug:'lug connection',union:'union connection'},
+  slotNames:{iso:'Isolation',strainer:'Strainer',nonreturn:'Non-return',control:'Regulation / Control',air:'Air release',expansion:'Expansion'},
+  src:'Source', dst:'Destination',
+  vPass:'Match', vPartial:'Partial match', vNs:'Not specified', vFail:'Exceeded', vNone:'No selection',
+  noMatch:'No matching product among the 105', noMatchShort:'No match',
+  notSpec:'Not specified in the datasheet', notSpecShort:'Not specified',
+  fPressure:'Max printed pressure', fTemp:'Printed temperature', fSize:'Printed size', fConn:'Connection', fMat:'Printed materials', fStd:'Printed standards',
+  bar:'bar', deg:'°C',
+  srcDs:'Source: official VANTEC datasheet', dsBtn:'Datasheet', pageBtn:'Product page', suppT:'From the datasheet supplement',
+  inspect:'Inspect', swap:'Swap in', useIn:'Use in line', current:'Current', manual:'Manual pick',
+  nsGroup:'Not specified in the datasheet — never counts as a match',
+  altEmpty:'No alternatives with printed matching values for this function at this duty.',
+  whyEmpty:'No excluded products in this function at this duty.',
+  whyPressure:(d,p)=>'Printed pressure ' + p + ' bar < duty ' + d + ' bar',
+  whyDN:(d,lo,hi)=>'Printed range DN' + lo + '–DN' + hi + ' does not cover DN' + d,
+  whyConn:(d,p)=>'Printed connection "' + p + '" ≠ required "' + d + '"',
+  diagPressure:(d,p)=>'Operating pressure ' + d + ' bar > Max printed rating: ' + p + ' bar — Exceeded',
+  diagDN:(d,lo,hi)=>'Operating size DN' + d + ' is outside the printed range DN' + lo + '–DN' + hi + ' — Exceeded',
+  diagConn:(d,p)=>'Required connection "' + d + '" ≠ printed "' + p + '" — No match',
+  exceededAuto:'Rating exceeded — auto-replaced by the qualified alternative.',
+  exceededManual:'Rating exceeded at this duty — manual pick kept. Swap it from the alternatives or enable auto-solve.',
+  findComplete:(a,b)=>'Line complete: ' + a + ' of ' + b + ' functions filled with printed values. Source: the datasheets.',
+  findPartial:(a,b)=>'Line partial: ' + a + ' of ' + b + ' functions filled. The remaining functions have no printed match.',
+  findNomatch:(slot)=>'Function "' + slot + '": no matching product among the 105 at this duty.',
+  gaugeWeak:(v,cd)=>'Weakest printed link in the line: ' + v + ' bar (' + cd + ')',
+  gaugeNone:'No printed pressure rating in the current line — the gauge has no printed reference.',
+  gaugeDuty:(v)=>'Operating pressure: ' + v + ' bar',
+  flowOn:'Flow: running along the full line.', flowStop:(slot)=>'Flow: stopped at function "' + slot + '".',
+  parsedOk:(list)=>'Parsed: ' + list.join(', '),
+  parsedNone:'No values read in the sentence — the chips are unchanged.',
+  badNum:'Invalid numeric value — the previous value was restored.',
+  bomDuty:(d,dt)=>'Duty: medium "' + d.m + '" · DN' + d.dn + ' · ' + d.p + ' bar · ' + d.c + ' — ' + dt,
+  bomCols:['Function','Product','Printed values','Duty vs rating check'],
+  chkPass:'Match — every tested value is printed and covered',
+  chkPartial:(f)=>'Partial match — fields not specified: ' + f,
+  chkNs:'Not specified — never counts as a match',
+  chkFail:'Exceeded — see the diagnostic',
+  bomSrcLine:'Every value above is from the product\u2019s official datasheet. This state is shareable from the page URL.',
+  print:'Print', csv:'Export CSV', copyLink:'Copy state link', copied:'Link copied',
+  showing:(a,b)=>'Showing ' + a + ' of ' + b + ' products',
+  verified:'Verified', partialS:'Partial', unspecS:'Not specified',
+  connPiece:'Connection piece',
+  voicePrep:'Voice is being prepared — the Arabic narrator clips are on the way',
+  muteOn:'Sound muted', muteOff:'Sound on',
+  slotOf:'Function', inLine:'In line',
+  fieldsNsList:(f)=>'Fields not specified: ' + f
+}};
+const S = () => STR[state.lang];
+const $ = s => document.querySelector(s);
+function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+let toastT = null;
+function toast(t){ const n = $('#toast'); n.textContent = t; n.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>n.classList.remove('on'), 3200); }
+function fmt(n){ return n == null ? null : (Math.round(n*100)/100).toString(); }
+function specP(spec){ return spec && spec.pmax != null ? fmt(spec.pmax) : null; }
+function specT(spec){
+  if (!spec) return null;
+  if (spec.tmin != null && spec.tmax != null) return spec.tmin + '…' + spec.tmax;
+  if (spec.tmax != null) return '≤ ' + spec.tmax;
+  if (spec.tmin != null) return '≥ ' + spec.tmin;
+  return null;
+}
+function specDN(spec){ return spec && spec.dnmin != null ? 'DN' + spec.dnmin + '–' + spec.dnmax : null; }
+function ratingLine(spec){
+  const s = S(), parts = [];
+  const p = specP(spec); if (p) parts.push('PN' + p);
+  const d = specDN(spec); if (d) parts.push(d);
+  return parts.length ? parts.join(' · ') : s.notSpecShort;
+}
+function failText(f){
+  const s = S();
+  if (f.field === 'pressure') return s.whyPressure(fmt(f.duty), fmt(f.printed));
+  if (f.field === 'dn') return s.whyDN(f.duty, f.lo, f.hi);
+  return s.whyConn(s.connNames[f.duty] || f.duty, s.connNames[f.printed] || f.printed);
+}
+function diagText(f){
+  const s = S();
+  if (f.field === 'pressure') return s.diagPressure(fmt(f.duty), fmt(f.printed));
+  if (f.field === 'dn') return s.diagDN(f.duty, f.lo, f.hi);
+  return s.diagConn(s.connNames[f.duty] || f.duty, s.connNames[f.printed] || f.printed);
+}
+function verdictBadge(v){
+  const s = S();
+  if (v === 'pass') return ['pass', s.vPass];
+  if (v === 'partial') return ['partial', s.vPartial];
+  if (v === 'ns') return ['ns', s.vNs];
+  if (v === 'fail') return ['fail', s.vFail];
+  return ['none', s.vNone];
+}
+function setDog(pose){
+  document.querySelectorAll('.dogbox img.pose').forEach(im => im.classList.toggle('on', im.dataset.pose === pose));
+}
+/* ---------- data loading ---------- */
+async function getJSON(f){ try { const r = await fetch(f + V); return r.ok ? await r.json() : null; } catch(e){ return null; } }
+async function loadData(){
+  const [kb, kbx, imgs, a1, a2, a3, bg, specs] = await Promise.all([
+    getJSON('kb.json'), getJSON('kb-ext.json'), getJSON('kb-products-1.json'),
+    getJSON('art1.json'), getJSON('art2.json'), getJSON('art3.json'), getJSON('bg.json'),
+    getJSON('specs.json')]);
+  const prods = [];
+  if (kb && kb.products) prods.push(...kb.products);
+  if (kbx && kbx.products) prods.push(...kbx.products);
+  state.products = prods;
+  state.specs = specs || {};
+  state.kbText = ((kb && kb.text) || '') + '\n' + ((kbx && kbx.text) || '');
+  parseSupp(state.kbText);
+  if (imgs) for (const p of prods) if (imgs[p.id]) p._img = imgs[p.id];
+  buildIndex();
+  const ART = Object.assign({}, a1, a2, a3);
+  document.querySelectorAll('.dogbox img.pose').forEach(im => {
+    const k = im.dataset.pose; if (ART[k]) im.src = 'data:image/webp;base64,' + ART[k]; });
+  setDog('rest');
+  const bd = $('#schemPanel'); if (bg && bg.bg) bd.style.backgroundImage = 'none';
+}
+/* ---------- hash state ---------- */
+function writeHash(){
+  try {
+    const o = { d: state.duty, k: state.picks, l: Object.keys(state.locked).filter(k => state.locked[k]), g: state.lang };
+    history.replaceState(null, '', '#s=' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))));
+  } catch(e){}
+}
+function readHash(){
+  try {
+    const m = location.hash.match(/#s=([A-Za-z0-9+/=]+)/);
+    if (!m) return;
+    const o = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+    if (o.d) state.duty = Object.assign(state.duty, o.d);
+    if (o.k) state.picks = o.k;
+    if (Array.isArray(o.l)) for (const k of o.l) state.locked[k] = true;
+    if (o.g && STR[o.g]) state.lang = o.g;
+  } catch(e){}
+}
+/* ---------- solver ---------- */
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resolveAll(){
+  state.solutions = {};
+  for (const slot of SLOTS){
+    const sol = solveSlot(slot, state.products, state.specs, state.duty);
+    state.solutions[slot] = sol;
+    const curId = state.picks[slot];
+    const cur = curId ? state.products.find(p => p.id === curId) : null;
+    if (cur){
+      const ev = evaluate(state.specs[cur.id] || {}, state.duty);
+      if (ev.verdict === 'fail'){
+        if (state.locked[slot]){
+          state.exceeded[slot] = { id: cur.id, ev, locked: true };
+        } else if (!state.exceeded[slot] || state.exceeded[slot].id !== cur.id){
+          /* Gemini snap: hold the exceeded state on screen, then the valve slides out
+             and the qualified alternative slides in (Claude re-solve). */
+          const exObj = { id: cur.id, ev, transient: true };
+          state.exceeded[slot] = exObj;
+          const bestId = sol.best ? sol.best.p.id : null;
+          setTimeout(() => {
+            if (state.exceeded[slot] === exObj){
+              state.picks[slot] = bestId; delete state.exceeded[slot]; renderAll();
+            }
+          }, REDUCED ? 80 : 1600);
+        }
+        continue;
+      }
+      if (state.exceeded[slot] && state.exceeded[slot].id === cur.id) delete state.exceeded[slot];
+      continue; /* still eligible: keep the current pick */
+    }
+    state.picks[slot] = sol.best ? sol.best.p.id : null;
+  }
+  const ex = SLOTS.find(x => state.exceeded[x]);
+  if (ex) state.activeSlot = ex;
+}
+function slotState(slot){
+  if (state.exceeded[slot]) return 'exceeded';
+  const id = state.picks[slot];
+  if (!id) return 'empty';
+  const p = state.products.find(x => x.id === id);
+  if (!p) return 'empty';
+  const v = evaluate(state.specs[id] || {}, state.duty).verdict;
+  return v === 'pass' ? 'filled' : (v === 'partial' ? 'partial' : 'ns');
+}
+function currentPick(slot){
+  const ex = state.exceeded[slot];
+  const id = ex ? ex.id : state.picks[slot];
+  return id ? state.products.find(p => p.id === id) || null : null;
+}
+function weakestLink(){
+  let best = null;
+  for (const slot of SLOTS){
+    const p = currentPick(slot);
+    if (!p) continue;
+    const sp = state.specs[p.id] || {};
+    if (sp.pmax != null && (!best || sp.pmax < best.v)) best = { v: sp.pmax, code: codeOf(p) };
+  }
+  return best;
+}
+/* ---------- schematic (SVG) ---------- */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs){
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+function slotX(i){
+  const ltr = 100 + i * 200;
+  return state.lang === 'ar' ? 1200 - ltr : ltr;
+}
+const GLYPHS = {
+  iso: 'M-26,-20 L26,20 M26,-20 L-26,20 M-26,-20 H26 M-26,20 H26 M0,-20 V-34 M-11,-34 H11',
+  strainer: 'M-28,0 H-10 M10,0 H28 M-14,-18 L0,2 L14,-18 M0,2 V20 M-9,20 H9',
+  nonreturn: 'M-24,-18 V18 L24,0 Z M24,-18 V18',
+  control: 'M-26,-20 L26,20 M26,-20 L-26,20 M-26,-20 H26 M-26,20 H26 M0,-20 V-28 M-15,-28 A15,9 0 0 1 15,-28',
+  air: 'M-28,0 H-6 M6,0 H28 M0,0 V-22',
+  expansion: 'M-28,0 L-19,-13 L-10,0 L-1,-13 L8,0 L17,-13 L28,0'
+};
+function renderSchematic(){
+  const s = S(), svg = $('#schemSvg');
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const Y = 150;
+  const xs = SLOTS.map((_, i) => slotX(i));
+  const x0 = Math.min(...xs) - 78, x1 = Math.max(...xs) + 78;
+  svg.appendChild(svgEl('line', { x1: x0, y1: Y, x2: x1, y2: Y, 'class': 'pipe' }));
+  /* segment failure glow */
+  for (let i = 0; i < SLOTS.length - 1; i++){
+    if (state.exceeded[SLOTS[i]] || state.exceeded[SLOTS[i + 1]]){
+      svg.appendChild(svgEl('line', { x1: xs[i], y1: Y, x2: xs[i + 1], y2: Y, 'class': 'segfail' }));
+    }
+  }
+  /* flow: runs from the source edge to the last consecutively filled slot */
+  let k = 0;
+  while (k < SLOTS.length && !state.exceeded[SLOTS[k]] && state.picks[SLOTS[k]]) k++;
+  if (k > 0){
+    const fx = xs[k - 1];
+    svg.appendChild(svgEl('line', { x1: x0, y1: Y, x2: fx, y2: Y, 'class': 'flow',
+      style: state.lang === 'ar' ? 'animation-direction:reverse' : '' }));
+  }
+  const srcX = state.lang === 'ar' ? x1 : x0, dstX = state.lang === 'ar' ? x0 : x1;
+  const tSrc = svgEl('text', { x: srcX, y: Y - 66, 'text-anchor': 'middle', 'class': 'ratetx' }); tSrc.textContent = s.src; svg.appendChild(tSrc);
+  const tDst = svgEl('text', { x: dstX, y: Y - 66, 'text-anchor': 'middle', 'class': 'ratetx' }); tDst.textContent = s.dst; svg.appendChild(tDst);
+  SLOTS.forEach((slot, i) => {
+    const x = xs[i], st = slotState(slot), p = currentPick(slot);
+    const g = svgEl('g', { 'class': 'slotzone st-' + st + (state.activeSlot === slot ? ' active' : ''),
+      'data-action': 'slot-select', 'data-slot': slot });
+    g.appendChild(svgEl('rect', { x: x - 88, y: 58, width: 176, height: 186, 'class': 'hit' }));
+    g.appendChild(svgEl('rect', { x: x - 82, y: 64, width: 164, height: 174, 'class': 'activebox' }));
+    const lab = svgEl('text', { x: x, y: 88, 'text-anchor': 'middle', 'class': 'slotlab' });
+    lab.textContent = (i + 1) + ' · ' + s.slotNames[slot]; g.appendChild(lab);
+    const gl = svgEl('g', { transform: 'translate(' + x + ',' + Y + ')' });
+    const path = svgEl('path', { d: GLYPHS[slot], 'class': 'glyph' }); gl.appendChild(path);
+    if (slot === 'air') gl.appendChild(svgEl('circle', { cx: 0, cy: -31, r: 9, 'class': 'glyph' }));
+    g.appendChild(gl);
+    const tag = svgEl('text', { x: x, y: Y + 52, 'text-anchor': 'middle', 'class': 'tagtx' });
+    tag.textContent = p ? codeOf(p) : '—'; g.appendChild(tag);
+    const rate = svgEl('text', { x: x, y: Y + 70, 'text-anchor': 'middle', 'class': 'ratetx' });
+    rate.textContent = p ? ratingLine(state.specs[p.id] || {}) : s.noMatchShort; g.appendChild(rate);
+    if (state.activeSlot === slot){
+      g.appendChild(svgEl('path', { d: 'M' + x + ',252 l-7,12 h14 Z', fill: '#0b5fa5' }));
+      g.appendChild(svgEl('line', { x1: x, y1: 238, x2: x, y2: 252, 'class': 'ptrl' }));
+    }
+    svg.appendChild(g);
+  });
+  renderGauge(k);
+}
+function polar(cx, cy, r, deg){ const a = (deg) * Math.PI / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
+function arcPath(cx, cy, r, a0, a1){
+  const [sx, sy] = polar(cx, cy, r, a0), [ex, ey] = polar(cx, cy, r, a1);
+  return 'M' + sx + ',' + sy + ' A' + r + ',' + r + ' 0 0 1 ' + ex + ',' + ey;
+}
+function renderGauge(flowK){
+  const s = S(), box = $('#gaugeBox'); box.innerHTML = '';
+  const weak = weakestLink();
+  const max = 40, pbar = state.duty.pbar != null ? state.duty.pbar : 0;
+  const svg = svgEl('svg', { viewBox: '0 0 200 118', width: '200', height: '118', 'class': 'gauge' });
+  svg.appendChild(svgEl('path', { d: arcPath(100, 102, 78, 180, 0), fill: 'none', stroke: '#c3ced6', 'stroke-width': 10 }));
+  if (weak && weak.v < max){
+    const a1 = 180 - (weak.v / max) * 180;
+    svg.appendChild(svgEl('path', { d: arcPath(100, 102, 78, a1, 0), fill: 'none', stroke: '#b3261e', 'stroke-width': 10 }));
+  }
+  for (const v of [0, 10, 20, 30, 40]){
+    const [tx, ty] = polar(100, 102, 92, 180 - (v / max) * 180);
+    const t = svgEl('text', { x: tx, y: ty + 4, 'text-anchor': 'middle', 'class': 'ratetx' }); t.textContent = v; svg.appendChild(t);
+  }
+  const ang = 180 - (Math.min(pbar, max) / max) * 180;
+  const [nx, ny] = polar(100, 102, 64, ang);
+  const exceeded = weak && pbar > weak.v;
+  svg.appendChild(svgEl('line', { x1: 100, y1: 102, x2: nx, y2: ny, stroke: exceeded ? '#b3261e' : '#0b5fa5', 'stroke-width': 3.4 }));
+  svg.appendChild(svgEl('circle', { cx: 100, cy: 102, r: 5.5, fill: '#17242f' }));
+  box.appendChild(svg);
+  $('#gaugeNote').textContent = (weak ? s.gaugeWeak(fmt(weak.v), weak.code) : s.gaugeNone) + ' · ' + s.gaugeDuty(fmt(pbar));
+  $('#flowNote').textContent = flowK >= SLOTS.length ? s.flowOn : s.flowStop(S().slotNames[SLOTS[flowK]]);
+  const exSlot = SLOTS.find(x => state.exceeded[x]);
+  const dg = $('#diagLine');
+  if (exSlot){
+    const ex = state.exceeded[exSlot];
+    dg.textContent = diagText(ex.ev.fails[0]);
+    dg.classList.add('on');
+  } else { dg.textContent = ''; dg.classList.remove('on'); }
+}
+/* ---------- dog strip + clipboard ---------- */
+function renderDog(){
+  const s = S();
+  const exSlot = SLOTS.find(x => state.exceeded[x]);
+  setDog(exSlot ? 'eye' : (state.built ? 'hold' : 'point'));
+  const i = SLOTS.indexOf(state.activeSlot);
+  const frac = slotX(i) / 1200;
+  const box = $('#dogBox');
+  box.style.left = 'calc(' + (frac * 100) + '% - 66px)';
+  const filled = SLOTS.filter(x => state.picks[x] && !state.exceeded[x]).length;
+  let f;
+  if (exSlot) f = diagText(state.exceeded[exSlot].ev.fails[0]);
+  else if (filled === SLOTS.length) f = s.findComplete(filled, SLOTS.length);
+  else {
+    const nm = SLOTS.find(x => !state.picks[x]);
+    f = nm ? s.findNomatch(s.slotNames[nm]) : s.findPartial(filled, SLOTS.length);
+  }
+  $('#finding').textContent = f;
+  const tbl = el('table');
+  const hr = el('tr');
+  for (const h of [s.slotOf, 'PN', 'DN']) hr.appendChild(el('th', null, h));
+  tbl.appendChild(hr);
+  for (const slot of SLOTS){
+    const p = currentPick(slot), sp = p ? (state.specs[p.id] || {}) : {};
+    const tr = el('tr');
+    tr.appendChild(el('td', null, s.slotNames[slot]));
+    tr.appendChild(el('td', null, p ? codeOf(p) : '—'));
+    tr.appendChild(el('td', null, p ? (specDN(sp) || s.notSpecShort) : '—'));
+    tbl.appendChild(tr);
+  }
+  const ct = $('#clipTable'); ct.innerHTML = ''; ct.appendChild(tbl);
+}
+/* ---------- slot detail ---------- */
+function specRowHTML(p, ev){
+  const s = S(), spec = state.specs[p.id] || {};
+  const row = el('div', 'specrow');
+  const add = (lab, val, cls) => {
+    const sp = el('span'); sp.appendChild(el('b', null, lab + ': '));
+    const v = el('span', cls || '', val != null ? val : s.notSpecShort); sp.appendChild(v); row.appendChild(sp);
+  };
+  add(s.fPressure, specP(spec) ? specP(spec) + ' ' + s.bar : null, ev ? (ev.chk.pressure === 'pass' ? 'fv-pass' : ev.chk.pressure === 'fail' ? 'fv-fail' : 'fv-ns') : '');
+  add(s.fTemp, specT(spec) ? specT(spec) + s.deg : null, '');
+  add(s.fSize, specDN(spec), ev ? (ev.chk.dn === 'pass' ? 'fv-pass' : ev.chk.dn === 'fail' ? 'fv-fail' : 'fv-ns') : '');
+  add(s.fConn, spec.conn ? (s.connNames[spec.conn] || spec.conn) : null, ev ? (ev.chk.conn === 'pass' ? 'fv-pass' : ev.chk.conn === 'fail' ? 'fv-fail' : 'fv-ns') : '');
+  return row;
+}
+function renderSlotPanel(){
+  const s = S(), slot = state.activeSlot, sol = state.solutions[slot];
+  $('#slotTitle').textContent = s.slotNames[slot];
+  const badge = $('#slotBadge'), st = slotState(slot);
+  const p = currentPick(slot);
+  let bcls = 'none', btxt = s.vNone;
+  if (st === 'exceeded'){ bcls = 'fail'; btxt = s.vFail; }
+  else if (p){ const v = evaluate(state.specs[p.id] || {}, state.duty).verdict; [bcls, btxt] = verdictBadge(v); }
+  else { btxt = s.noMatchShort; }
+  badge.className = 'badge ' + bcls; badge.textContent = btxt;
+  $('#slotAutoBtn').hidden = !state.locked[slot];
+  const host = $('#slotPick'); host.innerHTML = '';
+  if (p){
+    const card = el('div', 'pickcard');
+    const ev = evaluate(state.specs[p.id] || {}, state.duty);
+    card.appendChild(el('div', 'nm', codeOf(p) + ' — ' + p.name));
+    card.appendChild(specRowHTML(p, ev));
+    if (state.exceeded[slot]){
+      card.appendChild(el('div', 'srcline', state.exceeded[slot].locked ? s.exceededManual : s.exceededAuto));
+    }
+    if (state.locked[slot]) card.appendChild(el('span', 'badge partial', s.manual));
+    const acts = el('div'); acts.style.marginTop = '8px'; acts.style.display = 'flex'; acts.style.gap = '6px'; acts.style.flexWrap = 'wrap';
+    const b1 = el('button', 'btn small', s.inspect); b1.dataset.action = 'pick-inspect'; b1.dataset.id = p.id;
+    const b2 = el('button', 'btn ghost small', s.listen); b2.dataset.action = 'listen-product'; b2.dataset.id = p.id;
+    acts.appendChild(b1); acts.appendChild(b2); card.appendChild(acts);
+    host.appendChild(card);
+  } else {
+    host.appendChild(el('div', 'empty-note', s.noMatch));
+  }
+  /* alternatives rail */
+  const rail = $('#altRail'); rail.innerHTML = '';
+  if (sol){
+    const mk = (r, isNs) => {
+      const c = el('div', 'alt' + (isNs ? ' ns' : ''));
+      c.appendChild(el('div', 'cd', codeOf(r.p)));
+      c.appendChild(el('div', 'nm', r.p.name));
+      const [bc, bt] = verdictBadge(r.ev.verdict);
+      c.appendChild(el('span', 'badge ' + bc, bt));
+      c.appendChild(specRowHTML(r.p, r.ev));
+      const row = el('div'); row.style.marginTop = '6px'; row.style.display = 'flex'; row.style.gap = '6px';
+      const sw = el('button', 'btn small', s.swap); sw.dataset.action = 'swap-in'; sw.dataset.id = r.p.id; sw.dataset.slot = slot;
+      const ins = el('button', 'btn ghost small', s.inspect); ins.dataset.action = 'pick-inspect'; ins.dataset.id = r.p.id;
+      row.appendChild(sw); row.appendChild(ins); c.appendChild(row);
+      return c;
+    };
+    for (const r of sol.eligible) if (!p || r.p.id !== p.id) rail.appendChild(mk(r, false));
+    if (sol.ns.length){
+      const lab = el('div', 'srcline', s.nsGroup); lab.style.flexBasis = '100%'; rail.appendChild(lab);
+      for (const r of sol.ns) if (!p || r.p.id !== p.id) rail.appendChild(mk(r, true));
+    }
+    if (!rail.children.length) rail.appendChild(el('div', 'empty-note', s.altEmpty));
+  }
+  /* why-not drawer */
+  const wb = $('#whyBox');
+  wb.hidden = !state.whyOpen;
+  if (state.whyOpen && sol){
+    wb.innerHTML = '';
+    if (!sol.excluded.length) wb.appendChild(el('div', 'empty-note', s.whyEmpty));
+    else {
+      const ul = el('ul');
+      for (const r of sol.excluded){
+        const li = el('li');
+        li.appendChild(document.createTextNode(codeOf(r.p) + ' — ' + r.p.name + ' · '));
+        li.appendChild(el('span', 'rs', failText(r.ev.fails[0])));
+        ul.appendChild(li);
+      }
+      wb.appendChild(ul);
+    }
+  }
+}
+/* ---------- evidence panel ---------- */
+function renderEvidence(){
+  const s = S(), host = $('#evBody');
+  const p = state.selected ? state.products.find(x => x.id === state.selected) : null;
+  host.innerHTML = '';
+  if (!p){ host.appendChild(el('div', 'empty-note', s.evEmpty)); return; }
+  const spec = state.specs[p.id] || {};
+  const ev = evaluate(spec, state.duty);
+  const grid = el('div', 'ev-grid');
+  const left = el('div');
+  if (p._img){ const im = document.createElement('img'); im.className = 'prod'; im.src = p._img; im.alt = ''; left.appendChild(im); }
+  left.appendChild(el('div', 'nm', p.name));
+  const code = el('div', 'mono', codeOf(p)); code.style.color = 'var(--blue-d)'; left.appendChild(code);
+  const fams = el('div', 'famtags');
+  for (const fid of (MEMBERSHIPS[p.id] || [])){
+    const f = FAMILIES.find(x => x[0] === fid);
+    if (f) fams.appendChild(el('span', 'famtag', state.lang === 'ar' ? f[1] : f[2]));
+  }
+  if ((MEMBERSHIPS[p.id] || []).includes('grooved')) fams.appendChild(el('span', 'famtag', s.connPiece));
+  left.appendChild(fams);
+  const [stc, stt] = verdictBadge(statusOf(p) === 'verified' ? 'pass' : statusOf(p) === 'partial' ? 'partial' : 'ns');
+  const stb = el('span', 'badge ' + stc, statusOf(p) === 'verified' ? s.verified : statusOf(p) === 'partial' ? s.partialS : s.unspecS);
+  stb.style.marginTop = '6px'; left.appendChild(stb);
+  const acts = el('div'); acts.style.marginTop = '10px'; acts.style.display = 'flex'; acts.style.gap = '6px'; acts.style.flexWrap = 'wrap';
+  const lb = el('button', 'btn small', s.listen); lb.dataset.action = 'listen-product'; lb.dataset.id = p.id; acts.appendChild(lb);
+  const slots = slotOf(p);
+  if (slots.length){
+    const ub = el('button', 'btn ghost small', s.useIn + ': ' + s.slotNames[slots[0]]);
+    ub.dataset.action = 'reg-use'; ub.dataset.id = p.id; acts.appendChild(ub);
+  }
+  left.appendChild(acts);
+  const lk = LINKS[p.id] || {};
+  const lkBox = el('div'); lkBox.style.marginTop = '10px'; lkBox.style.display = 'flex'; lkBox.style.gap = '6px'; lkBox.style.flexWrap = 'wrap';
+  if (lk.ds){ const a = el('a', 'btn ghost small', s.dsBtn); a.href = lk.ds; a.target = '_blank'; a.rel = 'noopener'; lkBox.appendChild(a); }
+  if (lk.page){ const a = el('a', 'btn ghost small', s.pageBtn); a.href = lk.page; a.target = '_blank'; a.rel = 'noopener'; lkBox.appendChild(a); }
+  left.appendChild(lkBox);
+  grid.appendChild(left);
+  const right = el('div');
+  const tbl = el('table');
+  const fieldRow = (lab, val, chk) => {
+    const tr = el('tr');
+    tr.appendChild(el('th', null, lab));
+    const td = el('td', 'fv' + (chk === 'pass' ? ' chk-pass' : chk === 'fail' ? ' chk-fail' : chk === 'na' ? ' chk-ns' : ''), val != null ? val : s.notSpec);
+    tr.appendChild(td); tbl.appendChild(tr);
+  };
+  fieldRow(s.fPressure, specP(spec) ? specP(spec) + ' ' + s.bar : null, ev.chk.pressure);
+  fieldRow(s.fTemp, specT(spec) ? specT(spec) + ' ' + s.deg : null, null);
+  fieldRow(s.fSize, specDN(spec), ev.chk.dn);
+  fieldRow(s.fConn, spec.conn ? (s.connNames[spec.conn] || spec.conn) : null, ev.chk.conn);
+  fieldRow(s.fMat, spec.mat || null, null);
+  fieldRow(s.fStd, spec.std || null, null);
+  right.appendChild(tbl);
+  const intro = state.lang === 'ar' ? (p.intro || '') : (p.intro_en || p.intro || '');
+  if (intro) right.appendChild(el('div', 'intro', intro));
+  if (state.supp[p.id]){
+    right.appendChild(el('h3', null, s.suppT));
+    right.appendChild(el('div', 'intro', state.supp[p.id]));
+  }
+  right.appendChild(el('div', 'srcline', s.srcDs));
+  grid.appendChild(right);
+  host.appendChild(grid);
+}
+/* ---------- BOM ---------- */
+function bomCheck(slot){
+  const s = S();
+  if (state.exceeded[slot]) return ['chk-fail', s.chkFail];
+  const p = currentPick(slot);
+  if (!p) return ['chk-ns', s.noMatch];
+  const ev = evaluate(state.specs[p.id] || {}, state.duty);
+  if (ev.verdict === 'pass') return ['chk-pass', s.chkPass];
+  if (ev.verdict === 'partial'){
+    const nsF = [];
+    if (ev.chk.pressure === 'na') nsF.push(s.fPressure);
+    if (ev.chk.dn === 'na') nsF.push(s.fSize);
+    if (ev.chk.conn === 'na') nsF.push(s.fConn);
+    return ['chk-ns', s.chkPartial(nsF.join('، '))];
+  }
+  return ['chk-ns', s.chkNs];
+}
+function renderBOM(){
+  const s = S(), d = state.duty;
+  const dt = new Date().toISOString().slice(0, 10);
+  $('#bomDuty').textContent = s.bomDuty({ m: s.medNames[d.medium], dn: d.dn != null ? d.dn : '—',
+    p: d.pbar != null ? fmt(d.pbar) : '—', c: s.connNames[d.conn] || d.conn }, dt);
+  const host = $('#bomBody'); host.innerHTML = '';
+  const tbl = el('table', 'bom');
+  const thead = el('thead'), hr = el('tr');
+  for (const h of s.bomCols) hr.appendChild(el('th', null, h));
+  thead.appendChild(hr); tbl.appendChild(thead);
+  const tb = el('tbody');
+  for (const slot of SLOTS){
+    const tr = el('tr');
+    tr.appendChild(el('td', null, s.slotNames[slot]));
+    const p = currentPick(slot);
+    if (p){
+      const spec = state.specs[p.id] || {};
+      tr.appendChild(el('td', null, codeOf(p) + ' — ' + p.name));
+      const parts = [];
+      if (specP(spec)) parts.push(s.fPressure + ': ' + specP(spec) + ' ' + s.bar);
+      if (specT(spec)) parts.push(s.fTemp + ': ' + specT(spec) + s.deg);
+      if (specDN(spec)) parts.push(specDN(spec));
+      if (spec.conn) parts.push(s.fConn + ': ' + (s.connNames[spec.conn] || spec.conn));
+      tr.appendChild(el('td', 'fv', parts.length ? parts.join(' · ') : s.notSpec));
+    } else {
+      tr.appendChild(el('td', null, '—'));
+      tr.appendChild(el('td', 'fv', s.notSpec));
+    }
+    const [cls, txt] = bomCheck(slot);
+    tr.appendChild(el('td', cls, txt));
+    tb.appendChild(tr);
+  }
+  tbl.appendChild(tb); host.appendChild(tbl);
+  $('#bomSrc').textContent = s.bomSrcLine;
+}
+function exportCSV(){
+  const s = S(), d = state.duty;
+  const rows = [['slot','code','product','pmax_bar','tmin_c','tmax_c','dnmin','dnmax','connection','check']];
+  for (const slot of SLOTS){
+    const p = currentPick(slot), spec = p ? (state.specs[p.id] || {}) : {};
+    rows.push([s.slotNames[slot], p ? codeOf(p) : '', p ? p.name : '',
+      spec.pmax != null ? spec.pmax : '', spec.tmin != null ? spec.tmin : '', spec.tmax != null ? spec.tmax : '',
+      spec.dnmin != null ? spec.dnmin : '', spec.dnmax != null ? spec.dnmax : '', spec.conn || '', bomCheck(slot)[1]]);
+  }
+  const csv = '\ufeff' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'spec-line-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+/* ---------- register ---------- */
+function renderRegChips(){
+  const host = $('#regCats'); host.innerHTML = '';
+  for (const f of FAMILIES){
+    const b = el('button', 'chip', (state.lang === 'ar' ? f[1] : f[2]) + ' · ' + f[3]);
+    b.dataset.action = 'reg-cat'; b.dataset.v = f[0];
+    b.setAttribute('aria-pressed', String(state.regCat === f[0]));
+    host.appendChild(b);
+  }
+}
+function renderRegister(){
+  const s = S();
+  const list = searchProducts(state.regQuery, state.regCat);
+  $('#regCount').textContent = s.showing(list.length, state.products.length);
+  const grid = $('#regGrid'); grid.innerHTML = '';
+  for (const p of list){
+    const spec = state.specs[p.id] || {};
+    const c = el('div', 'regcard');
+    const head = el('div');
+    head.appendChild(el('span', 'cd', codeOf(p)));
+    c.appendChild(head);
+    c.appendChild(el('div', 'nm', p.name));
+    const parts = [];
+    if (specP(spec)) parts.push('PN' + specP(spec));
+    if (specT(spec)) parts.push(specT(spec) + s.deg);
+    if (specDN(spec)) parts.push(specDN(spec));
+    if (spec.conn) parts.push(s.connNames[spec.conn] || spec.conn);
+    c.appendChild(el('div', 'specrow', parts.length ? parts.join(' · ') : s.notSpec));
+    const fams = el('div', 'famtags');
+    for (const fid of (MEMBERSHIPS[p.id] || [])){
+      const f = FAMILIES.find(x => x[0] === fid);
+      if (f) fams.appendChild(el('span', 'famtag', state.lang === 'ar' ? f[1] : f[2]));
+    }
+    if ((MEMBERSHIPS[p.id] || []).includes('grooved')) fams.appendChild(el('span', 'famtag', s.connPiece));
+    c.appendChild(fams);
+    const acts = el('div', 'acts');
+    const ins = el('button', 'btn small', s.inspect); ins.dataset.action = 'pick-inspect'; ins.dataset.id = p.id;
+    acts.appendChild(ins);
+    if (slotOf(p).length){
+      const ub = el('button', 'btn ghost small', s.useIn); ub.dataset.action = 'reg-use'; ub.dataset.id = p.id;
+      acts.appendChild(ub);
+    }
+    c.appendChild(acts);
+    grid.appendChild(c);
+  }
+}
+/* ---------- duty UI ---------- */
+function buildChips(){
+  const s = S();
+  const med = $('#mediumSet');
+  med.querySelectorAll('button').forEach(b => b.remove());
+  for (const k of ['water','steam','oil','gas','air']){
+    const b = el('button', 'chip', s.medNames[k]);
+    b.dataset.action = 'chip-medium'; b.dataset.v = k;
+    med.appendChild(b);
+  }
+  const dn = $('#dnSet');
+  dn.querySelectorAll('button').forEach(b => b.remove());
+  for (const v of [25, 50, 80, 100, 150, 200, 300]){
+    const b = el('button', 'chip', 'DN' + v);
+    b.dataset.action = 'chip-dn'; b.dataset.v = String(v);
+    dn.appendChild(b);
+  }
+  const pn = $('#pnSet');
+  pn.querySelectorAll('button').forEach(b => b.remove());
+  for (const v of [10, 16, 20, 25, 40]){
+    const b = el('button', 'chip', v + ' ' + s.bar);
+    b.dataset.action = 'chip-pn'; b.dataset.v = String(v);
+    pn.appendChild(b);
+  }
+  const cn = $('#connSet');
+  cn.querySelectorAll('button').forEach(b => b.remove());
+  for (const k of ['', 'threaded', 'grooved', 'flanged', 'wafer', 'lug']){
+    const b = el('button', 'chip', s.connNames[k]);
+    b.dataset.action = 'chip-conn'; b.dataset.v = k;
+    cn.appendChild(b);
+  }
+}
+function renderDuty(){
+  const d = state.duty;
+  document.querySelectorAll('#mediumSet .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === d.medium)));
+  document.querySelectorAll('#connSet .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === d.conn)));
+  document.querySelectorAll('#dnSet .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === d.dn)));
+  document.querySelectorAll('#pnSet .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === d.pbar)));
+  if (document.activeElement !== $('#dnInput')) $('#dnInput').value = d.dn != null ? d.dn : '';
+  if (document.activeElement !== $('#pnInput')) $('#pnInput').value = d.pbar != null ? d.pbar : '';
+}
+function composeToSentence(){
+  if (document.activeElement !== $('#sentence')) $('#sentence').value = composeSentence(state.duty, S());
+}
+function dutyChanged(){
+  resolveAll(); renderAll(); composeToSentence();
+}
+/* ---------- voice ---------- */
+function stopAudio(){
+  if (state.audio){ try { state.audio.pause(); } catch(e){} state.audio = null; }
+  state.audioKey = null;
+}
+function playClip(path, key){
+  stopAudio();
+  if (state.muted){ toast(S().muteOn); return; }
+  const a = new Audio(path); state.audio = a; state.audioKey = key || path;
+  a.addEventListener('error', () => { if (state.audio === a){ state.audio = null; toast(S().voicePrep); } });
+  a.play().catch(() => { toast(S().voicePrep); });
+}
+function listenProduct(id){
+  const path = AUDIO_MANIFEST.products[id];
+  if (path) playClip(path, id);
+  else toast(S().voicePrep);
+}
+/* ---------- render all ---------- */
+function renderAll(){
+  renderDuty(); renderSchematic(); renderDog(); renderSlotPanel(); renderBOM(); writeHash();
+}
+/* ---------- build animation ---------- */
+let buildSeq = 0;
+function buildLine(){
+  const seq = ++buildSeq;
+  state.built = false;
+  let i = 0;
+  const step = () => {
+    if (seq !== buildSeq) return;
+    if (i >= SLOTS.length){
+      state.built = true; renderAll();
+      $('#bomSheet').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    const slot = SLOTS[i]; i++;
+    state.activeSlot = slot;
+    if (!state.locked[slot]){
+      const sol = state.solutions[slot] || solveSlot(slot, state.products, state.specs, state.duty);
+      state.picks[slot] = sol.best ? sol.best.p.id : null;
+      delete state.exceeded[slot];
+    }
+    renderAll();
+    setTimeout(step, REDUCED ? 30 : 480);
+  };
+  step();
+}
+/* ---------- handlers ---------- */
+const HANDLERS = {
+  'lang-toggle': () => {
+    state.lang = state.lang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('specline-lang', state.lang);
+    stopAudio(); applyLang();
+  },
+  'mute-toggle': (d, elm) => {
+    state.muted = !state.muted;
+    localStorage.setItem('specline-muted', state.muted ? '1' : '0');
+    elm.textContent = state.muted ? '🔇' : '🔊';
+    elm.setAttribute('aria-pressed', String(state.muted));
+    if (state.muted) stopAudio();
+    toast(state.muted ? S().muteOn : S().muteOff);
+  },
+  'build-line': () => buildLine(),
+  'reset-duty': () => {
+    state.duty = { medium: 'water', dn: 100, pbar: 16, conn: '' };
+    state.picks = {}; state.locked = {}; state.exceeded = {}; state.built = false;
+    $('#parseNote').textContent = '';
+    dutyChanged();
+  },
+  'chip-medium': d => { state.duty.medium = d.v; dutyChanged(); },
+  'chip-conn': d => { state.duty.conn = d.v; dutyChanged(); },
+  'chip-dn': d => { state.duty.dn = +d.v; dutyChanged(); },
+  'chip-pn': d => { state.duty.pbar = +d.v; dutyChanged(); },
+  'slot-select': d => { state.activeSlot = d.slot; state.whyOpen = false; renderSchematic(); renderDog(); renderSlotPanel(); },
+  'swap-in': d => {
+    state.picks[d.slot] = d.id; state.locked[d.slot] = true; delete state.exceeded[d.slot];
+    state.activeSlot = d.slot; state.selected = d.id;
+    renderAll(); renderEvidence();
+  },
+  'slot-auto': () => {
+    const slot = state.activeSlot;
+    state.locked[slot] = false; delete state.exceeded[slot];
+    const sol = state.solutions[slot];
+    state.picks[slot] = sol && sol.best ? sol.best.p.id : null;
+    renderAll();
+  },
+  'why-toggle': () => { state.whyOpen = !state.whyOpen; renderSlotPanel(); },
+  'pick-inspect': d => {
+    state.selected = d.id; renderEvidence();
+    $('#evPanel').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  },
+  'listen-product': d => listenProduct(d.id),
+  'listen-finding': () => {
+    const path = AUDIO_MANIFEST.phrases.finding;
+    if (path) playClip(path, 'finding'); else toast(S().voicePrep);
+  },
+  'goto-bom': () => $('#bomSheet').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }),
+  'bom-print': () => window.print(),
+  'bom-csv': () => exportCSV(),
+  'bom-copy': () => {
+    writeHash();
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(location.href).then(() => toast(S().copied), () => toast(location.href));
+    else toast(location.href);
+  },
+  'reg-cat': d => { state.regCat = d.v; renderRegChips(); renderRegister(); },
+  'reg-use': d => {
+    const p = state.products.find(x => x.id === d.id);
+    if (!p) return;
+    const slots = slotOf(p);
+    if (!slots.length) return;
+    const slot = slots[0];
+    state.picks[slot] = p.id; state.locked[slot] = true; delete state.exceeded[slot];
+    state.activeSlot = slot; state.selected = p.id;
+    renderAll(); renderEvidence();
+    $('#schemPanel').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  }
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-action]');
+  if (a && HANDLERS[a.dataset.action]) HANDLERS[a.dataset.action](a.dataset, a);
+});
+/* ---------- text/number inputs ---------- */
+function wireInputs(){
+  const snt = $('#sentence');
+  snt.addEventListener('input', () => {
+    const found = parseSentence(snt.value);
+    const keys = Object.keys(found);
+    if (keys.length){
+      Object.assign(state.duty, found);
+      const s = S(), names = [];
+      if (found.medium) names.push(s.medNames[found.medium]);
+      if (found.dn != null) names.push('DN' + found.dn);
+      if (found.pbar != null) names.push(fmt(found.pbar) + ' ' + s.bar);
+      if (found.conn) names.push(s.connNames[found.conn]);
+      $('#parseNote').textContent = s.parsedOk(names);
+      dutyChanged();
+    } else {
+      $('#parseNote').textContent = S().parsedNone;
+    }
+  });
+  const numWire = (id, key) => {
+    $(id).addEventListener('change', e => {
+      const v = parseFloat(e.target.value);
+      if (!Number.isFinite(v) || v < 0){ e.target.value = state.duty[key] != null ? state.duty[key] : ''; toast(S().badNum); return; }
+      state.duty[key] = v; dutyChanged();
+    });
+  };
+  numWire('#dnInput', 'dn'); numWire('#pnInput', 'pbar');
+  $('#regQ').addEventListener('input', e => { state.regQuery = e.target.value; renderRegister(); });
+}
+/* ---------- language ---------- */
+function applyLang(){
+  const s = S();
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = s.title + ' — ' + (state.lang === 'ar' ? 'كلب المستودع' : 'Warehouse Dog');
+  $('#uiTitle').textContent = s.title;
+  $('#uiSub').textContent = s.sub;
+  $('#dutyT').textContent = s.dutyT;
+  $('#dutyHint').textContent = s.dutyHint;
+  $('#sentence').placeholder = s.sentencePh;
+  $('#buildBtn').textContent = s.build;
+  $('#resetBtn').textContent = s.reset;
+  $('#labMedium').textContent = s.labMedium;
+  $('#labDN').textContent = s.labDN;
+  $('#labPN').textContent = s.labPN;
+  $('#labConn').textContent = s.labConn;
+  $('#schemT').textContent = s.schemT;
+  $('#dogRole').textContent = s.dogRole;
+  $('#clipT').textContent = s.clipT;
+  $('#listenBtn').textContent = s.listen;
+  $('#gotoBomBtn').textContent = s.gotoBom;
+  $('#altT').textContent = s.altT;
+  $('#whyBtn').textContent = s.whyBtn;
+  $('#slotAutoBtn').textContent = s.slotAuto;
+  $('#evT').textContent = s.evT;
+  $('#bomT').textContent = s.bomT;
+  $('#bomPrintBtn').textContent = s.print;
+  $('#bomCsvBtn').textContent = s.csv;
+  $('#bomCopyBtn').textContent = s.copyLink;
+  $('#regT').textContent = s.regT;
+  $('#regQ').placeholder = s.regPh;
+  $('#footNote').textContent = s.foot;
+  $('#langBtn').textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+  const withFields = state.products.filter(p => { const sp = state.specs[p.id] || {}; return sp.pmax != null || sp.dnmin != null; }).length;
+  $('#countLine').textContent = s.count(withFields);
+  buildChips(); renderRegChips();
+  $('#sentence').value = composeSentence(state.duty, s);
+  renderAll(); renderRegister(); renderEvidence();
+}
+/* ---------- selftest (?selftest) ---------- */
+function runSelfTest(){
+  if (!/[?&]selftest\b/.test(location.search)) return;
+  const lines = ['SELFTEST — spec-line build'];
+  lines.push('products loaded: ' + state.products.length + ' (unique ids: ' + new Set(state.products.map(p => p.id)).size + ')');
+  let sum = 0; for (const k in MEMBERSHIPS) sum += MEMBERSHIPS[k].length;
+  lines.push('membership sum: ' + sum + ' (expected 116)');
+  let links = 0; for (const k in LINKS) if (LINKS[k].ds) links++;
+  lines.push('datasheet links: ' + links + ' (expected 104)');
+  const spot = { x03: [16, -10, 170, 15, 50], x30: [16, -10, 120, 50, 300], x90: [25, -10, 130, 15, 50], p01: [16, -10, 120, 50, 300] };
+  for (const id in spot){
+    const sp = state.specs[id] || {}, e = spot[id];
+    const got = [sp.pmax, sp.tmin, sp.tmax, sp.dnmin, sp.dnmax];
+    const ok = got.every((v, i) => v === e[i]);
+    lines.push((ok ? 'PASS' : 'FAIL') + '  specs ' + id + ' = ' + JSON.stringify(got) + ' expected ' + JSON.stringify(e));
+  }
+  const seen = new Set(); let fail = 0;
+  document.querySelectorAll('[data-action]').forEach(elm => {
+    const a = elm.dataset.action; if (seen.has(a)) return; seen.add(a);
+    const ok = typeof HANDLERS[a] === 'function'; if (!ok) fail++;
+    lines.push((ok ? 'PASS' : 'FAIL') + '  data-action="' + a + '" handler=' + (ok ? 'yes' : 'MISSING'));
+  });
+  lines.push('actions found: ' + seen.size + ' · failures: ' + fail);
+  const box = $('#selftest'); box.textContent = lines.join('\n'); box.classList.add('on');
+}
+/* ---------- init ---------- */
+(async function init(){
+  $('#muteBtn').textContent = state.muted ? '🔇' : '🔊';
+  $('#muteBtn').setAttribute('aria-pressed', String(state.muted));
+  readHash();
+  await loadData();
+  wireInputs();
+  resolveAll();
+  applyLang();
+  runSelfTest();
+})();
+</script>
+</body>
+</html>

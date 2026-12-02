@@ -1,0 +1,1052 @@
+{
+ "p01": {
+  "conn": null,
+  "dnmax": 300,
+  "dnmin": 50,
+  "mat": null,
+  "pmax": 16,
+  "std": null,
+  "tmax": 120,
+  "tmin": -10
+ },
+ "p02": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": 6,
+  "std": null,
+  "tmax": 200,
+  "tmin": -30
+ },
+ "p03": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": 600,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "p04": {
+  "conn": "threaded",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "p05": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": 10,
+  "std": null,
+  "tmax": 100,
+  "tmin": -10
+ },
+ "p06": {
+  "conn": null,
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": null,
+  "pmax": 16,
+  "std": null,
+  "tmax": 85,
+  "tmin": -10
+ },
+ "p07": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "p08": {
+  "conn": "threaded",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": 16,
+  "std": null,
+  "tmax": 110,
+  "tmin": null
+ },
+ "p09": {
+  "conn": null,
+  "dnmax": 2400,
+  "dnmin": 40,
+  "mat": null,
+  "pmax": 25,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "p10": {
+  "conn": "threaded",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": 17.2,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "p11": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x01": {
+  "conn": "threaded",
+  "dnmax": 100,
+  "dnmin": 15,
+  "mat": "brass, DZR, EPDM",
+  "pmax": null,
+  "std": "ISO 228",
+  "tmax": null,
+  "tmin": null
+ },
+ "x02": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x03": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, bronze, stainless steel, NBR, PTFE",
+  "pmax": 16,
+  "std": "WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x04": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, stainless steel, PTFE",
+  "pmax": 20,
+  "std": "WRAS",
+  "tmax": 150,
+  "tmin": 20
+ },
+ "x05": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "cast iron, brass, stainless steel, PTFE",
+  "pmax": 16,
+  "std": "ISO 228, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x06": {
+  "conn": "flanged",
+  "dnmax": 100,
+  "dnmin": 65,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x07": {
+  "conn": "flanged",
+  "dnmax": 200,
+  "dnmin": 125,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x08": {
+  "conn": "flanged",
+  "dnmax": 250,
+  "dnmin": 40,
+  "mat": "ductile iron, brass, stainless steel, EPDM",
+  "pmax": 16,
+  "std": "EN1092-2, EN1563",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x09": {
+  "conn": null,
+  "dnmax": 32,
+  "dnmin": 15,
+  "mat": "brass, stainless steel, EPDM, NBR",
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x10": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": "stainless steel",
+  "pmax": 25,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x11": {
+  "conn": null,
+  "dnmax": 25,
+  "dnmin": 15,
+  "mat": "brass, DZR, stainless steel, EPDM, PTFE",
+  "pmax": 25,
+  "std": null,
+  "tmax": 120,
+  "tmin": -20
+ },
+ "x12": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x13": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x14": {
+  "conn": null,
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x15": {
+  "conn": null,
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass",
+  "pmax": 25,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x16": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x17": {
+  "conn": null,
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x18": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, PTFE",
+  "pmax": 16,
+  "std": "ISO 7, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x19": {
+  "conn": "union",
+  "dnmax": 80,
+  "dnmin": 15,
+  "mat": "carbon steel, EPDM, NBR",
+  "pmax": null,
+  "std": "BS EN, ISO 2076",
+  "tmax": null,
+  "tmin": null
+ },
+ "x20": {
+  "conn": "flanged",
+  "dnmax": 600,
+  "dnmin": 32,
+  "mat": "carbon steel, EPDM, NBR",
+  "pmax": 16,
+  "std": "BS EN, EN1092-1, ISO 2076",
+  "tmax": null,
+  "tmin": null
+ },
+ "x21": {
+  "conn": "wafer",
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, stainless steel, EPDM, NBR, PTFE",
+  "pmax": 10,
+  "std": "BS EN, EN1092-2",
+  "tmax": null,
+  "tmin": null
+ },
+ "x22": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, DZR, stainless steel, carbon steel, PTFE",
+  "pmax": 25,
+  "std": "ISO 228, WRAS",
+  "tmax": 95,
+  "tmin": 0
+ },
+ "x23": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, bronze, stainless steel, carbon steel, NBR",
+  "pmax": 40,
+  "std": "ISO 228, WRAS",
+  "tmax": 140,
+  "tmin": -10
+ },
+ "x24": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, stainless steel, carbon steel, EPDM, PTFE",
+  "pmax": 25,
+  "std": "ISO 228, ISO 7, WRAS",
+  "tmax": 95,
+  "tmin": 0
+ },
+ "x25": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, bronze, stainless steel, carbon steel, NBR",
+  "pmax": 40,
+  "std": "ISO 228, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x26": {
+  "conn": "flanged",
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, bronze, stainless steel, carbon steel",
+  "pmax": 16,
+  "std": "EN1092-2, EN1171, EN1563, EN1982, EN3506, EN558",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x27": {
+  "conn": "threaded",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": "brass, DZR, stainless steel, EPDM, NBR",
+  "pmax": 25,
+  "std": "ISO 228, WRAS",
+  "tmax": null,
+  "tmin": null
+ },
+ "x28": {
+  "conn": null,
+  "dnmax": 100,
+  "dnmin": 65,
+  "mat": "ductile iron, stainless steel, carbon steel, EPDM, NBR",
+  "pmax": 16,
+  "std": "EN681-1, ISO 898, WRAS",
+  "tmax": 80,
+  "tmin": 0
+ },
+ "x29": {
+  "conn": "flanged",
+  "dnmax": 200,
+  "dnmin": 50,
+  "mat": "ductile iron, bronze, stainless steel, EPDM, NBR",
+  "pmax": 10,
+  "std": "BS EN, EN1563, EN1982",
+  "tmax": 120,
+  "tmin": 0
+ },
+ "x30": {
+  "conn": "flanged",
+  "dnmax": 300,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, stainless steel, EPDM, NBR",
+  "pmax": 16,
+  "std": "ANSI B16, ANSI B16.1, EN1563, EN681, EN1092-2, EN558-1",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x31": {
+  "conn": null,
+  "dnmax": 600,
+  "dnmin": 38,
+  "mat": "cast iron, stainless steel, carbon steel",
+  "pmax": 16,
+  "std": "BS EN, EN1561",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x32": {
+  "conn": null,
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, bronze, stainless steel, EPDM",
+  "pmax": 10,
+  "std": "BS EN",
+  "tmax": 80,
+  "tmin": 0
+ },
+ "x33": {
+  "conn": "flanged",
+  "dnmax": 200,
+  "dnmin": 50,
+  "mat": "ductile iron, stainless steel, EPDM, NBR",
+  "pmax": 16,
+  "std": "EN1092-2, EN681, WRAS",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x34": {
+  "conn": "flanged",
+  "dnmax": 200,
+  "dnmin": 50,
+  "mat": "cast iron, stainless steel, EPDM, NBR",
+  "pmax": 16,
+  "std": "EN1092-2, EN1561, EN681, WRAS",
+  "tmax": 80,
+  "tmin": 0
+ },
+ "x35": {
+  "conn": "threaded",
+  "dnmax": 25,
+  "dnmin": 15,
+  "mat": "brass, DZR, stainless steel, EPDM",
+  "pmax": 16,
+  "std": "ISO 228, WRAS",
+  "tmax": 130,
+  "tmin": -10
+ },
+ "x36": {
+  "conn": null,
+  "dnmax": 800,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, stainless steel, carbon steel, EPDM",
+  "pmax": 16,
+  "std": "BS EN, ISO 898",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x37": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x38": {
+  "conn": "threaded",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x39": {
+  "conn": "threaded",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x40": {
+  "conn": "threaded",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x41": {
+  "conn": "flanged",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x42": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x43": {
+  "conn": "threaded",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x44": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x45": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x46": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x47": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x48": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x49": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x50": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x51": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x52": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x53": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x54": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x55": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x56": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x57": {
+  "conn": "grooved",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x58": {
+  "conn": "flanged",
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x59": {
+  "conn": null,
+  "dnmax": 600,
+  "dnmin": 65,
+  "mat": "brass, stainless steel",
+  "pmax": 10,
+  "std": "BS EN, ISO 17855",
+  "tmax": null,
+  "tmin": null
+ },
+ "x60": {
+  "conn": null,
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, cast iron, stainless steel, EPDM, NBR",
+  "pmax": 16,
+  "std": "BS EN, EN681-1, ISO 12086, WRAS",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x61": {
+  "conn": null,
+  "dnmax": 900,
+  "dnmin": 80,
+  "mat": "ductile iron, bronze, stainless steel, carbon steel, EPDM",
+  "pmax": 16,
+  "std": "EN1563, EN593, EN681, EN1092, EN558, EN593",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x62": {
+  "conn": "lug",
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, bronze, stainless steel, EPDM",
+  "pmax": 16,
+  "std": "EN1092-2, EN1563, EN1982, EN558, EN593, EN681",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x63": {
+  "conn": "flanged",
+  "dnmax": 300,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, bronze, stainless steel",
+  "pmax": 16,
+  "std": "BS EN",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x64": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, bronze, PTFE",
+  "pmax": 20,
+  "std": "ISO 228, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x65": {
+  "conn": "flanged",
+  "dnmax": 300,
+  "dnmin": 50,
+  "mat": "ductile iron, bronze, stainless steel, EPDM",
+  "pmax": 16,
+  "std": "EN1092-2, EN1563, EN1982, EN681-1, EN1092-2, WRAS",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x66": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "bronze, stainless steel, PTFE",
+  "pmax": 20,
+  "std": "ISO 228, ISO228, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x67": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, DZR, stainless steel, PTFE",
+  "pmax": 20,
+  "std": "ISO 228, WRAS",
+  "tmax": 130,
+  "tmin": -20
+ },
+ "x68": {
+  "conn": "flanged",
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, stainless steel, carbon steel",
+  "pmax": 16,
+  "std": "EN1092-2, ISO 898, WRAS",
+  "tmax": 85,
+  "tmin": -10
+ },
+ "x69": {
+  "conn": "flanged",
+  "dnmax": 300,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, stainless steel, carbon steel, EPDM",
+  "pmax": 25,
+  "std": "BS EN, EN1092-2, EN1171, EN558, EN681-1, EN1563",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x70": {
+  "conn": "flanged",
+  "dnmax": 300,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, bronze, stainless steel, carbon steel",
+  "pmax": 16,
+  "std": "BS EN, EN1092-2, EN558, EN1563, EN1982, EN3506",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x71": {
+  "conn": "flanged",
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, carbon steel, EPDM, NBR",
+  "pmax": 16,
+  "std": "EN1092-2, EN1171, EN558, EN681-1, EN1092-2, ISO 898",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x72": {
+  "conn": "flanged",
+  "dnmax": 800,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, stainless steel, carbon steel, EPDM",
+  "pmax": 16,
+  "std": "EN1092-2, EN1563, EN558, EN681, EN681-1, ISO 898",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x73": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, DZR, bronze, PTFE",
+  "pmax": 20,
+  "std": "ISO 228, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x74": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "cast iron, brass, DZR, bronze, stainless steel",
+  "pmax": 20,
+  "std": "ISO 228, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x75": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "cast iron, brass, DZR, stainless steel, PTFE",
+  "pmax": 20,
+  "std": "ISO 228, WRAS",
+  "tmax": 170,
+  "tmin": -20
+ },
+ "x76": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "cast iron, brass, bronze, stainless steel, PTFE",
+  "pmax": 25,
+  "std": "ISO 228, WRAS",
+  "tmax": 170,
+  "tmin": -20
+ },
+ "x77": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "cast iron, brass, DZR, bronze, PTFE",
+  "pmax": 16,
+  "std": "ISO 228, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x78": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, DZR, bronze, stainless steel, PTFE",
+  "pmax": 20,
+  "std": "ISO 228, ISO228, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x79": {
+  "conn": "flanged",
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, bronze, stainless steel, carbon steel, EPDM",
+  "pmax": 16,
+  "std": "EN1092-2, EN1561, EN1563, EN1982, EN558, EN681",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x80": {
+  "conn": "flanged",
+  "dnmax": 300,
+  "dnmin": 50,
+  "mat": "ductile iron, brass, bronze, stainless steel, carbon steel",
+  "pmax": 16,
+  "std": "BS EN, EN1092-2, EN1563, EN1982, EN558-1, EN681-1",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x81": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, bronze, stainless steel, PTFE",
+  "pmax": 20,
+  "std": "ISO 228, WRAS",
+  "tmax": 170,
+  "tmin": -10
+ },
+ "x82": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, stainless steel, NBR",
+  "pmax": 20,
+  "std": "ISO 228, WRAS",
+  "tmax": 110,
+  "tmin": -10
+ },
+ "x83": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, bronze, stainless steel, EPDM, PTFE",
+  "pmax": 20,
+  "std": "ISO 228, WRAS",
+  "tmax": 110,
+  "tmin": -10
+ },
+ "x84": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, DZR, stainless steel, EPDM",
+  "pmax": 20,
+  "std": "ISO 228, WRAS",
+  "tmax": 110,
+  "tmin": -10
+ },
+ "x85": {
+  "conn": null,
+  "dnmax": 600,
+  "dnmin": 80,
+  "mat": "ductile iron, brass, stainless steel, carbon steel, EPDM",
+  "pmax": 16,
+  "std": "BS EN, EN1563, EN681, EN1092, ISO 5211, WRAS",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x86": {
+  "conn": null,
+  "dnmax": 900,
+  "dnmin": 700,
+  "mat": "ductile iron, stainless steel, NBR, PTFE",
+  "pmax": 16,
+  "std": "ISO 5211, WRAS",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x87": {
+  "conn": "wafer",
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, cast iron, brass, bronze, stainless steel",
+  "pmax": 16,
+  "std": "EN1563, EN1982, EN593, EN681, EN1092, EN558",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x88": {
+  "conn": "lug",
+  "dnmax": 600,
+  "dnmin": 50,
+  "mat": "ductile iron, bronze, stainless steel, carbon steel, EPDM",
+  "pmax": 16,
+  "std": "EN1092-2, EN1563, EN558, EN593, EN681, EN1092-2",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x89": {
+  "conn": "flanged",
+  "dnmax": 200,
+  "dnmin": 15,
+  "mat": "ductile iron, stainless steel, carbon steel, PTFE",
+  "pmax": 16,
+  "std": "EN1092-2, EN1563, ISO 5211",
+  "tmax": 90,
+  "tmin": -10
+ },
+ "x90": {
+  "conn": "threaded",
+  "dnmax": 50,
+  "dnmin": 15,
+  "mat": "brass, DZR, bronze, stainless steel, EPDM",
+  "pmax": 25,
+  "std": "ISO 228, WRAS",
+  "tmax": 130,
+  "tmin": -10
+ },
+ "x91": {
+  "conn": "flanged",
+  "dnmax": 600,
+  "dnmin": 65,
+  "mat": "ductile iron, brass, stainless steel, EPDM",
+  "pmax": 25,
+  "std": "WRAS",
+  "tmax": 120,
+  "tmin": -10
+ },
+ "x92": {
+  "conn": null,
+  "dnmax": 700,
+  "dnmin": 12,
+  "mat": "brass, stainless steel, carbon steel, EPDM, NBR",
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x93": {
+  "conn": null,
+  "dnmax": null,
+  "dnmin": null,
+  "mat": null,
+  "pmax": null,
+  "std": null,
+  "tmax": null,
+  "tmin": null
+ },
+ "x94": {
+  "conn": "flanged",
+  "dnmax": 600,
+  "dnmin": 32,
+  "mat": "carbon steel, EPDM, NBR",
+  "pmax": 16,
+  "std": "BS EN, EN1092-1, ISO 2076",
+  "tmax": null,
+  "tmin": null
+ }
+}
